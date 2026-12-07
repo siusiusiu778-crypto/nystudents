@@ -22,14 +22,14 @@ type Item = { title: Text; desc: Text };
 /** 业务线详情页（Aura 结构）所需文案，见 src/data/tsiPage.ts 等 */
 export type BrandData = {
   /** 配色：主色（按钮、编号等强调）/ 浅灰底 / 深一档灰底；不填则用品牌蓝 + 白灰 */
-  theme?: { accent: string; soft: string; soft2: string };
+  theme?: { accent: string; soft: string; soft2: string; approachBg?: string; ctaBg?: string };
   /** 服务理念区排版：默认左标题右列表；"columns" = 居中标题 + 三栏（TSI 使用） */
   approachLayout?: "columns";
   /** 服务人群区：默认 2×2 格子；"split" = 左图右文（图片取 whoImage，没填则用 Hero 图） */
   whoLayout?: "split";
   whoImage?: string;
   eyebrow: Text;
-  hero: { title: Text; cta: Text; body: Text; body2: Text };
+  hero: { title: Text; cta: Text; body: Text; body2?: Text };
   services: { label: Text; title: Text; body: Text; items: Item[] };
   approach: { label: Text; title: Text; body: Text; items: Item[] };
   who: { label: Text; title: Text; body: Text; items: Item[] };
@@ -39,6 +39,10 @@ export type BrandData = {
     body: Text;
     /** 数据卡片（可选）：数字 + 说明，最后一张高亮 */
     stats?: { value: string; label: Text }[];
+    /** 为 true 时用「医生引言式」：大引号 + 一句大字主句 + 小字说明 */
+    quoteLayout?: boolean;
+    /** "inline" = 不用卡片，一行大数字 + 说明，细线分隔 */
+    statsLayout?: "inline";
     /** 合作企业 / 设备名称（可选），以格子展示 */
     names?: string[];
     note?: Text;
@@ -67,7 +71,7 @@ export default function BrandPage({
   return (
     <div
       style={
-        { "--accent": th.accent, "--soft": th.soft, "--soft2": th.soft2 } as React.CSSProperties
+        { "--accent": th.accent, "--soft": th.soft, "--soft2": th.soft2, "--approach-bg": (th as { approachBg?: string }).approachBg, "--cta-bg": (th as { ctaBg?: string }).ctaBg } as React.CSSProperties
       }
     >
       {/* Hero: 左文右图 */}
@@ -82,7 +86,7 @@ export default function BrandPage({
             </div>
             <h1 className="mt-5 text-4xl font-bold leading-[1.1] sm:text-6xl">{d.hero.title[locale]}</h1>
             <p className="mt-6 text-lg text-ink-soft">{d.hero.body[locale]}</p>
-            <p className="mt-4 text-ink-soft">{d.hero.body2[locale]}</p>
+            {d.hero.body2 && <p className="mt-4 text-ink-soft">{d.hero.body2[locale]}</p>}
             <a
               href="#services"
               className="mt-8 inline-block rounded-full bg-[var(--accent)] px-8 py-3.5 font-medium text-white hover:opacity-90"
@@ -122,7 +126,7 @@ export default function BrandPage({
 
       {/* Approach */}
       {d.approachLayout === "columns" ? (
-        <Appear variant="drop" className={SOFT2}>
+        <Appear variant="drop" className={d.theme?.approachBg ? "bg-[var(--approach-bg)]" : SOFT2}>
           <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
             <div className="mx-auto max-w-2xl text-center">
               <Eyebrow>{d.approach.label[locale]}</Eyebrow>
@@ -218,30 +222,63 @@ export default function BrandPage({
       <section className="-mb-20">
         <div className={SOFT}>
           <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+            {d.network.quoteLayout ? (
+              <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+                <span aria-hidden className="select-none text-7xl font-bold leading-[0.8] text-[var(--accent)] sm:text-8xl">“</span>
+                <div className="mt-4">
+                  <Eyebrow>{d.network.label[locale]}</Eyebrow>
+                  <h2 className="mt-4 text-2xl font-bold leading-snug text-balance sm:text-4xl">{d.network.title[locale]}</h2>
+                </div>
+                {d.network.stats && (
+                  <Appear variant="shutter">
+                    <ul className="mt-10 flex flex-wrap justify-center gap-x-14 gap-y-8">
+                      {d.network.stats.map((s) => (
+                        <li key={s.value} className="border-l-[3px] border-[var(--accent)] px-5 text-center">
+                          <p className="text-4xl font-bold leading-none sm:text-5xl">{s.value}</p>
+                          <p className="mt-2 text-ink-soft">{s.label[locale]}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </Appear>
+                )}
+                <p className="mx-auto mt-10 max-w-2xl text-center text-balance text-ink-soft">{d.network.body[locale]}</p>
+              </div>
+            ) : (
             <div className="max-w-2xl">
               <Eyebrow>{d.network.label[locale]}</Eyebrow>
               <h2 className="mt-4 text-3xl font-bold text-balance sm:text-4xl">{d.network.title[locale]}</h2>
               <p className="mt-4 text-ink-soft">{d.network.body[locale]}</p>
               {d.network.body2 && <p className="mt-4 text-ink-soft">{d.network.body2[locale]}</p>}
             </div>
+            )}
             <Appear variant="shutter">
               {/* 数据卡片：与职业机会页「Why join」同款（圆角 20、细边框、编号） */}
-              {d.network.stats && (
-              <ul className={`mt-12 grid gap-4 sm:grid-cols-2 ${d.network.stats.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
-                {d.network.stats.map((s, i) => {
-                  const hl = i === d.network.stats!.length - 1;
-                  return (
-                    <li
-                      key={s.value}
-                      className={`rounded-[20px] border p-7 ${hl ? "border-[var(--accent)] bg-[var(--accent)] text-white" : "border-line bg-white"}`}
-                    >
-                      <p className={`text-sm font-medium ${hl ? "text-white/70" : "text-[var(--accent)]"}`}>{num(i)}</p>
-                      <p className="mt-6 text-4xl font-bold sm:text-5xl">{s.value}</p>
-                      <p className={`mt-3 leading-relaxed ${hl ? "text-white/80" : "text-ink-soft"}`}>{s.label[locale]}</p>
+              {d.network.stats && d.network.statsLayout === "inline" && !d.network.quoteLayout && (
+                <ul className="mt-10 flex flex-wrap justify-center gap-x-14 gap-y-8">
+                  {d.network.stats.map((s) => (
+                    <li key={s.value} className="border-l-[3px] border-[var(--accent)] px-5 text-center">
+                      <p className="text-4xl font-bold leading-none sm:text-5xl">{s.value}</p>
+                      <p className="mt-2 text-ink-soft">{s.label[locale]}</p>
                     </li>
-                  );
-                })}
-              </ul>
+                  ))}
+                </ul>
+              )}
+              {d.network.stats && d.network.statsLayout !== "inline" && !d.network.quoteLayout && (
+                <ul className={`mt-12 grid gap-4 sm:grid-cols-2 ${d.network.stats.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+                  {d.network.stats.map((s, i) => {
+                    const hl = i === d.network.stats!.length - 1;
+                    return (
+                      <li
+                        key={s.value}
+                        className={`rounded-[20px] border p-7 ${hl ? "border-[var(--accent)] bg-[var(--accent)] text-white" : "border-line bg-white"}`}
+                      >
+                        <p className={`text-sm font-medium ${hl ? "text-white/70" : "text-[var(--accent)]"}`}>{num(i)}</p>
+                        <p className="mt-6 text-4xl font-bold sm:text-5xl">{s.value}</p>
+                        <p className={`mt-3 leading-relaxed ${hl ? "text-white/80" : "text-ink-soft"}`}>{s.label[locale]}</p>
+                      </li>
+                    );
+                  })}
+                </ul>
               )}
               {d.network.names && (
                 <ul className={`mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[var(--accent)]/20 ${d.network.names.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
@@ -253,10 +290,10 @@ export default function BrandPage({
                 </ul>
               )}
             </Appear>
-            {d.network.note && <p className="mt-8 max-w-3xl text-sm text-ink-soft">{d.network.note[locale]}</p>}
+            {d.network.note && <p className={`mt-8 max-w-3xl text-sm text-ink-soft ${d.network.quoteLayout ? "mx-auto text-center" : ""}`}>{d.network.note[locale]}</p>}
           </div>
         </div>
-        <div className={SOFT2}>
+        <div className={d.theme?.ctaBg ? "bg-[var(--cta-bg)]" : SOFT2}>
           <Appear variant="zoom" className="mx-auto max-w-3xl px-4 py-20 text-center sm:py-28">
             <h2 className="text-4xl font-bold text-balance sm:text-5xl">{d.cta.title[locale]}</h2>
             <p className="mt-5 text-lg text-ink-soft">{d.cta.body[locale]}</p>

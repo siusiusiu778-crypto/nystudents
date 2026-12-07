@@ -9,18 +9,14 @@ export const tsi = {
   approachLayout: "columns" as const,
   whoLayout: "split" as const,
   whoImage: "/images/tsi-who.webp",
-  theme: { accent: "#289dd2", soft: "#f6f6f4", soft2: "#ecece9" },
+  theme: { accent: "#289dd2", soft: "#f6f6f4", soft2: "#ecece9", approachBg: "#f2f7fa", ctaBg: "#ffffff" },
   eyebrow: { en: "Dental Care · Boston & New York", zh: "牙科诊所 · 波士顿与纽约" } as Text,
   hero: {
-    title: { en: "The Smile Institute", zh: "The Smile Institute" } as Text,
+    title: { en: "Your smile, explained in your language.", zh: "你的牙齿，用你的语言讲清楚。" } as Text,
     cta: { en: "Learn More", zh: "了解更多" } as Text,
     body: {
-      zh: "在美国看牙，从预约到治疗都能用中文沟通。",
-      en: "Dental care in the U.S., with Chinese and English support from your first call to your final visit.",
-    } as Text,
-    body2: {
-      zh: "The Smile Institute（TSI 牙科）是 OSSC Group 旗下的牙科品牌。2019 年，TSI 在波士顿地区的 Brookline 开设首家诊所，并于 2022 年在纽约曼哈顿开设第二家诊所。TSI 由全科牙医和专科医生共同接诊，两地诊所均提供中英文沟通支持，方便患者预约面诊、了解治疗方案，并在治疗前确认保险与费用。",
-      en: "The Smile Institute (TSI) is part of OSSC Group. We opened our first clinic in Brookline, near Boston, in 2019, and a second in Manhattan in 2022. General dentists and specialists work side by side, and both clinics offer Chinese and English support, so you can book a consultation, understand your options, and confirm insurance and costs before treatment begins.",
+      zh: "The Smile Institute（TSI 牙科）是 OSSC Group 旗下的牙科品牌，在波士顿 Brookline（2019 年）和纽约曼哈顿（2022 年）设有诊所。全科牙医与专科医生共同接诊，全程中英文沟通，让您在治疗开始前，就清楚治疗方案、保险与费用。",
+      en: "The Smile Institute (TSI) is part of OSSC Group, with clinics in Brookline, Boston (2019) and Manhattan (2022). General dentists and specialists work side by side, in Chinese and English, so you understand your options, insurance and costs before treatment begins.",
     } as Text,
   },
   services: {
@@ -132,22 +128,18 @@ export const tsi = {
   },
   network: {
     label: { en: "Professional Network", zh: "专业资源" } as Text,
-    title: { en: "Two Cities. General and Specialty Care.", zh: "两地医生团队，覆盖全科与专科牙科。" } as Text,
+    title: { en: "One doctor team in Boston and New York, from general care to Invisalign.", zh: "波士顿与纽约，同一支医生团队，从全科到隐适美。" } as Text,
     body: {
-      zh: "TSI 在波士顿和纽约设有医生团队，涵盖全科牙科、正畸、口腔外科及牙周专科。Dr. Liang Yang 在两地接诊。根据诊所资料，杨医生获 Invisalign Diamond 级别认证，并为其他牙医提供隐适美技术培训。",
-      en: "TSI has doctor teams in Boston and New York covering general dentistry, orthodontics, oral surgery and periodontics. Dr. Liang Yang sees patients at both. According to clinic materials, Dr. Yang holds Invisalign Diamond-level certification and trains other dentists in Invisalign.",
+      zh: "TSI 的医生团队涵盖全科牙科、正畸、口腔外科及牙周专科。Dr. Liang Yang 在两地接诊；根据诊所资料，杨医生获 Invisalign Diamond 级别认证，并为其他牙医提供隐适美技术培训。",
+      en: "Our doctors cover general dentistry, orthodontics, oral surgery and periodontics. Dr. Liang Yang sees patients at both clinics and, according to clinic materials, holds Invisalign Diamond-level certification and trains other dentists in Invisalign.",
     } as Text,
+    quoteLayout: true,
+    statsLayout: "inline" as const,
     /** 数据格：数字 + 说明 */
     stats: [
-      { value: "2019", label: { zh: "波士顿 Brookline 首家诊所", en: "Brookline, Boston clinic opens" } },
-      { value: "2022", label: { zh: "纽约曼哈顿第二家诊所", en: "Manhattan, New York clinic opens" } },
       { value: "~2,000", label: { zh: "累计隐适美治疗案例", en: "Invisalign cases treated" } },
       { value: "~1,500", label: { zh: "已完成治疗的案例", en: "Cases completed" } },
     ] as { value: string; label: Text }[],
-    note: {
-      zh: "据诊所资料，TSI 曾获 Zocdoc Loyal Patients Award（2019–2023），并曾作为哈佛大学牙学院正畸临床观摩合作教学点。",
-      en: "According to clinic materials, TSI received the Zocdoc Loyal Patients Award (2019–2023) and has served as a partner site for orthodontic clinical observation for Harvard School of Dental Medicine.",
-    } as Text,
   },
   cta: {
     label: { en: "Learn More", zh: "了解更多" } as Text,
