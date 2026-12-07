@@ -4,6 +4,7 @@ import { cities } from "@/data/cities";
 import { servicesByDisplay } from "@/data/services";
 import LanguageSwitch from "./LanguageSwitch";
 import MobileMenu from "./MobileMenu";
+import NavDropdown from "./NavDropdown";
 
 export default function Header({
   locale,
@@ -61,25 +62,13 @@ export default function Header({
               );
             }
             return (
-              <div key={l.href} className="group relative">
-                <Link href={l.href} className={linkClass}>
-                  {l.label}
-                </Link>
-                <div className="invisible absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                  <ul className="min-w-[200px] rounded-sm border border-line bg-white py-2 shadow-lg">
-                    {l.children.map((c) => (
-                      <li key={c.href}>
-                        <Link
-                          href={c.href}
-                          className="block px-4 py-2 text-[0.86rem] whitespace-nowrap text-ink-soft hover:bg-brand-soft hover:text-foreground"
-                        >
-                          {c.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+              <NavDropdown
+                key={l.href}
+                href={l.href}
+                label={l.label}
+                items={l.children}
+                linkClass={linkClass}
+              />
             );
           })}
         </nav>
