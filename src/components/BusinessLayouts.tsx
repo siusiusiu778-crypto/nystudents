@@ -1,3 +1,4 @@
+import BizRowReveal from "@/components/BizRowReveal";
 import ImageSlot from "@/components/ImageSlot";
 import { homeImages } from "@/data/homeImages";
 import type { Dictionary } from "@/lib/i18n";
@@ -26,7 +27,7 @@ export default function BusinessLayouts({
   t: Dictionary;
   layout: BizLayout;
   /** 仅 chips 版：显示第几排（0 或 1） */
-  part?: 0 | 1;
+  part?: 0 | 1 | "all";
 }) {
   const b = t.home.businesses;
   const groups = b.groups as Group[];
@@ -252,24 +253,28 @@ export default function BusinessLayouts({
 
   // H. 色块卡片：文字为主，品牌做成标签，图片放在卡片底部。
   // part 选择显示第几排（每排两张）：首页把两排放在两个 section 里，后一个 section 向上盖住前一个。
-  const row = groups.slice(part * 2, part * 2 + 2);
-  return (
+  const row = part === "all" ? groups : groups.slice(part * 2, part * 2 + 2);
+  const base = part === "all" ? 0 : part * 2;
+  const animate = part !== 0;
+  const grid = (
     <div className="grid gap-5 md:grid-cols-2 lg:min-h-[531px]">
       {row.map((g, k) => {
-        const i = part * 2 + k;
+        const i = base + k;
         return (
           <div
             key={g.title}
-            className="flex h-full flex-col rounded-[24px] border border-line bg-white p-7 sm:p-9"
+            style={{ "--k": k } as React.CSSProperties}
+            className={`flex h-full flex-col rounded-[24px] border border-line bg-white p-7 sm:p-9 ${animate ? "biz-card" : ""}`}
           >
             <p className="text-sm font-medium t-faint">{num(i)}</p>
             <h3 className="mt-3 text-2xl font-bold sm:text-3xl">{g.title}</h3>
             <p className="mt-3 t-muted">{g.body}</p>
             <ul className="mt-5 flex flex-wrap gap-2">
-              {g.brands.split(" · ").map((n) => (
+              {g.brands.split(" · ").map((n, ti) => (
                 <li
                   key={n}
-                  className="rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-medium"
+                  style={{ "--t": ti } as React.CSSProperties}
+                  className={`rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-medium ${animate ? "biz-tag" : ""}`}
                 >
                   {n}
                 </li>
@@ -279,11 +284,12 @@ export default function BusinessLayouts({
               src={img(i)}
               alt={g.title}
               t={t}
-              className="mt-7 min-h-[255px] flex-1 rounded-[14px]"
+              className={`mt-7 min-h-[255px] flex-1 rounded-[14px] ${animate ? "biz-img" : ""}`}
             />
           </div>
         );
       })}
     </div>
   );
+  return animate ? <BizRowReveal>{grid}</BizRowReveal> : grid;
 }

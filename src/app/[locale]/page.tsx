@@ -107,11 +107,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
       */}
 
-      {/* 03 Our businesses：标题 section + 卡片区。
-          第一排卡片（01、02）在桌面上滚到顶部后钉住，第二排（03、04）连同整块背景向上滑过来把它盖住。 */}
+      {/* 03 Our businesses：标题 + 四张卡片合成一个板块（进入视口时从中间散开） */}
       <section
         id="businesses"
-        className="l-section l-bg-white scroll-mt-20 !pb-[var(--space-block-gap)]"
+        className="l-section l-bg-white scroll-mt-20"
       >
         <div className="l-container">
           {eyebrow(h.businesses.label)}
@@ -121,23 +120,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <p className="mt-[var(--space-heading-gap)] max-w-3xl text-lg t-muted">
             {h.businesses.body}
           </p>
+          <div className="mt-[var(--space-block-gap)]">
+            <BusinessLayouts t={t} layout="chips" part="all" />
+          </div>
+          <div className="mt-[var(--space-block-gap)]">
+            <Link href={`/${locale}/services`} className={primaryBtn}>
+              {h.businesses.cta}
+            </Link>
+          </div>
         </div>
       </section>
-      <div className="l-bg-white">
-        <div className="l-container pb-5 lg:sticky lg:top-[5.5rem] lg:pb-0">
-          <BusinessLayouts t={t} layout="chips" part={0} />
-        </div>
-        <section className="l-bg-white relative z-10 pt-0 pb-24 lg:pt-[36px]">
-          <div className="l-container">
-            <BusinessLayouts t={t} layout="chips" part={1} />
-            <div className="mt-[var(--space-block-gap)]">
-              <Link href={`/${locale}/services`} className={primaryBtn}>
-                {h.businesses.cta}
-              </Link>
-            </div>
-          </div>
-        </section>
-      </div>
 
       {/* 版本对比：A 卡片轮播 / B 重叠扇形（选定后删掉另一个） */}
       {/* 已隐藏 版本 A（卡片轮播）；要恢复，取消下面两行注释

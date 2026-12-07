@@ -72,14 +72,6 @@ const meta: Record<
       { zh: "保障", en: "Safety" },
     ],
   },
-  wukong: {
-    img: "/images/showcase-party.webp",
-    tags: [
-      { zh: "传媒", en: "Media" },
-      { zh: "内容", en: "Content" },
-      { zh: "品牌", en: "Brand" },
-    ],
-  },
   foundation: {
     img: "/images/biz-community.webp",
     tags: [

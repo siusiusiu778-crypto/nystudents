@@ -381,3 +381,192 @@ h3 {
     opacity: 1;
   }
 }
+
+/* ===== 业务四张卡片入场动效：像翻页一样从上沿「翻落」，按 01→04 依次（BizRowReveal） ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .biz-row {
+    perspective: 1400px;
+  }
+  .biz-row .biz-card {
+    opacity: 0;
+    transform-origin: 50% 0%;
+    transform: rotateX(-80deg);
+    backface-visibility: hidden;
+    transition:
+      opacity 0.4s ease,
+      transform 1s cubic-bezier(0.22, 1.25, 0.36, 1);
+    transition-delay: calc(var(--k, 0) * 180ms);
+  }
+  .biz-row[data-in] .biz-card {
+    opacity: 1;
+    transform: none;
+  }
+  /* 图片：对焦效果 —— 先是放大、过亮、虚焦的状态，再慢慢拉焦、缩回、恢复正常亮度 */
+  .biz-row .biz-img > * {
+    filter: blur(22px) brightness(1.5) saturate(0.6);
+    transform: scale(1.3);
+    transition:
+      filter 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 2s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--k, 0) * 180ms + 600ms);
+  }
+  .biz-row[data-in] .biz-img > * {
+    filter: none;
+    transform: scale(1);
+  }
+  /* 品牌标签：依次「啪」地弹出 */
+  .biz-row .biz-tag {
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      opacity 0.3s ease,
+      transform 0.5s cubic-bezier(0.34, 1.8, 0.64, 1);
+    transition-delay: calc(var(--k, 0) * 180ms + 800ms + var(--t, 0) * 90ms);
+  }
+  .biz-row[data-in] .biz-tag {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Aura 页：每个板块各自的入场动效（Appear 组件） ===== */
+@media (prefers-reduced-motion: no-preference) {
+  /* focus（Hero 文字）：由虚焦变清晰，逐项错开 */
+  [data-ap="focus"] > * {
+    opacity: 0;
+    filter: blur(14px);
+    transition: opacity 0.9s ease, filter 1.1s ease;
+  }
+  [data-ap="focus"][data-in] > * {
+    opacity: 1;
+    filter: none;
+  }
+  /* wipe（Hero 图片）：从左到右擦开，图片同时缩回 */
+  [data-ap="wipe"] > * {
+    clip-path: inset(0 100% 0 0 round 2rem);
+    transition: clip-path 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+  }
+  [data-ap="wipe"] img {
+    transform: scale(1.25);
+    transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  }
+  [data-ap="wipe"][data-in] > * {
+    clip-path: inset(0 0 0 0 round 2rem);
+  }
+  [data-ap="wipe"][data-in] img {
+    transform: scale(1);
+  }
+  /* flip（Our Services 四张卡）：像翻页一样从上沿翻落，依次出现 */
+  [data-ap="flip"] {
+    perspective: 1400px;
+  }
+  [data-ap="flip"] li {
+    opacity: 0;
+    transform-origin: 50% 0%;
+    transform: rotateX(-80deg);
+    transition:
+      opacity 0.4s ease,
+      transform 1s cubic-bezier(0.22, 1.25, 0.36, 1);
+  }
+  [data-ap="flip"][data-in] li {
+    opacity: 1;
+    transform: none;
+  }
+  /* drop（Who we serve）：照片像拍立得一样斜着落下、摆正；文字从左到右逐行擦出 */
+  [data-ap="drop"] > div > :first-child {
+    opacity: 0;
+    transform: translateY(-70px) rotate(-9deg) scale(0.88);
+    transition:
+      opacity 0.5s ease,
+      transform 1.1s cubic-bezier(0.34, 1.5, 0.5, 1);
+  }
+  /* 文字：像荧光笔划过一样，从左到右逐行「擦」出来 */
+  [data-ap="drop"] > div > :last-child > * {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  [data-ap="drop"] > div > :last-child > :nth-child(1) { transition-delay: 0.45s; }
+  [data-ap="drop"] > div > :last-child > :nth-child(2) { transition-delay: 0.6s; }
+  [data-ap="drop"] > div > :last-child > :nth-child(3) { transition-delay: 0.75s; }
+  [data-ap="drop"][data-in] > div > :first-child {
+    opacity: 1;
+    transform: none;
+  }
+  [data-ap="drop"][data-in] > div > :last-child > * {
+    clip-path: inset(0 0 0 0);
+  }
+  /* shutter（Technology 品牌格）：先是一条细线，像百叶窗一样上下拉开，品牌名再逐个浮现 */
+  [data-ap="shutter"] ul {
+    clip-path: inset(49% 0 49% 0 round 1rem);
+    transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  [data-ap="shutter"][data-in] ul {
+    clip-path: inset(0 0 0 0 round 1rem);
+  }
+  [data-ap="shutter"] li > * {
+    opacity: 0;
+    filter: blur(6px);
+    transition: opacity 0.7s ease, filter 0.7s ease;
+  }
+  [data-ap="shutter"][data-in] li > * {
+    opacity: 1;
+    filter: none;
+  }
+  /* zoom（底部 CTA）：标题从放大虚焦收拢，正文和按钮跟上 */
+  [data-ap="zoom"] h2 {
+    opacity: 0;
+    transform: scale(1.3);
+    filter: blur(16px);
+    transition:
+      opacity 0.9s ease,
+      transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 1.1s ease;
+  }
+  [data-ap="zoom"] p,
+  [data-ap="zoom"] a {
+    opacity: 0;
+    transform: scale(0.9);
+    transition:
+      opacity 0.7s ease 0.6s,
+      transform 0.8s cubic-bezier(0.34, 1.5, 0.64, 1) 0.6s;
+  }
+  [data-ap="zoom"] a {
+    transition-delay: 0.85s;
+  }
+  [data-ap="zoom"][data-in] h2 {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  [data-ap="zoom"][data-in] p,
+  [data-ap="zoom"][data-in] a {
+    opacity: 1;
+    transform: none;
+  }
+  [data-ap="focus"] > *:nth-child(1) { transition-delay: 0ms; }
+  [data-ap="flip"] li:nth-child(1) { transition-delay: 0ms; }
+  [data-ap="focus"] > *:nth-child(2) { transition-delay: 110ms; }
+  [data-ap="flip"] li:nth-child(2) { transition-delay: 180ms; }
+  [data-ap="focus"] > *:nth-child(3) { transition-delay: 220ms; }
+  [data-ap="flip"] li:nth-child(3) { transition-delay: 360ms; }
+  [data-ap="focus"] > *:nth-child(4) { transition-delay: 330ms; }
+  [data-ap="flip"] li:nth-child(4) { transition-delay: 540ms; }
+  [data-ap="focus"] > *:nth-child(5) { transition-delay: 440ms; }
+  [data-ap="flip"] li:nth-child(5) { transition-delay: 720ms; }
+  [data-ap="focus"] > *:nth-child(6) { transition-delay: 550ms; }
+  [data-ap="flip"] li:nth-child(6) { transition-delay: 900ms; }
+  [data-ap="focus"] > *:nth-child(7) { transition-delay: 660ms; }
+  [data-ap="flip"] li:nth-child(7) { transition-delay: 1080ms; }
+  [data-ap="focus"] > *:nth-child(8) { transition-delay: 770ms; }
+  [data-ap="flip"] li:nth-child(8) { transition-delay: 1260ms; }
+  [data-ap="shutter"] li:nth-child(1) > * { transition-delay: 800ms; }
+  [data-ap="shutter"] li:nth-child(2) > * { transition-delay: 910ms; }
+  [data-ap="shutter"] li:nth-child(3) > * { transition-delay: 1020ms; }
+  [data-ap="shutter"] li:nth-child(4) > * { transition-delay: 1130ms; }
+  [data-ap="shutter"] li:nth-child(5) > * { transition-delay: 1240ms; }
+  [data-ap="shutter"] li:nth-child(6) > * { transition-delay: 1350ms; }
+  [data-ap="shutter"] li:nth-child(7) > * { transition-delay: 1460ms; }
+  [data-ap="shutter"] li:nth-child(8) > * { transition-delay: 1570ms; }
+  [data-ap="shutter"] li:nth-child(9) > * { transition-delay: 1680ms; }
+  [data-ap="shutter"] li:nth-child(10) > * { transition-delay: 1790ms; }
+}

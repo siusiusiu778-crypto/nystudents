@@ -71,7 +71,7 @@ export default async function CareerPage({ params }: PageProps<"/[locale]/career
                 className="rounded-[20px] border border-line bg-white p-7"
               >
                 <p className="text-sm font-medium text-[#282f83]">{num(i)}</p>
-                <h3 className="mt-6 text-xl font-bold">{it.title[locale]}</h3>
+                <h3 className="mt-6 text-xl font-bold sm:min-h-14">{it.title[locale]}</h3>
                 <p className="mt-3 leading-relaxed text-[#857d75]">
                   {it.desc[locale]}
                 </p>

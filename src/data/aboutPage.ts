@@ -118,6 +118,11 @@ export const about = {
         zh: "更多精彩即将到来，我们期待下一步的成果。",
       },
     ] as Text[],
+    steps: [
+      { en: "NEW YORK", zh: "起点 纽约" },
+      { en: "EXPANDING", zh: "不断拓展" },
+      { en: "NEXT", zh: "下一步" },
+    ] as Text[],
     cta: { en: "Explore Our Businesses", zh: "探索我们的业务" } as Text,
   },
 };

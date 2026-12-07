@@ -89,6 +89,90 @@ export const posts: Post[] = [
     date: { zh: "2026年10月", en: "Oct 2026" },
     read: { zh: "3 分钟阅读", en: "3 min read" },
   },
+  {
+    slug: "shipping",
+    img: "/images/showcase-moving.webp",
+    title: {
+      zh: "寄行李回国还是留在纽约？暑假前的打包与寄送清单",
+      en: "Ship it home or store it here? A pre-summer packing checklist",
+    },
+    excerpt: {
+      zh: "行李怎么寄最省钱、哪些东西不能寄，一篇讲清楚。",
+      en: "The cheapest ways to ship, and what you can't send.",
+    },
+    tags: [{ zh: "生活", en: "Lifestyle" },
+      { zh: "寄送", en: "Shipping" }],
+    author,
+    date: { zh: "2026年9月", en: "Sep 2026" },
+    read: { zh: "4 分钟阅读", en: "4 min read" },
+  },
+  {
+    slug: "career-prep",
+    img: "/images/career-hero.jpg",
+    title: {
+      zh: "毕业前一年，留学生求职该做的 5 件事",
+      en: "5 things to do a year before graduation to prepare for your job search",
+    },
+    excerpt: {
+      zh: "简历、实习、OPT 时间线，我们的职业顾问怎么建议。",
+      en: "Resume, internships, and the OPT timeline — advice from our career coaches.",
+    },
+    tags: [{ zh: "求职", en: "Career" },
+      { zh: "OPT", en: "OPT" }],
+    author,
+    date: { zh: "2026年9月", en: "Sep 2026" },
+    read: { zh: "6 分钟阅读", en: "6 min read" },
+  },
+  {
+    slug: "campus-life",
+    img: "/images/showcase-campus.webp",
+    title: {
+      zh: "开学季：纽约各大校区周边吃住行速览",
+      en: "Back to school: a quick guide to life around NYC campuses",
+    },
+    excerpt: {
+      zh: "从宿舍到地铁，一张图看懂各校区周边。",
+      en: "From dorms to subway lines, a quick look around each campus.",
+    },
+    tags: [{ zh: "留学指南", en: "Guide" },
+      { zh: "新生", en: "New students" }],
+    author,
+    date: { zh: "2026年8月", en: "Aug 2026" },
+    read: { zh: "5 分钟阅读", en: "5 min read" },
+  },
+  {
+    slug: "skincare",
+    img: "/images/showcase-aura.webp",
+    title: {
+      zh: "换季皮肤状态不稳定？医美顾问的护肤小建议",
+      en: "Seasonal skin acting up? Simple tips from an aesthetics advisor",
+    },
+    excerpt: {
+      zh: "学业压力大、作息乱，皮肤也会受影响。",
+      en: "Stress and irregular sleep show up on your skin too.",
+    },
+    tags: [{ zh: "健康", en: "Health" }],
+    author,
+    date: { zh: "2026年8月", en: "Aug 2026" },
+    read: { zh: "3 分钟阅读", en: "3 min read" },
+  },
+  {
+    slug: "event-recap",
+    img: "/images/showcase-event.jpg",
+    title: {
+      zh: "迎新活动回顾：200 位新同学在纽约见面了",
+      en: "Welcome event recap: 200 new students meet in New York",
+    },
+    excerpt: {
+      zh: "现场照片、同学分享和下一场活动预告。",
+      en: "Photos, student voices, and a preview of what's next.",
+    },
+    tags: [{ zh: "故事", en: "Stories" },
+      { zh: "活动", en: "Events" }],
+    author,
+    date: { zh: "2026年8月", en: "Aug 2026" },
+    read: { zh: "3 分钟阅读", en: "3 min read" },
+  },
 ];
 
 export const newsLabels = {

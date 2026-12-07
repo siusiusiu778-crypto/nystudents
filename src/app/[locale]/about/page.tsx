@@ -30,7 +30,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
     <>
       {/* 01 Hero：左右对半分屏，右侧图片铺满 */}
       <section className="l-bg-gray grid min-h-[calc(100svh-4.9rem)] grid-rows-[minmax(240px,42svh)_1fr] lg:grid-cols-2 lg:grid-rows-1">
-        <div className="order-2 flex items-center px-[var(--space-gutter)] py-12 lg:order-1 lg:py-20 lg:pr-20 lg:pl-[max(var(--space-gutter),calc((100vw-var(--space-container))/2+var(--space-gutter)))]">
+        <div className="order-2 flex items-center px-5 py-12 lg:order-1 lg:py-20 lg:pr-20 lg:pl-[max(var(--space-gutter),calc((100vw-var(--space-container))/2+var(--space-gutter)))]">
           <div>
             {eyebrow(a.hero.label[locale])}
             <h1 className="max-w-2xl text-4xl leading-[1.08] font-bold text-balance sm:text-6xl lg:text-7xl">
@@ -127,44 +127,36 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         </div>
       </section>
 
-      {/* 04 Looking ahead：圆角图片面板 */}
+      {/* 04 Looking ahead：横向时间线（起点 → 扩张 → 未来） */}
       <section id="ahead" className="l-section l-bg-white scroll-mt-16">
         <div className="l-container">
-          <div className="relative overflow-hidden rounded-[20px] bg-[var(--brand)] text-white [--btn-bg:#ffffff] [--btn-fg:#282f83] [--text-faint:rgba(255,255,255,0.6)]">
-            <Image
-              src={aboutImages.ahead}
-              alt=""
-              fill
-              sizes="(min-width: 1536px) 1440px, 100vw"
-              className="object-cover opacity-30 mix-blend-luminosity"
-            />
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-gradient-to-r from-[var(--brand)] via-[var(--brand)]/85 to-[var(--brand)]/40"
-            />
-            <div className="relative grid gap-10 p-8 sm:p-14 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:p-20">
-              <div className="flex flex-col justify-between gap-10">
-                <div>
-                  {eyebrow(a.ahead.label[locale])}
-                  <h2 className="text-4xl leading-[1.05] font-bold text-balance sm:text-6xl">
-                    {a.ahead.title[locale]}
-                  </h2>
-                </div>
-                <div>
-                  <Link
-                    href={`/${locale}/services`}
-                    className="btn-primary inline-block rounded-sm px-6 py-3 font-medium hover:opacity-90"
-                  >
-                    {a.ahead.cta[locale]} →
-                  </Link>
-                </div>
+          <div className="max-w-3xl">
+            {eyebrow(a.ahead.label[locale])}
+            <h2 className="text-4xl leading-[1.05] font-bold text-balance text-[var(--brand)] sm:text-6xl">
+              {a.ahead.title[locale]}
+            </h2>
+          </div>
+          <div className="relative mt-16 grid gap-10 lg:grid-cols-3 lg:gap-8">
+            <div aria-hidden className="absolute top-[11px] right-0 left-0 hidden h-px bg-[var(--brand)]/30 lg:block" />
+            {a.ahead.body.map((b, i) => (
+              <div key={b.en} className="relative">
+                <span
+                  className={`relative block h-[22px] w-[22px] rounded-full border-2 border-[var(--brand)] ${i === a.ahead.body.length - 1 ? "bg-white" : "bg-[var(--brand)]"}`}
+                />
+                <p className="mt-5 text-sm font-semibold tracking-widest text-[var(--brand)]">
+                  {a.ahead.steps[i][locale]}
+                </p>
+                <p className="mt-3 text-lg leading-relaxed text-neutral-700">{b[locale]}</p>
               </div>
-              <div className="grid content-start gap-4 text-lg leading-relaxed text-white/80 lg:pt-9">
-                {a.ahead.body.map((b) => (
-                  <p key={b.en}>{b[locale]}</p>
-                ))}
-              </div>
-            </div>
+            ))}
+          </div>
+          <div className="mt-14">
+            <Link
+              href={`/${locale}/services`}
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--brand)] px-6 py-3 font-medium text-white hover:opacity-90"
+            >
+              {a.ahead.cta[locale]} →
+            </Link>
           </div>
         </div>
       </section>

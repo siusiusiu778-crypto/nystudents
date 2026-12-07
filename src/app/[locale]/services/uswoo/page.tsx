@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import UswooCulture from "@/components/UswooCulture";
 import ImageSlot from "@/components/ImageSlot";
 import { getService } from "@/data/services";
 import { uswooPage as u } from "@/data/uswooPage";
@@ -25,7 +26,7 @@ function Eyebrow({ children }: { children: string }) {
 }
 
 const btn =
-  "btn-primary mt-8 inline-block rounded-full px-8 py-3.5 font-medium hover:opacity-90";
+  "group btn-primary mt-8 inline-flex items-center rounded-full px-8 py-3.5 font-medium hover:opacity-90";
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
 export default async function UswooPage({
@@ -37,8 +38,16 @@ export default async function UswooPage({
   const url = service.link.url;
   const ext = url ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
+  // 粉色主题：只在本页覆盖变量
+  const pink = {
+    "--btn-bg": "#f58aa3",
+    "--btn-fg": "#ffffff",
+    "--champagne": "#f9b4c4",
+    "--text-faint": "#FC8C94",
+} as React.CSSProperties;
+
   return (
-    <>
+    <div style={pink}>
       {/* Hero: 左文右图 */}
       <section className="l-bg-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-20 md:grid-cols-2 md:gap-16">
@@ -50,14 +59,15 @@ export default async function UswooPage({
               ← {t.services.back}
             </Link>
             <div className="mt-8">
-              <Eyebrow>{`USWOO · ${u.eyebrow[locale]}`}</Eyebrow>
+              <Eyebrow>{u.eyebrow[locale]}</Eyebrow>
             </div>
             <h1 className="mt-5 text-4xl leading-[1.1] font-bold sm:text-6xl">
               {u.title[locale]}
             </h1>
             <p className="mt-6 text-lg text-ink-soft">{u.hero.body[locale]}</p>
             <a href={url || "#services"} {...ext} className={btn}>
-              {u.hero.cta[locale]} {url ? "↗" : "↓"}
+              {u.hero.cta[locale]}
+              <span className="ml-0 max-w-0 overflow-hidden opacity-0 transition-all duration-300 group-hover:ml-2 group-hover:max-w-6 group-hover:opacity-100">{url ? "→" : "↓"}</span>
             </a>
           </div>
           <ImageSlot
@@ -82,11 +92,11 @@ export default async function UswooPage({
             </div>
             <p className="text-lg text-ink-soft">{u.services.body[locale]}</p>
           </div>
-          <ul className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-3 sm:items-start">
+          <ul className="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-3 sm:items-start">
             {u.services.items.map((o, i) => (
               <li
                 key={i}
-                className={`text-center ${i === 1 ? "sm:mt-16" : ""}`}
+                className={i === 1 ? "sm:mt-16" : ""}
               >
                 <div className="relative aspect-square overflow-hidden rounded-[1.25rem] bg-[var(--slot-bg)]">
                   {u.services.images[i] ? (
@@ -103,9 +113,9 @@ export default async function UswooPage({
                     </div>
                   )}
                 </div>
-                <p className="mt-6 text-sm t-faint">{num(i)}</p>
-                <h3 className="mt-1 text-xl font-semibold">{o.title[locale]}</h3>
-                <p className="mx-auto mt-2 max-w-[19rem] text-ink-soft">
+                <p className="mt-8 text-sm t-faint">{num(i)}</p>
+                <h3 className="mt-2 text-xl font-semibold">{o.title[locale]}</h3>
+                <p className="mt-5 text-sm leading-[1.9] text-ink-soft">
                   {o.desc[locale]}
                 </p>
               </li>
@@ -114,7 +124,7 @@ export default async function UswooPage({
         </div>
       </section>
 
-      {/* Target Audience: 左图右文 + 三条人群 */}
+      {/* Target Audience 左图右文 + 三条人群 */}
       <section className="l-bg-white">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:py-24 md:grid-cols-2 md:gap-16">
           <ImageSlot
@@ -128,7 +138,6 @@ export default async function UswooPage({
             <h2 className="mt-4 text-3xl font-bold text-balance sm:text-4xl">
               {u.audience.title[locale]}
             </h2>
-            <p className="mt-4 text-lg text-ink-soft">{u.audience.body[locale]}</p>
             <ol className="mt-8 border-t border-line">
               {u.audience.items.map((a, i) => (
                 <li
@@ -147,38 +156,20 @@ export default async function UswooPage({
         </div>
       </section>
 
-      {/* Our Culture: 三列文字 */}
-      <section className="l-bg-gray">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
-          <Eyebrow>{u.culture.label[locale]}</Eyebrow>
-          <h2 className="mt-4 max-w-2xl text-3xl font-bold text-balance sm:text-5xl">
-            {u.culture.title[locale]}
-          </h2>
-          <ul className="mt-12 grid gap-6 md:grid-cols-3">
-            {u.culture.items.map((c, i) => (
-              <li
-                key={i}
-                className="rounded-[1.25rem] border border-line bg-[var(--surface-white)] p-7"
-              >
-                <p className="text-sm t-faint">{num(i)}</p>
-                <h3 className="mt-3 text-xl font-semibold">{c.title[locale]}</h3>
-                <p className="mt-3 text-ink-soft">{c.desc[locale]}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* Our Culture：居中标题 + 三栏图标 */}
+      <UswooCulture culture={u.culture} locale={locale} />
 
       {/* CTA（-mb-20 抵消页脚的 mt-20，避免底部露出空白条） */}
-      <section className="-mb-20 bg-[var(--champagne)]/20">
+      <section className="-mb-20 l-bg-white">
         <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:py-28">
           <h2 className="text-4xl font-bold sm:text-5xl">{u.cta.title[locale]}</h2>
           <p className="mt-5 text-lg text-ink-soft">{u.cta.body[locale]}</p>
           <a href={url || "#"} {...ext} className={btn}>
-            {u.cta.button[locale]} ↗
+            {u.cta.button[locale]}
+            <span className="ml-0 max-w-0 overflow-hidden opacity-0 transition-all duration-300 group-hover:ml-2 group-hover:max-w-6 group-hover:opacity-100">→</span>
           </a>
         </div>
       </section>
-    </>
+    </div>
   );
 }

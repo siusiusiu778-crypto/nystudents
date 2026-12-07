@@ -1,3 +1,6 @@
+import { luminaryEducation } from "@/data/luminaryEducationPage";
+import { luminaryCareer } from "@/data/luminaryCareerPage";
+import { tsi } from "@/data/tsiPage";
 import type { Locale } from "@/lib/i18n";
 
 type Text = Record<Locale, string>;
@@ -44,11 +47,12 @@ const serviceList: Service[] = [
     icon: "🦷",
     name: { zh: "TSI 牙科诊所", en: "The Smile Institute" },
     summary: {
-      zh: "专业牙科服务，中文沟通，预约便捷。",
-      en: "Professional dental care with Chinese-speaking support.",
+      zh: "在美国看牙，从预约到治疗都能用中文沟通。",
+      en: "Dental care in the U.S., with Chinese-English support from booking to treatment.",
     },
-    offerings: pendingOfferings,
-    audience: pendingAudience,
+    // 详情页为独立页面（services/tsi），内容见 src/data/tsiPage.ts
+    offerings: tsi.services.items,
+    audience: tsi.who.items.map((w) => w.title),
     link: { url: "" },
   },
   {
@@ -56,11 +60,12 @@ const serviceList: Service[] = [
     icon: "🎓",
     name: { zh: "留明留学", en: "Luminary Education" },
     summary: {
-      zh: "留学相关服务，陪伴你的学业与申请之路。",
-      en: "Study-related services supporting your academic journey.",
+      zh: "以长远目光，规划每一种可能：覆盖中小学至博士阶段的美国升学规划。",
+      en: "Planning every possibility with the long view: U.S. admissions guidance from K-12 through doctoral studies.",
     },
-    offerings: pendingOfferings,
-    audience: pendingAudience,
+    // 详情页为独立页面（services/liuming），内容见 src/data/luminaryEducationPage.ts
+    offerings: luminaryEducation.services.items,
+    audience: luminaryEducation.who.items.map((w) => w.title),
     link: { url: "" },
   },
   {
@@ -68,11 +73,12 @@ const serviceList: Service[] = [
     icon: "💼",
     name: { zh: "留明求职", en: "Luminary Career" },
     summary: {
-      zh: "留学生求职与职业发展服务，介绍待补充。",
-      en: "Job search and career services for students; description coming soon.",
+      zh: "从职业探索，到理想未来：为在美留学生提供个性化求职与职业发展支持。",
+      en: "From career exploration to the future you want: personalized job search and career support for students in the U.S.",
     },
-    offerings: pendingOfferings,
-    audience: pendingAudience,
+    // 详情页为独立页面（services/luminary-career），内容见 src/data/luminaryCareerPage.ts
+    offerings: luminaryCareer.services.items,
+    audience: luminaryCareer.who.items.map((w) => w.title),
     link: { url: "" },
   },
   {
@@ -80,11 +86,28 @@ const serviceList: Service[] = [
     icon: "📦",
     name: { zh: "天寄线快递", en: "Skyline Express" },
     summary: {
-      zh: "中美快递与同城配送，安全可靠。",
-      en: "Reliable US-China and local express delivery.",
+      zh: "面向在美留学生的行李与包裹寄送服务，覆盖国际行李与美国境内寄送。免费预约取件，多对一客服，波士顿、Long Island City、曼哈顿设有线下门店。",
+      en: "Luggage and parcel shipping for students in the U.S., international and domestic. Free pickup booking, many-to-one customer support, and stores in Boston, Long Island City and Manhattan.",
     },
-    offerings: pendingOfferings,
-    audience: pendingAudience,
+    offerings: [
+      {
+        title: { zh: "国际行李邮寄", en: "International Luggage" },
+        desc: { zh: "美国寄往中国的国际行李寄送是我们的核心业务，也是毕业回国学生最常用的服务，并提供自主清关路线。", en: "Shipping luggage from the U.S. to China is our core service, and a common choice for students going home after graduation. Self-customs-clearance options are available." },
+      },
+      {
+        title: { zh: "美国境内行李邮寄", en: "U.S. Domestic Luggage" },
+        desc: { zh: "在美国境内搬家、换城市或换学校时，也可以用天寄线寄送行李。", en: "Moving between cities or schools within the U.S.? We ship luggage domestically too." },
+      },
+      {
+        title: { zh: "小包裹与信封邮寄", en: "Small Parcels & Envelopes" },
+        desc: { zh: "寄送小件物品、文件和信件，提供小包裹与信封寄送服务。", en: "For smaller items, documents and letters, with a dedicated service for parcels and envelopes." },
+      },
+    ],
+    audience: [
+      { zh: "在美国留学的学生：留学期间有行李或包裹寄送需求的学生。", en: "Students Studying in the U.S.: For students who need to send luggage or parcels at any point during their studies." },
+      { zh: "即将毕业、准备回国的学生：毕业后搬离宿舍，需要把行李寄回中国的学生。", en: "Graduating Students Heading Home: For students who are moving out and sending their luggage back to China after graduation." },
+      { zh: "有行李或小包裹寄送需求的学生：需要寄送国际或美国境内行李、小包裹和信封的学生。", en: "Anyone Shipping Luggage or Small Parcels: For anyone who needs to send international or domestic luggage, small parcels or envelopes." },
+    ],
     link: { url: "" },
   },
   {
@@ -143,23 +166,33 @@ const serviceList: Service[] = [
     icon: "🛡️",
     name: { zh: "OSSCINS 途美保险", en: "OSSCINS Insurance" },
     summary: {
-      zh: "留学生医疗、意外等保险咨询与办理。",
-      en: "Insurance advice and enrollment for health, accident and more.",
+      zh: "为在美留学和 OPT 阶段安排医疗保障。主要面向 F-1 全日制在校生及 F-1 OPT 毕业生，提供医疗保险计划选择与投保指引。",
+      en: "Health coverage for your studies and OPT in the U.S. For full-time F-1 students and F-1 OPT graduates: plan selection and enrollment guidance.",
     },
-    offerings: pendingOfferings,
-    audience: pendingAudience,
-    link: { url: "" },
-  },
-  {
-    slug: "wukong",
-    icon: "🐒",
-    name: { zh: "Wukong 悟空传媒", en: "Wukong Media" },
-    summary: {
-      zh: "Wukong 业务介绍待补充。",
-      en: "Wukong description coming soon.",
-    },
-    offerings: pendingOfferings,
-    audience: pendingAudience,
+    offerings: [
+      {
+        title: { zh: "F-1 在校生医疗保险", en: "F-1 Student Health Insurance" },
+        desc: { zh: "面向符合计划资格的 F-1 全日制在校生。对于允许使用校外保险申请豁免的学校，学生可以根据学校当期要求，对照计划的保障与费用，再决定是否申请替换学校保险。", en: "For full-time F-1 students who meet the plan's eligibility. If your school allows outside insurance for a waiver, compare the plan's coverage and cost against your school's current requirements before deciding whether to replace school insurance." },
+      },
+      {
+        title: { zh: "F-1 OPT 医疗保险", en: "F-1 OPT Health Insurance" },
+        desc: { zh: "面向处于 F-1 OPT 阶段、符合计划资格的毕业生。学生可根据自己的保障需求和预算，查看适用计划的费用、保障范围及生效日期。", en: "For eligible graduates on F-1 OPT. Review the cost, coverage and effective dates of the plans that apply, based on your coverage needs and budget." },
+      },
+      {
+        title: { zh: "学校保险豁免与投保指引", en: "School Waiver & Enrollment Guidance" },
+        desc: { zh: "协助学生了解学校保险豁免（Waiver）的申请要求、截止日期和提交步骤。学生通过保险业务官网自行投保，并在学校系统提交豁免申请。申请结果由学校审核决定。", en: "We explain the requirements, deadlines and steps for a school insurance waiver. You enroll through the insurance website and submit the waiver in your school's system; the school decides the result." },
+      },
+      {
+        title: { zh: "投保后使用指引", en: "Help After You Enroll" },
+        desc: { zh: "提供电子保险卡下载、网络内医生查询及续保指引。遇到医疗账单或理赔申请问题，可协助理解保单信息和申请流程，理赔结果由保险方按条款审核。", en: "E-card download, in-network doctor search and renewal guidance. For medical bills or claim questions, we help you understand your policy and the claim process; the insurer reviews claims under the policy terms." },
+      },
+    ],
+    audience: [
+      { zh: "即将赴美的 F-1 新生：面向入学前后需要安排医疗保险的新生，帮助他们了解学校的保险要求、可选计划及办理时间。", en: "Incoming F-1 Students: For new students who need to arrange health insurance around enrollment: your school's requirements, available plans and timing." },
+      { zh: "希望申请学校保险豁免的 F-1 在校生：面向所在学校允许申请校外保险豁免、希望比较保障和费用的全日制学生，提供计划查看与 Waiver 申请指引。", en: "F-1 Students Seeking a Waiver: For full-time students whose schools allow outside insurance waivers and who want to compare coverage and cost, with plan review and waiver guidance." },
+      { zh: "即将毕业并计划进入 OPT 的学生：面向正在确认校内保险何时结束、准备安排毕业后医疗保障的学生，帮助他们了解 OPT 计划的资格条件与可选生效日期。", en: "Students About to Start OPT: For students checking when school insurance ends and planning coverage after graduation: OPT plan eligibility and available effective dates." },
+      { zh: "已处于 F-1 OPT 阶段的毕业生：面向有投保或续保需求的 OPT 人群，提供计划选择、购买流程及投保后的使用指引。", en: "Graduates Already on F-1 OPT: For OPT graduates who need to enroll or renew: plan selection, the purchase process and guidance on using your coverage." },
+    ],
     link: { url: "" },
   },
   {
@@ -209,7 +242,6 @@ const displayOrder = [
   "luminary-career",
   "insurance",
   "express",
-  "wukong",
   "foundation",
 ];
 export const servicesByDisplay: Service[] = [...services].sort((a, b) => {

@@ -9,23 +9,23 @@ type Item = { title: Text; desc: Text };
  */
 export const uswooPage = {
   /** 页面大标题 */
-  title: { en: "USWOO Realty", zh: "美窝房产 USWOO" } as Text,
-  eyebrow: { en: "Rentals & Settling In", zh: "租房与安居" } as Text,
+  title: { en: "USWOO", zh: "美窝 USWOO" } as Text,
+  eyebrow: { en: "Find · Rent · Move In", zh: "找房 · 签约 · 入住" } as Text,
   hero: {
     body: {
-      en: "Rental and settling-in services to help you find your place in the city.",
-      zh: "租房与安居服务，帮你找到适合的城市和住处。",
+      en: "Apartment rentals in New York, with help from your first tour to your first night at home. We match you with the right neighborhood, walk you through every lease detail, and stay with you until you are settled in.",
+      zh: "纽约租房服务，从第一次看房到住进新家的第一晚，我们陪你走完。帮你挑选合适的区域，讲清每一条租约细节，直到你安顿下来。",
     } as Text,
     cta: { en: "Learn More", zh: "了解更多" } as Text,
-    image: "/images/showcase-home.webp",
+    image: "/images/uswoo-hero.webp",
   },
 
   services: {
     label: { en: "OUR SERVICES", zh: "业务介绍" } as Text,
     title: { en: "Find Your Place in the City.", zh: "找到属于你的城市生活。" } as Text,
     body: {
-      en: "USWOO Realty is the real estate brand of OSSC and has grown alongside OSSC since 2012. USWOO does more than help you find an apartment — it helps you decide where to live, how to settle in, and what comes next. Today, we operate across six core markets: New York and New Jersey, Chicago, Los Angeles, Washington, D.C., Philadelphia, and Boston.",
-      zh: "美窝房产（USWOO Realty）是 OSSC 旗下的房产服务品牌，自2012年起与 OSSC 共同成长。美窝不只是帮你找一套公寓，更帮助你判断住在哪里、如何安顿下来，以及接下来的每一步。目前业务覆盖纽约及新泽西、芝加哥、洛杉矶、华盛顿特区、费城和波士顿六大核心市场。",
+      en: "USWOO Realty is the real estate brand of OSSC and has grown alongside OSSC since 2012. USWOO does more than help you find an apartment — it helps you decide where to live, how to settle in, and what comes next.",
+      zh: "美窝房产（USWOO Realty）是 OSSC 旗下的房产服务品牌，自2012年起与 OSSC 共同成长。美窝不只是帮你找一套公寓，更帮助你判断住在哪里、如何安顿下来，以及接下来的每一步。",
     } as Text,
     items: [
       {
@@ -52,8 +52,8 @@ export const uswooPage = {
     ] as Item[],
     /** 顺序同 items；留空则显示「图片待补充」 */
     images: [
-      "/images/biz-realestate.webp",
-      "/images/showcase-moving.webp",
+      "/images/uswoo-neighborhood.webp",
+      "/images/uswoo-movein.webp",
       "/images/showcase-party.webp",
     ],
   },
@@ -63,10 +63,6 @@ export const uswooPage = {
     title: {
       en: "Here for Every Stage of Life in the U.S.",
       zh: "陪伴每一段在美国的生活。",
-    } as Text,
-    body: {
-      en: "USWOO is dedicated to people who study, live, and work in the U.S., offering practical rental and settling-in support that fits each stage of their housing needs.",
-      zh: "美窝长期致力于服务在美国学习、生活和工作的人群，根据不同阶段的居住需求，提供贴合实际的租房与安居支持。",
     } as Text,
     items: [
       {
@@ -107,22 +103,22 @@ export const uswooPage = {
       {
         title: { en: "A Team That Gets It", zh: "懂你的团队" },
         desc: {
-          en: "Every member of the USWOO team has studied abroad, and most graduated from well-known North American universities, so we understand what it's really like to find a home and settle in overseas.",
-          zh: "美窝的团队成员都有海外求学经历，大多毕业于北美知名院校，更能理解在异国找房和安家的真实处境。",
+          en: "Every member of the USWOO team has studied abroad, and most graduated from well-known North American universities, so we truly understand what it's really like to find a home and settle in overseas.",
+          zh: "美窝的团队成员都有海外求学经历，大多毕业于北美知名院校，更能亲身理解在异国找房和安家的真实处境。",
         },
       },
       {
         title: { en: "Communication at the Core", zh: "以沟通为核心" },
         desc: {
-          en: "We believe the core of real estate service is combining an understanding of the overseas property market with each client's specific needs, through good communication.",
-          zh: "美窝认为，房产服务的核心是把对海外房产市场的理解，通过良好的沟通与客户的具体需求结合起来。",
+          en: "We believe the core of real estate service is combining an understanding of the overseas property market with each client's specific needs, through good communication, so it fits each client.",
+          zh: "美窝认为，房产服务的核心是把对海外房产市场的理解，通过良好的沟通与客户的具体需求结合起来，让服务更贴合每位客户。",
         },
       },
       {
         title: { en: "Rooted Locally", zh: "扎根本地" },
         desc: {
-          en: "We have served more than 200,000 clients, complete more than 20,000 leases every year, and work with more than 300 developers, brokerages, and service providers, using real local experience to help every renter find a home.",
-          zh: "累计服务超过20万名客户，每年完成超过2万份租约，与300多家开发商、经纪公司及服务商合作，用真实的本地经验帮助每位租客找到家。",
+          en: "We have served more than 200,000 clients, complete more than 20,000 leases every year, and work with more than 300 developers, brokerages, and service providers, so every renter finds a home.",
+          zh: "累计服务超过20万名客户，每年完成超过2万份租约，与300多家开发商、经纪公司及服务商合作，帮助每位租客找到家。",
         },
       },
     ] as Item[],
