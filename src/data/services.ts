@@ -115,8 +115,8 @@ const serviceList: Service[] = [
     icon: "🏠",
     name: { zh: "Celehome", en: "Celehome" },
     summary: {
-      zh: "家居与居住相关服务，让你的新家更舒适。",
-      en: "Home and living services to make your place feel like home.",
+      zh: "扎根纽约，连接全球优质置业需求：曼哈顿高端住宅、购房咨询与交易协助。",
+      en: "Rooted in New York, connecting buyers worldwide: luxury Manhattan homes, buying advice and transaction support.",
     },
     offerings: pendingOfferings,
     audience: pendingAudience,

@@ -2,8 +2,12 @@ import type { BrandData } from "@/components/BrandPage";
 
 /** 留明求职详情页文案（来源：旧网整理 PDF；英文为参考翻译，待校对） */
 export const luminaryCareer: BrandData = {
-  // 主色天蓝，仅用于按钮和强调；背景为白灰
-  theme: { accent: "#1f78c1", soft: "#f6f6f4", soft2: "#ecece9" },
+  // 主色为留明 logo 蓝。Hero、服务人群、专业资源极浅蓝底；核心业务、服务理念、CTA 白底
+  theme: { accent: "#29b6e5", soft: "#f3f9fd", soft2: "#ecece9", whoBg: "#f3f9fd", approachBg: "#ffffff", ctaBg: "#ffffff" },
+  servicesLayout: "checklist",
+  whoLayout: "timeline",
+  whoFirst: true,
+  approachLayout: "numbered",
   eyebrow: { en: "Career Development for Students in the U.S.", zh: "在美留学生职业发展" },
   hero: {
     title: { en: "From Career Exploration to the Future You Want.", zh: "从职业探索，到理想未来。" },
@@ -27,6 +31,11 @@ export const luminaryCareer: BrandData = {
     items: [
       {
         title: { en: "Positioning & Career Planning", zh: "求职定位与职业规划" },
+        points: {
+          en: ["Industry and role assessment", "Personalized job search route", "Application strategy", "Background-building plan"],
+          zh: ["行业与岗位方向评估", "个性化求职路线", "申请策略", "背景提升计划"],
+        },
+        outcome: { en: "Know where to aim →", zh: "明确求职方向 →" },
         desc: {
           en: "We assess suitable industries and roles based on your major, strengths and goals, then build a personalized job search route, application strategy and background-building plan.",
           zh: "根据专业背景、个人能力及职业目标，评估适合的行业与岗位方向，制定个性化求职路线、申请策略及背景提升计划，帮助学生明确职业定位与发展路径。",
@@ -34,6 +43,11 @@ export const luminaryCareer: BrandData = {
       },
       {
         title: { en: "Resume & Application Materials", zh: "简历与求职材料优化" },
+        points: {
+          en: ["Resume reviews in Chinese and English", "Resumes tailored to target companies", "Cover letters and LinkedIn", "Thank-you letters"],
+          zh: ["中英文简历修改", "针对目标企业的定制化简历", "Cover Letter 与 LinkedIn", "Thank-you Letter"],
+        },
+        outcome: { en: "Be ready to apply →", zh: "做好申请准备 →" },
         desc: {
           en: "Resume reviews in Chinese and English, resumes tailored to target companies, and guidance on cover letters, LinkedIn and thank-you letters, so your experience and strengths stand out.",
           zh: "提供中英文简历修改、针对目标企业的定制化简历优化，以及 Cover Letter、LinkedIn、Thank-you Letter 等材料指导，更有效地展示个人经历、专业技能与竞争优势。",
@@ -41,6 +55,11 @@ export const luminaryCareer: BrandData = {
       },
       {
         title: { en: "1-on-1 Coaching & Interview Prep", zh: "一对一求职辅导与面试准备" },
+        points: {
+          en: ["One-on-one coaching", "Role and industry analysis", "Mock interviews", "Salary negotiation and pre-employment training"],
+          zh: ["一对一求职辅导", "岗位与行业分析", "Mock Interview 模拟面试", "薪酬谈判与职前培训"],
+        },
+        outcome: { en: "Be ready to interview →", zh: "做好面试准备 →" },
         desc: {
           en: "With industry mentors, we offer one-on-one coaching, role and industry analysis, interview training, mock interviews, salary negotiation and pre-employment training.",
           zh: "结合行业导师的专业经验，提供一对一求职辅导、岗位与行业分析、面试技巧训练、Mock Interview、薪酬谈判及职前培训。",
@@ -48,6 +67,11 @@ export const luminaryCareer: BrandData = {
       },
       {
         title: { en: "Job Matching & Resources", zh: "岗位匹配与求职资源支持" },
+        points: {
+          en: ["Job screening and application lists", "Application guidance", "Mentor referral opportunities", "Career news, industry talks, employer events"],
+          zh: ["职位筛选与岗位投递列表", "申请指导", "行业导师内推机会", "职业资讯、行业讲座与企业交流"],
+        },
+        outcome: { en: "Get the offer", zh: "拿到 Offer" },
         desc: {
           en: "Job screening, application lists, application guidance and mentor referral opportunities, plus career news, industry talks and employer events to understand hiring trends.",
           zh: "提供职位筛选、岗位投递列表、申请指导及行业导师内推机会，并结合职业发展资讯、行业讲座及企业交流资源，帮助学生了解招聘趋势、拓展职业视野。",
@@ -95,6 +119,7 @@ export const luminaryCareer: BrandData = {
     },
     items: [
       {
+        tag: { en: "Explore", zh: "探索阶段" },
         title: { en: "Undergraduates Exploring Careers", zh: "职业探索阶段的本科生" },
         desc: {
           en: "For students who want to understand the U.S. job market early: industry insight, career positioning, resume prep, skill building and internship planning.",
@@ -102,6 +127,7 @@ export const luminaryCareer: BrandData = {
         },
       },
       {
+        tag: { en: "Apply", zh: "申请阶段" },
         title: { en: "Undergraduates Applying for Internships & Jobs", zh: "实习与全职申请阶段的本科生" },
         desc: {
           en: "For students preparing for summer internships, campus recruiting and graduation jobs: target role planning, materials, interview coaching, applications and career resources.",
@@ -109,6 +135,7 @@ export const luminaryCareer: BrandData = {
         },
       },
       {
+        tag: { en: "Graduate school", zh: "研究生阶段" },
         title: { en: "Graduate Students", zh: "在读研究生" },
         desc: {
           en: "For students who want to use their graduate training to find U.S. internships and full-time roles: career direction, role matching, skill building, coaching and application support.",
@@ -116,6 +143,7 @@ export const luminaryCareer: BrandData = {
         },
       },
       {
+        tag: { en: "After graduation", zh: "毕业后" },
         title: { en: "Recent Graduates & Early-Stage Job Seekers", zh: "应届毕业生及毕业初期求职者" },
         desc: {
           en: "For international students applying for full-time U.S. jobs, including those on OPT: strategy adjustments, job screening, resume and interview polish, and career guidance.",
@@ -131,7 +159,32 @@ export const luminaryCareer: BrandData = {
       en: "Through U.S. employer relationships and an industry mentor network, we cover tech, finance, consulting, marketing and biotech, offering job search guidance and career resources close to the American job market. Our hiring partners include well-known companies such as those below, and mentors from different backgrounds help students understand hiring needs and prepare for internships and full-time roles.",
       zh: "依托美国本土企业关系及行业导师网络，服务范围覆盖科技、金融、咨询、市场及生物等专业领域，提供贴近美国就业市场的求职指导与职业资源支持。合作招聘企业涵盖以下知名企业，结合不同专业背景的行业导师经验，帮助学生了解行业招聘需求、拓展职业视野，并为实习与全职求职做好准备。",
     },
-    names: ["Google", "Microsoft", "Amazon", "Meta", "JPMorgan", "Goldman Sachs", "Deloitte", "BCG"],
+    industries: {
+      label: { en: "Industries", zh: "服务行业" },
+      items: [
+        { en: "Tech", zh: "科技" },
+        { en: "Finance", zh: "金融" },
+        { en: "Consulting", zh: "咨询" },
+        { en: "Marketing", zh: "市场" },
+        { en: "Biotech", zh: "生物" },
+      ],
+    },
+    namesLabel: { en: "Hiring partners include", zh: "合作招聘企业包括" },
+    // 左图右 logo 墙。logo 文件待补充：放到 public/images/logos/ 后填 src，未填时显示企业名
+    logoWall: {
+      image: "/images/showcase-event.jpg",
+      imageAlt: { en: "A student reviewing documents at a desk", zh: "学生在桌前查看资料" },
+      logos: [
+        { name: "Google" },
+        { name: "Microsoft" },
+        { name: "Amazon" },
+        { name: "Meta" },
+        { name: "JPMorgan" },
+        { name: "Goldman Sachs" },
+        { name: "Deloitte" },
+        { name: "BCG" },
+      ],
+    },
   },
   cta: {
     title: { en: "Start Your Career Journey.", zh: "开启属于你的职业发展之路。" },

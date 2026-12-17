@@ -2,6 +2,12 @@ import type { BrandData } from "@/components/BrandPage";
 
 /** 留明留学详情页文案（来源：旧网整理 PDF；英文为参考翻译，待校对） */
 export const luminaryEducation: BrandData = {
+  /** Hero、教育理念色块、专业资源用极浅蓝；核心业务、服务人群、CTA 白底；主色为留明 logo 蓝 */
+  theme: { accent: "#29b6e5", heroBg: "#f3f9fd", soft: "#ffffff", soft2: "#ecece9", approachBg: "#f3f9fd", networkBg: "#f3f9fd", ctaBg: "#ffffff" },
+  // 按设计稿：核心业务横排列表、教育理念圆角色块、服务人群阶梯卡片、专业资源数字在下
+  servicesLayout: "rows",
+  approachLayout: "panel",
+  whoLayout: "stairs",
   eyebrow: { en: "U.S. Education & Admissions Planning", zh: "美国教育与升学规划" },
   hero: {
     title: { en: "Planning Every Possibility, With the Long View.", zh: "以长远目光，规划每一种可能。" },
@@ -84,6 +90,7 @@ export const luminaryEducation: BrandData = {
       },
     ],
   },
+  // 各阶段小标签 tag 与相关服务 chips 按设计稿补充，中文为参考翻译（待校对）
   who: {
     label: { en: "Who We Serve", zh: "服务人群" },
     title: { en: "With You at Every Stage of Learning.", zh: "陪伴不同阶段的求学与成长。" },
@@ -93,6 +100,8 @@ export const luminaryEducation: BrandData = {
     },
     items: [
       {
+        tag: { en: "K-12", zh: "中小学" },
+        chips: [{ en: "Admissions", zh: "升学申请" }, { en: "Summer & Enrichment", zh: "夏校与背景提升" }],
         title: { en: "K-12 Students & Families", zh: "中小学生及家庭" },
         desc: {
           en: "For students and families planning to enter U.S. K-12 schools: school applications, academic planning, standardized test prep, activities and long-term guidance.",
@@ -100,6 +109,8 @@ export const luminaryEducation: BrandData = {
         },
       },
       {
+        tag: { en: "High School", zh: "高中" },
+        chips: [{ en: "Admissions", zh: "升学申请" }, { en: "Summer & Enrichment", zh: "夏校与背景提升" }, { en: "Career & Research", zh: "生涯与科研" }],
         title: { en: "High School Students & Undergraduate Applicants", zh: "高中生及本科申请者" },
         desc: {
           en: "For students applying to U.S. colleges: major exploration, school selection, summer programs and research planning, enrichment and application guidance.",
@@ -107,6 +118,8 @@ export const luminaryEducation: BrandData = {
         },
       },
       {
+        tag: { en: "Undergraduate", zh: "本科" },
+        chips: [{ en: "Transfer & Grad", zh: "转学与硕博" }, { en: "Summer & Enrichment", zh: "夏校与背景提升" }, { en: "Career & Research", zh: "生涯与科研" }],
         title: { en: "Current Undergraduates & Transfer Students", zh: "本科在读及转学学生" },
         desc: {
           en: "For students who want to refine their academic path, transfer, or plan further study: course planning, major changes, CC to UC, research and internships, and early graduate-application prep.",
@@ -114,6 +127,8 @@ export const luminaryEducation: BrandData = {
         },
       },
       {
+        tag: { en: "Master's & PhD", zh: "硕博" },
+        chips: [{ en: "Transfer & Grad", zh: "转学与硕博" }, { en: "Career & Research", zh: "生涯与科研" }],
         title: { en: "Master's & Doctoral Applicants", zh: "硕士及博士申请者" },
         desc: {
           en: "For graduates and current students pursuing further study: positioning, program analysis, academic enrichment, research planning and graduate application support.",
@@ -133,6 +148,7 @@ export const luminaryEducation: BrandData = {
       en: "Backed by U.S. schools, academic mentors and industry networks, along with research support from our Career Development Institute, we connect admissions planning with major, industry and career research to offer more forward-looking guidance.",
       zh: "依托美国本土院校、学术导师及行业资源网络，以及旗下生涯发展研究院的研究支持，留明教育将升学规划与专业、行业及职业发展研究相结合，为学生提供更具前瞻性的成长指导。",
     },
+    statsLayout: "below",
     stats: [
       { value: "2012", label: { en: "Founded in Boston", zh: "创立于美国波士顿" } },
       { value: "K–PhD", label: { en: "From K-12 to doctoral studies", zh: "覆盖中小学至博士阶段" } },
