@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Appear from "@/components/Appear";
 import ImageSlot from "@/components/ImageSlot";
+import { RouteSteps } from "@/components/StepsFlow";
+import WebMotion from "@/components/WebMotion";
 import { getDictionary, type Locale } from "@/lib/i18n";
 
 // 排版沿用 Aura 页：Hero → 服务 → 理念 → 人群 → 专业资源 → CTA。配色用品牌蓝的浅色调
@@ -17,10 +19,27 @@ function Eyebrow({ children }: { children: string }) {
 }
 
 type Text = Record<Locale, string>;
+
+/** 线性图标：教学楼、学位帽、翻开的书、显微镜、奖章 */
+const SERVICE_ICONS = {
+  school: "M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5M12 5V2h4v2h-4M8 12h.01M16 12h.01",
+  cap: "M22 9 12 5 2 9l10 4 10-4v6M6 10.6V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.4",
+  book: "M12 6C10 4.5 7 4 3 4v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2M12 6v14",
+  award: "M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12M8.5 14 7 22l5-3 5 3-1.5-8",
+  flag: "M5 22V3M5 4h13l-3 4.5 3 4.5H5",
+  compass: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M15.5 8.5l-2 5-5 2 2-5z",
+  heart: "M12 20s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.2-8 11-8 11z",
+  bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z",
+  rocket: "M12 15l-3-3c1-5 5-9 11-9 0 6-4 10-9 11zM9 12H5l2-4h4M12 15v4l4-2v-4M6 16c-2 .5-2.5 4-2.5 4.5 0 0 4-.5 4.5-2.5",
+  gem: "M6 3h12l4 6-10 12L2 9zM2 9h20M9 3 8 9l4 12 4-12-1-6",
+  microscope: "M6 21h12M9 21v-3M6 14h6M10 3h3v3h-3zM9 6h5v5a2.5 2.5 0 0 1-5 0zM14 8a6 6 0 0 1 0 12H9",
+};
 type Item = { title: Text; desc: Text };
 
 /** 业务线详情页（Aura 结构）所需文案，见 src/data/tsiPage.ts 等 */
 export type BrandData = {
+  /** "web" = 网站式滚动动效（上浮淡入、图片视差、数字滚动），替代默认的逐板块动效 */
+  motion?: "web";
   /** 配色：主色（按钮、编号等强调）/ 浅灰底 / 深一档灰底；不填则用品牌蓝 + 白灰 */
   theme?: {
     accent: string;
@@ -40,13 +59,15 @@ export type BrandData = {
     onAccent?: string;
     /** 同上：编号、小标题等文字用的颜色，默认等于 accent */
     accentText?: string;
+    /** 2×2 服务人群格子的分隔线颜色（可选）：主色太浅时单独指定 */
+    gridLine?: string;
   };
-  /** 核心业务区排版：默认四张错落卡片；"boxes" = 2×2 细边框白色卡片；"checklist" = 上下错落的白卡（顶部粗色边 + 打勾要点 + 卡片下方一句收获，取各项 points / outcome）；"bento" = 图片拼贴卡片（01 大图、02/03 右侧叠放、04 通栏；图片取各项 image，文字压在图片底部）；"rows" = 编号 / 标题 / 说明三栏的横排列表，细线分隔；"compare" = 两类产品并排对比表（取 services.compare） */
-  servicesLayout?: "boxes" | "bento" | "checklist" | "rows" | "compare";
+  /** 核心业务区排版：默认四张错落卡片；"boxes" = 2×2 细边框白色卡片；"checklist" = 上下错落的白卡（顶部粗色边 + 打勾要点 + 卡片下方一句收获，取各项 points / outcome）；"bento" = 图片拼贴卡片（01 大图、02/03 右侧叠放、04 通栏；图片取各项 image，文字压在图片底部）；"rows" = 编号 / 标题 / 说明三栏的横排列表，细线分隔；"icons" = 2×2 图标卡片（各项取 icon、brief 说明、points 关键词标签）；"compare" = 两类产品并排对比表（取 services.compare） */
+  servicesLayout?: "staggered" | "boxes" | "bento" | "checklist" | "rows" | "compare" | "icons";
   /** 服务理念区排版：默认左标题右列表；"columns" = 居中标题 + 三栏（TSI 使用）；"numbered" = 默认排版 + 01/02 编号；"cards" = 标题 + 一行白色卡片；"panel" = 白底上的一块圆角色块（approachBg），内含标题与竖线分隔的三栏；"checks" = 左标题右卡片，每张卡片前带勾选框 */
   approachLayout?: "columns" | "numbered" | "cards" | "panel" | "checks";
-  /** 服务人群区：默认 2×2 格子；"split" = 左图右文（图片取 whoImage，没填则用 Hero 图）；"row" = 一行四栏、竖线分隔；"list" = 两栏列表、浅底无框；"timeline" = 横向时间轴（各项可带阶段小标签 tag）；"stairs" = 阶梯卡片（底部对齐、逐级升高，最后一张主色填充；各项带 tag 与 chips） */
-  whoLayout?: "split" | "row" | "list" | "timeline" | "stairs";
+  /** 服务人群区：默认 2×2 格子；"split" = 左图右文（图片取 whoImage，没填则用 Hero 图）；"cards" = 两列横卡、左图右文（图片取各项 image）；"row" = 一行四栏、竖线分隔；"list" = 两栏列表、浅底无框；"timeline" = 横向时间轴（各项可带阶段小标签 tag）；"stairs" = 阶梯卡片（底部对齐、逐级升高，最后一张主色填充；各项带 tag 与 chips）；"accordion" = 左图右手风琴，一次展开一项（图片取 whoImage，没填显示占位） */
+  whoLayout?: "split" | "cards" | "row" | "list" | "timeline" | "stairs" | "accordion";
   whoImage?: string;
   /** "row" 排版时每栏上方加一张扁图（取各项 image，没填显示「图片待补充」） */
   whoRowImages?: boolean;
@@ -57,17 +78,21 @@ export type BrandData = {
   /** 为 true 时服务人群放在服务理念前面 */
   whoFirst?: boolean;
   eyebrow: Text;
-  hero: { title: Text; cta: Text; body: Text; body2?: Text };
+  /** titleCompact：标题字号收小，配合文案里的 \n 固定成两行 */
+  hero: { title: Text; titleCompact?: boolean; titleSmall?: boolean; cta: Text; body: Text; body2?: Text };
   services: {
     label: Text;
     title: Text;
+    /** 标题更小更宽，英文长标题控制在两行内 */
+    titleCompact?: boolean;
     body: Text;
-    items: (Item & { image?: string; points?: Record<Locale, string[]>; outcome?: Text })[];
+    items: (Item & { icon?: keyof typeof SERVICE_ICONS; brief?: Text; image?: string; points?: Record<Locale, string[]>; outcome?: Text })[];
     /** 对比表（"compare" 排版用）：两列产品名 + 若干行 */
     compare?: { columns: [Text, Text]; rows: { label: Text; cells: [Text, Text] }[] };
   };
-  approach: { label: Text; title: Text; body: Text; items: Item[] };
-  who: { label: Text; title: Text; body: Text; items: (Item & { tag?: Text; chips?: Text[]; image?: string })[] };
+  approach: { label: Text; title: Text; body: Text; items: (Item & { icon?: keyof typeof SERVICE_ICONS })[] };
+  /** 不填则不显示服务人群区 */
+  who?: { label: Text; title: Text; body: Text; items: (Item & { tag?: Text; chips?: Text[]; image?: string })[] };
   network: {
     label: Text;
     title: Text;
@@ -77,9 +102,31 @@ export type BrandData = {
     /** 为 true 时用「医生引言式」：大引号 + 一句大字主句 + 小字说明 */
     quoteLayout?: boolean;
     /** "inline" = 不用卡片，一行大数字 + 说明，细线分隔（居中）；"band" = 数字放在最上方（上下细线），下方左标题右正文；"below" = 标题、正文在上，下方一行大数字（每项顶部一条细线） */
-    statsLayout?: "inline" | "band" | "below";
+    statsLayout?: "inline" | "band" | "below" | "dark" | "photo";
+    /** 「资历 + 团队 + 区域」非并列排版（statsLayout 为 "dark" 或 "photo" 时使用）：dark = 深色整行大标题；photo = 左图右文 + 三行说明 */
+    facts?: {
+      years: string;
+      yearsUnit: Text;
+      yearsLabel: Text;
+      headline: Text;
+      image: string;
+      /** 图片顶部有重要内容时靠上裁切（这样的图不做视差缩放） */
+      keepTop?: boolean;
+      /** 带小标题的三行（CeleHome）；不用时改填 lines */
+      agents?: { label: Text; items: string[] };
+      areas?: { label: Text; items: string[] };
+      experience?: { label: Text; value: Text };
+      /** 不带小标题的要点行 */
+      lines?: { icon: keyof typeof SERVICE_ICONS; text: Text }[];
+    };
     /** 「图片 + logo 墙」排版（可选）：左侧图片，右侧标题、行业标签和合作企业 logo（logo 文件取 logos 里的 src，没有时显示企业名） */
     logoWall?: { image: string; imageAlt: Text; logos: { name: string; src?: string }[] };
+    /** 「左图右文」分层排版（可选）：网点（body + 地点）与合作（body2 + 标签）两组，各带小标题 */
+    split?: {
+      image: string;
+      stores: { title: Text; places: { name: Text; area: Text }[] };
+      partners: { title: Text; tags: Text[] };
+    };
     /** 合作企业 / 设备名称（可选），以格子展示 */
     names?: string[];
     /** 企业名称格子上方的小标题（可选） */
@@ -89,6 +136,9 @@ export type BrandData = {
     note?: Text;
     /** 第二段正文（可选） */
     body2?: Text;
+    /** 填了则用小卡片版式：2–3 个卡片标题，正文依次取 body、body2、body3 */
+    cardTitles?: Text[];
+    body3?: Text;
   };
   cta: { title: Text; body: Text; buttons: { url: string; label: Text }[] };
 };
@@ -108,6 +158,8 @@ export default function BrandPage({
 }) {
   const t = getDictionary(locale);
 
+  const f = d.network.facts;
+  const darkFacts = !!f && d.network.statsLayout === "dark";
   const th: NonNullable<BrandData["theme"]> = d.theme ?? { accent: "#282f83", soft: "#f6f6f4", soft2: "#ecece9" };
   // 服务理念区
   const approachSection = (
@@ -150,7 +202,14 @@ export default function BrandPage({
               <ul className="mt-10 grid gap-8 md:grid-cols-3 md:gap-0">
                 {d.approach.items.map((a, i) => (
                   <li key={i} className="md:border-l md:border-[var(--accent)]/25 md:px-8 md:first:border-l-0 md:first:pl-0 md:last:pr-0">
-                    <h3 className="text-lg font-semibold leading-snug">{a.title[locale]}</h3>
+                    <h3 className="flex items-center gap-2.5 text-lg font-semibold leading-snug">
+                      {a.icon && (
+                        <svg aria-hidden viewBox="0 0 24 24" className="h-6 w-6 shrink-0 text-[var(--accent-text)]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                          <path d={SERVICE_ICONS[a.icon]} />
+                        </svg>
+                      )}
+                      {a.title[locale]}
+                    </h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink-soft">{a.desc[locale]}</p>
                   </li>
                 ))}
@@ -234,7 +293,39 @@ export default function BrandPage({
   // 服务人群区
   const whoSection = (
     <>
-      {d.whoLayout === "split" ? (
+      {!d.who ? null : d.whoLayout === "accordion" ? (
+        /* 左图右手风琴：同一组 details 共用 name，一次只展开一项 */
+        <section className={th.whoBg ? "bg-[var(--who-bg)]" : SOFT}>
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+            <div className="max-w-2xl">
+              <Eyebrow>{d.who.label[locale]}</Eyebrow>
+              <h2 className="mt-4 text-3xl font-bold text-balance sm:text-4xl">{d.who.title[locale]}</h2>
+              <p className="mt-4 text-ink-soft">{d.who.body[locale]}</p>
+            </div>
+            <div className="mt-12 grid items-start gap-8 md:grid-cols-[5fr_7fr] md:gap-14">
+              <ImageSlot
+                src={d.whoImage ?? ""}
+                alt={d.who.title[locale]}
+                t={t}
+                className="aspect-[4/3] rounded-[2rem]"
+                sizes="(min-width: 768px) 800px, 130vw"
+                quality={90}
+              />
+              <div className="border-b border-ink-soft/20">
+                {d.who.items.map((w, i) => (
+                  <details key={i} name="who" open={i === 0} className="group border-t border-ink-soft/20">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                      {w.title[locale]}
+                      <span aria-hidden className="text-2xl font-normal leading-none text-[var(--accent-text)] transition group-open:rotate-45">+</span>
+                    </summary>
+                    <p className="max-w-xl pb-5 text-sm leading-relaxed text-ink-soft">{w.desc[locale]}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : d.whoLayout === "split" ? (
         <section className="bg-white">
           <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 py-16 sm:py-24 md:grid-cols-2 md:gap-16">
             <ImageSlot
@@ -271,8 +362,8 @@ export default function BrandPage({
             <p className="mt-4 text-ink-soft">{d.who.body[locale]}</p>
           </div>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
-            {d.who.items.map((w, i) => {
-              const last = i === d.who.items.length - 1;
+            {d.who.items.map((w, i, all) => {
+              const last = i === all.length - 1;
               // 桌面端每级高出约 3rem
               const step = ["lg:min-h-[20rem]", "lg:min-h-[23rem]", "lg:min-h-[26rem]", "lg:min-h-[29rem]"][i] ?? "";
               return (
@@ -358,6 +449,29 @@ export default function BrandPage({
           </ul>
         </div>
       </section>
+      ) : d.whoLayout === "cards" ? (
+      /* 两列横卡：左图右文（窄屏图在上） */
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+          <div className="max-w-2xl">
+            <Eyebrow>{d.who.label[locale]}</Eyebrow>
+            <h2 className="mt-4 text-3xl font-bold text-balance sm:text-4xl">{d.who.title[locale]}</h2>
+            <p className="mt-4 text-ink-soft">{d.who.body[locale]}</p>
+          </div>
+          <ul className="mt-12 grid gap-5 lg:grid-cols-2">
+            {d.who.items.map((w, i) => (
+              <li key={i} className="grid rounded-[1.25rem] border border-line p-3 sm:grid-cols-[2fr_3fr]">
+                <ImageSlot src={w.image ?? ""} alt="" t={t} className="aspect-[4/3] rounded-xl sm:aspect-auto sm:min-h-[15rem]" sizes="(min-width: 1024px) 220px, 90vw" />
+                <div className="p-4 sm:pl-5">
+                  <p className="text-sm text-[var(--accent-text)]/70">{num(i)}</p>
+                  <h3 className="mt-2 text-lg font-semibold leading-snug">{w.title[locale]}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{w.desc[locale]}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       ) : d.whoLayout === "row" ? (
       /* 一行四栏，竖线分隔（窄屏变两栏 / 一栏） */
       <section className="bg-white">
@@ -369,7 +483,7 @@ export default function BrandPage({
           </div>
           <ul className="mt-12 grid gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {d.who.items.map((w, i) => (
-              <li key={i} className="border-l border-[var(--accent)]/25 pl-6 pr-4">
+              <li key={i} className="pr-4">
                 {d.whoRowImages && (
                   <ImageSlot src={w.image ?? ""} alt="" t={t} className="mb-6 aspect-[16/10] rounded-2xl" sizes="(min-width: 1024px) 260px, (min-width: 640px) 45vw, 90vw" />
                 )}
@@ -390,7 +504,7 @@ export default function BrandPage({
             <h2 className="mt-4 text-3xl font-bold text-balance sm:text-4xl">{d.who.title[locale]}</h2>
             <p className="mt-4 text-ink-soft">{d.who.body[locale]}</p>
           </div>
-          <ul className={`mt-12 grid gap-px overflow-hidden rounded-2xl bg-[var(--accent)]/15 sm:grid-cols-2 ${d.who.items.length === 3 ? "lg:grid-cols-3" : ""}`}>
+          <ul className={`mt-12 grid gap-px overflow-hidden rounded-2xl bg-[var(--grid-line)] sm:grid-cols-2 ${d.who.items.length === 3 ? "lg:grid-cols-3" : ""}`}>
             {d.who.items.map((w, i) => (
               <li key={i} className="bg-white p-7 sm:p-9">
                 <p className="text-sm text-[var(--accent-text)]/70">{num(i)}</p>
@@ -405,7 +519,7 @@ export default function BrandPage({
     </>
   );
 
-  return (
+  const page = (
     <div
       style={
         {
@@ -418,6 +532,7 @@ export default function BrandPage({
           "--approach-bg": th.approachBg,
           "--cta-bg": th.ctaBg,
           "--who-bg": th.whoBg,
+          "--grid-line": th.gridLine ?? `color-mix(in srgb, ${th.accent} 15%, transparent)`,
           "--hero-bg": th.heroBg,
           "--network-bg": th.networkBg,
         } as React.CSSProperties
@@ -425,7 +540,7 @@ export default function BrandPage({
     >
       {/* Hero: 左文右图。桌面端整块控制在一屏内（含按钮）：图片高度跟随视口，正文字号收小 */}
       <section className={th.heroBg ? "bg-[var(--hero-bg)]" : SOFT}>
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-8 sm:py-10 md:grid-cols-2 md:gap-16">
+        <div className={`mx-auto grid max-w-6xl items-center gap-10 px-4 py-8 sm:py-10 md:gap-16 ${d.hero.titleSmall ? "md:grid-cols-[6fr_5fr]" : "md:grid-cols-2"}`}>
           <Appear variant="focus">
             <Link href={`/${locale}/services`} className="text-sm text-ink-soft hover:text-black">
               ← {t.services.back}
@@ -433,7 +548,7 @@ export default function BrandPage({
             <div className="mt-6">
               <Eyebrow>{`${shortName} · ${d.eyebrow[locale]}`}</Eyebrow>
             </div>
-            <h1 className="mt-4 text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-[3.4rem]">{d.hero.title[locale]}</h1>
+            <h1 className={`mt-4 whitespace-pre-line font-bold leading-[1.1] ${d.hero.titleSmall ? "text-[1.4rem] sm:text-4xl md:text-2xl lg:text-[1.75rem] xl:text-[2rem] text-balance" : d.hero.titleCompact ? "text-[2rem] sm:text-5xl md:text-[2rem] lg:text-[2.75rem] xl:text-5xl" : "text-4xl sm:text-5xl lg:text-[3.4rem]"}`}>{d.hero.title[locale]}</h1>
             {/* 两段正文同一字号 */}
             <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-soft">{d.hero.body[locale]}</p>
             {d.hero.body2 && <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft">{d.hero.body2[locale]}</p>}
@@ -451,6 +566,8 @@ export default function BrandPage({
               t={t}
               className="aspect-[4/5] rounded-[2rem] md:aspect-auto md:h-[min(calc(100svh-9rem),680px)]"
               priority
+              sizes="(min-width: 768px) 800px, 130vw"
+              quality={90}
             />
           </Appear>
         </div>
@@ -459,7 +576,7 @@ export default function BrandPage({
       {/* Services: 标题 + 四张错落卡片 */}
       <section id="services" className={`scroll-mt-16 ${d.servicesLayout === "bento" ? SOFT : "bg-white"}`}>
         <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
-          {d.servicesLayout === "rows" || d.servicesLayout === "compare" ? (
+          {d.servicesLayout === "rows" || d.servicesLayout === "compare" || d.servicesLayout === "icons" ? (
             <div className="max-w-2xl">
               <Eyebrow>{d.services.label[locale]}</Eyebrow>
               <h2 className="mt-4 text-3xl font-bold text-balance sm:text-4xl">{d.services.title[locale]}</h2>
@@ -469,13 +586,25 @@ export default function BrandPage({
           <div className="grid gap-6 md:grid-cols-2 md:items-end md:gap-16">
             <div>
               <Eyebrow>{d.services.label[locale]}</Eyebrow>
-              <h2 className="mt-4 max-w-md text-3xl font-bold text-balance sm:text-5xl">{d.services.title[locale]}</h2>
+              <h2 className={`mt-4 font-bold text-balance ${d.services.titleCompact ? "max-w-xl text-3xl sm:text-4xl" : "max-w-md text-3xl sm:text-5xl"}`}>{d.services.title[locale]}</h2>
             </div>
             <p className="text-lg text-ink-soft">{d.services.body[locale]}</p>
           </div>
           )}
-          <Appear variant="flip">
-            {d.servicesLayout === "compare" && d.services.compare ? (
+          <Appear variant={d.servicesLayout === "icons" ? undefined : "flip"}>
+            {d.servicesLayout === "staggered" ? (
+            /* 与 Aura 页同款：四张方图错落排布，文字左对齐 */
+            <ul className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
+              {d.services.items.map((s, i) => (
+                <li key={i} className={i % 2 ? "lg:mt-16" : ""}>
+                  <ImageSlot src={s.image ?? ""} alt="" t={t} className="aspect-square rounded-[1.25rem]" sizes="(min-width: 1024px) 400px, (min-width: 640px) 70vw, 140vw" />
+                  <p className="mt-6 text-sm text-[var(--accent-text)]">{num(i)}</p>
+                  <h3 className="mt-1 text-xl font-semibold leading-snug">{s.title[locale]}</h3>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{(s.brief ?? s.desc)[locale]}</p>
+                </li>
+              ))}
+            </ul>
+            ) : d.servicesLayout === "compare" && d.services.compare ? (
             /* 两类产品并排对比：第一列为行名，两列表头分别用主色和深灰；窄屏可横向滑动 */
             <div className="mt-12 overflow-x-auto">
               <table className="w-full min-w-[40rem] border-separate border-spacing-0 text-left text-sm">
@@ -509,6 +638,28 @@ export default function BrandPage({
                 </tbody>
               </table>
             </div>
+            ) : d.servicesLayout === "icons" ? (
+            /* 2×2 图标卡片：图标 / 标题 / 说明 / 关键词 */
+            <ul className="mt-12 grid gap-5 md:grid-cols-2">
+              {d.services.items.map((s, i) => (
+                <li key={i} className="flex flex-col rounded-[1.25rem] border border-line p-7">
+                  {s.icon && (
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent)]/10 text-[var(--accent-text)]">
+                      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d={SERVICE_ICONS[s.icon]} />
+                      </svg>
+                    </span>
+                  )}
+                  <h3 className="mt-5 text-xl font-semibold leading-snug">{s.title[locale]}</h3>
+                  <p className="mt-3 mb-5 leading-relaxed text-ink-soft">{(s.brief ?? s.desc)[locale]}</p>
+                  <ul className="mt-auto flex flex-wrap gap-2">
+                    {s.points?.[locale].map((x) => (
+                      <li key={x} className="rounded-full border border-line px-3 py-1 text-xs text-ink-soft">{x}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
             ) : d.servicesLayout === "rows" ? (
             /* 横排列表：编号 / 标题 / 说明，细线分隔；窄屏说明落到标题下方 */
             <ol className="mt-12 border-b border-line">
@@ -595,27 +746,16 @@ export default function BrandPage({
         </div>
       </section>
 
-      {/* 步骤区（可选）：空心大数字 + 箭头 */}
+      {/* 步骤区（可选）：横向流程（曲线路线图） */}
       {d.steps && (
         <section className="border-t border-line bg-white">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
-            <div className="max-w-2xl">
+            <div className="max-w-4xl">
               <Eyebrow>{d.steps.label[locale]}</Eyebrow>
               <h2 className="mt-4 text-3xl font-bold text-balance sm:text-4xl">{d.steps.title[locale]}</h2>
               <p className="mt-4 text-ink-soft">{d.steps.body[locale]}</p>
             </div>
-            <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-              {d.steps.items.map((st, i) => (
-                <li key={i}>
-                  <p className="flex items-center gap-3">
-                    {i > 0 && <span aria-hidden className="hidden text-2xl text-[var(--accent-text)]/60 lg:inline">→</span>}
-                    <span className="text-6xl font-bold leading-none text-transparent [-webkit-text-stroke:1.5px_var(--accent)]">{i + 1}</span>
-                  </p>
-                  <h3 className="mt-5 text-lg font-semibold">{st.title[locale]}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{st.desc[locale]}</p>
-                </li>
-              ))}
-            </ol>
+            <RouteSteps items={d.steps.items} locale={locale} />
           </div>
         </section>
       )}
@@ -626,9 +766,136 @@ export default function BrandPage({
 
       {/* Professional network + CTA（-mb-20 抵消页脚的 mt-20） */}
       <section className="-mb-20">
-        <div className={th.networkBg ? "bg-[var(--network-bg)]" : SOFT}>
+        <div className={darkFacts ? "bg-[var(--accent)] text-white" : th.networkBg ? "bg-[var(--network-bg)]" : SOFT}>
           <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
-            {d.network.logoWall ? (
+            {d.network.split ? (
+              <div className="grid items-stretch gap-10 md:grid-cols-[5fr_6fr] md:gap-14">
+                <ImageSlot src={d.network.split.image} alt={d.network.title[locale]} t={t} className="aspect-[4/3] rounded-[2rem] md:aspect-auto md:h-full" sizes="(min-width: 768px) 520px, 100vw" quality={90} />
+                <div>
+                  <Eyebrow>{d.network.label[locale]}</Eyebrow>
+                  <h2 className="mt-4 text-2xl font-bold leading-tight text-balance sm:text-[2rem]">{d.network.title[locale]}</h2>
+                  {[
+                    { title: d.network.split.stores.title, desc: d.network.body, icon: "M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" },
+                    { title: d.network.split.partners.title, desc: d.network.body2, icon: "M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5" },
+                  ].map((g, i) => (
+                    <div key={g.title.en} className="mt-7 flex gap-4 border-t border-line pt-7">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--on-accent,#fff)]">
+                        <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                          <path d={g.icon} />
+                        </svg>
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-xl font-semibold">{g.title[locale]}</h3>
+                        {g.desc && <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{g.desc[locale]}</p>}
+                        {i === 0 ? (
+                          <ul className="mt-5 grid grid-cols-3">
+                            {d.network.split!.stores.places.map((pl, n) => (
+                              <li key={pl.name.en} className="relative pt-6">
+                                <span aria-hidden className="absolute left-0 top-0 h-3 w-3 rounded-full border-[3px] border-[var(--accent)]" />
+                                {n < d.network.split!.stores.places.length - 1 && <span aria-hidden className="absolute left-5 right-2 top-[5px] border-t-2 border-dashed border-[var(--accent)]/60" />}
+                                <p className="text-base font-semibold">{pl.name[locale]}</p>
+                                <p className="text-xs text-ink-soft">{pl.area[locale]}</p>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <ul className="mt-3 flex flex-wrap gap-2">
+                            {d.network.split!.partners.tags.map((tag) => (
+                              <li key={tag.en} className="rounded-full border border-line bg-white px-3 py-1 text-xs text-ink-soft">{tag[locale]}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : d.network.cardTitles ? (
+              /* 小卡片：正文依次取 body、body2、body3（第二张深色） */
+              <>
+                <Eyebrow>{d.network.label[locale]}</Eyebrow>
+                <h2 className="mt-4 text-3xl font-bold text-balance sm:text-4xl">{d.network.title[locale]}</h2>
+                <ul className="mt-8 grid gap-4 md:grid-cols-3">
+                  {[
+                    { desc: d.network.body, icon: "M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 7v6M9 10h6", dark: false },
+                    { desc: d.network.body2, icon: "M4 5h16v11H9l-5 4z", dark: true },
+                    { desc: d.network.body3, icon: "M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6zM8.5 12l2.5 2.5 4.5-5", dark: false },
+                  ].slice(0, d.network.cardTitles.length).map((c, i) => (
+                    <li key={i} className={`flex items-start gap-4 rounded-2xl p-5 ${c.dark ? "bg-[#26262e] text-white" : "bg-white"}`}>
+                      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[var(--accent-text)] ${c.dark ? "bg-white" : "bg-[var(--accent)]/10"}`}>
+                        <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                          <path d={c.icon} />
+                        </svg>
+                      </span>
+                      <div>
+                        <h3 className="text-base font-semibold">{d.network.cardTitles![i][locale]}</h3>
+                        {c.desc && <p className={`mt-1.5 text-sm leading-relaxed ${c.dark ? "text-white/75" : "text-ink-soft"}`}>{c.desc[locale]}</p>}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : f && d.network.statsLayout === "dark" ? (
+              <>
+                <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/60">{d.network.label[locale]}</p>
+                <h2 className="mt-6 max-w-4xl text-3xl font-bold leading-tight text-balance sm:text-5xl">{f.headline[locale]}</h2>
+                <p className="mt-6 max-w-2xl text-white/80">{d.network.body[locale]}</p>
+                <div className="mt-12 grid gap-8 border-t border-white/25 pt-8 sm:grid-cols-2 sm:gap-16">
+                  {[f.agents, f.areas].map((g) => g && (
+                    <div key={g.label.en}>
+                      <p className="text-xs font-medium uppercase tracking-[0.15em] text-white/60">{g.label[locale]}</p>
+                      <p className="mt-3 text-2xl font-semibold">{g.items.join(" · ")}</p>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : f && d.network.statsLayout === "photo" ? (
+              <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+                <div className="relative">
+                  <ImageSlot src={f.image} alt={d.network.title[locale]} t={t} className="aspect-[4/5] rounded-[2rem]" imgClassName={f.keepTop ? "object-cover object-top" : "object-cover"} sizes="(min-width: 768px) 800px, 130vw" quality={90} />
+                  <div className="absolute bottom-5 left-5 rounded-2xl bg-white/95 px-5 py-4 shadow-lg backdrop-blur">
+                    <p className="text-4xl font-bold leading-none text-[var(--accent-text)]">
+                      <span data-count={Number(f.years) < 100 ? f.years : undefined}>{f.years}</span>
+                      <span className="ml-1 text-lg font-semibold text-ink">{f.yearsUnit[locale]}</span>
+                    </p>
+                    <p className="mt-1 text-xs text-ink-soft">{f.yearsLabel[locale]}</p>
+                  </div>
+                </div>
+                <div>
+                  <Eyebrow>{d.network.label[locale]}</Eyebrow>
+                  <h2 className="mt-4 text-3xl font-bold text-balance sm:text-4xl">{d.network.title[locale]}</h2>
+                  <p className="mt-4 text-ink-soft">{d.network.body[locale]}</p>
+                  {f.agents && f.areas && f.experience && (
+                    <dl className="mt-8 border-t border-line">
+                      {[
+                        [f.agents.label[locale], f.agents.items.join(", ")],
+                        [f.areas.label[locale], f.areas.items.join(", ")],
+                        [f.experience.label[locale], f.experience.value[locale]],
+                      ].map(([k, v]) => (
+                        <div key={k} className="grid grid-cols-[6rem_1fr] gap-4 border-b border-line py-4">
+                          <dt className="text-sm text-ink-soft">{k}</dt>
+                          <dd className="font-medium">{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                  {f.lines && (
+                    <ul className="mt-8 border-t border-line">
+                      {f.lines.map((l) => (
+                        <li key={l.text.en} className="flex items-center gap-4 border-b border-line py-4 font-medium">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)]/10 text-[var(--accent-text)]">
+                            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                              <path d={SERVICE_ICONS[l.icon]} />
+                            </svg>
+                          </span>
+                          {l.text[locale]}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            ) : d.network.logoWall ? (
               /* 左图右文：图片 + 标题、行业标签、合作企业 logo 墙 */
               <div className="grid items-center gap-10 md:grid-cols-[5fr_7fr] md:gap-14">
                 <Appear variant="wipe">
@@ -637,7 +904,8 @@ export default function BrandPage({
                     alt={d.network.logoWall.imageAlt[locale]}
                     t={t}
                     className="aspect-[4/3] rounded-[2rem] md:aspect-[4/5]"
-                    sizes="(min-width: 768px) 440px, 100vw"
+                    sizes="(min-width: 768px) 800px, 130vw"
+                    quality={90}
                   />
                 </Appear>
                 <div>
@@ -799,7 +1067,7 @@ export default function BrandPage({
                 </ul>
               )}
             </Appear>
-            {d.network.note && <p className={`mt-8 max-w-3xl text-sm text-ink-soft ${d.network.quoteLayout ? "mx-auto text-center" : ""}`}>{d.network.note[locale]}</p>}
+            {d.network.note && <p className={`mt-8 max-w-3xl text-sm ${darkFacts ? "text-white/70" : "text-ink-soft"} ${d.network.quoteLayout ? "mx-auto text-center" : ""}`}>{d.network.note[locale]}</p>}
           </div>
         </div>
         <div className={d.theme?.ctaBg ? "bg-[var(--cta-bg)]" : SOFT2}>
@@ -823,4 +1091,6 @@ export default function BrandPage({
       </section>
     </div>
   );
+
+  return d.motion === "web" ? <WebMotion>{page}</WebMotion> : page;
 }

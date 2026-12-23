@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useWebMotion } from "@/components/WebMotion";
 
 export type AppearVariant = "focus" | "wipe" | "flip" | "drop" | "shutter" | "zoom";
 
@@ -13,12 +14,14 @@ export default function Appear({
   className = "",
   children,
 }: {
-  variant: AppearVariant;
+  /** 不传则不加动效 */
+  variant?: AppearVariant;
   className?: string;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
+  const webMotion = useWebMotion();
 
   useEffect(() => {
     const el = ref.current;
@@ -41,7 +44,7 @@ export default function Appear({
   }, []);
 
   return (
-    <div ref={ref} data-ap={variant} data-in={shown ? "" : undefined} className={className}>
+    <div ref={ref} data-ap={webMotion ? undefined : variant} data-in={shown ? "" : undefined} className={className}>
       {children}
     </div>
   );

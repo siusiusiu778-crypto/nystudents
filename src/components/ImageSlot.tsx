@@ -9,6 +9,7 @@ export default function ImageSlot({
   priority = false,
   imgClassName = "object-cover",
   sizes = "(min-width: 1152px) 560px, 100vw",
+  quality,
 }: {
   src: string;
   alt: string;
@@ -17,9 +18,11 @@ export default function ImageSlot({
   priority?: boolean;
   imgClassName?: string;
   sizes?: string;
+  quality?: 75 | 90;
 }) {
   return (
     <div
+      data-slot=""
       className={`relative w-full overflow-hidden bg-[var(--slot-bg)] ${className}`}
     >
       {src ? (
@@ -29,6 +32,7 @@ export default function ImageSlot({
           fill
           priority={priority}
           sizes={sizes}
+          quality={quality}
           className={imgClassName}
         />
       ) : (

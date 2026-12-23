@@ -7,23 +7,21 @@ export const luminaryCareer: BrandData = {
   servicesLayout: "checklist",
   whoLayout: "timeline",
   whoFirst: true,
+  motion: "web" as const,
   approachLayout: "numbered",
-  eyebrow: { en: "Career Development for Students in the U.S.", zh: "在美留学生职业发展" },
+  eyebrow: { en: "U.S. Career Services", zh: "美国职业发展" },
   hero: {
-    title: { en: "From Career Exploration to the Future You Want.", zh: "从职业探索，到理想未来。" },
+    title: { en: "Build Your Future.", zh: "构建你的未来。" },
     cta: { en: "Learn More", zh: "了解更多" },
     body: {
-      en: "Luminary Career is the career development brand of Luminary Education, part of OSSC Group, supporting international students from career planning to internships, full-time jobs and long-term growth.",
-      zh: "留明求职是 OSSC Group 旗下留明教育体系的职业发展服务品牌，为在美留学生提供覆盖职业规划、实习申请、全职求职及职业发展的个性化支持。",
-    },
-    body2: {
-      en: "Backed by U.S. employer relationships, an industry mentor network and a professional coaching team, and guided by a Life Coaching philosophy of long-term growth, we help students clarify their goals, build real competitiveness and move from campus into the American workplace with confidence.",
-      zh: "依托美国本土企业资源、行业导师网络及专业求职辅导团队，秉持 Life Coaching 长期成长理念，留明求职不仅关注学生获得工作机会，更重视职业方向探索、专业能力培养与长期发展，帮助学生明确职业目标、提升职场竞争力，从校园顺利迈向美国职场。",
+      en: "Luminary Career is OSSC Group’s career development brand, helping international students navigate career planning, internships and full-time employment in the U.S. through personalized coaching, industry mentorship and employer connections.",
+      zh: "Luminary Career（留明求职）是 OSSC Group 旗下职业发展品牌，通过个性化辅导、行业导师指导与企业资源连接，帮助国际学生在美国完成职业规划、实习申请与全职求职。",
     },
   },
   services: {
     label: { en: "Our Services", zh: "核心业务" },
     title: { en: "From Finding Your Direction to Your First Step Into Work.", zh: "从职业定位，到迈出职场第一步。" },
+    titleCompact: true,
     body: {
       en: "Whatever stage you are at, we offer one-stop support across job search planning, application materials, coaching and job opportunities.",
       zh: "围绕学生不同阶段的职业发展需求，提供涵盖求职规划、申请材料优化、专业辅导及岗位资源支持的一站式求职服务。",
@@ -35,7 +33,6 @@ export const luminaryCareer: BrandData = {
           en: ["Industry and role assessment", "Personalized job search route", "Application strategy", "Background-building plan"],
           zh: ["行业与岗位方向评估", "个性化求职路线", "申请策略", "背景提升计划"],
         },
-        outcome: { en: "Know where to aim →", zh: "明确求职方向 →" },
         desc: {
           en: "We assess suitable industries and roles based on your major, strengths and goals, then build a personalized job search route, application strategy and background-building plan.",
           zh: "根据专业背景、个人能力及职业目标，评估适合的行业与岗位方向，制定个性化求职路线、申请策略及背景提升计划，帮助学生明确职业定位与发展路径。",
@@ -47,7 +44,6 @@ export const luminaryCareer: BrandData = {
           en: ["Resume reviews in Chinese and English", "Resumes tailored to target companies", "Cover letters and LinkedIn", "Thank-you letters"],
           zh: ["中英文简历修改", "针对目标企业的定制化简历", "Cover Letter 与 LinkedIn", "Thank-you Letter"],
         },
-        outcome: { en: "Be ready to apply →", zh: "做好申请准备 →" },
         desc: {
           en: "Resume reviews in Chinese and English, resumes tailored to target companies, and guidance on cover letters, LinkedIn and thank-you letters, so your experience and strengths stand out.",
           zh: "提供中英文简历修改、针对目标企业的定制化简历优化，以及 Cover Letter、LinkedIn、Thank-you Letter 等材料指导，更有效地展示个人经历、专业技能与竞争优势。",
@@ -59,7 +55,6 @@ export const luminaryCareer: BrandData = {
           en: ["One-on-one coaching", "Role and industry analysis", "Mock interviews", "Salary negotiation and pre-employment training"],
           zh: ["一对一求职辅导", "岗位与行业分析", "Mock Interview 模拟面试", "薪酬谈判与职前培训"],
         },
-        outcome: { en: "Be ready to interview →", zh: "做好面试准备 →" },
         desc: {
           en: "With industry mentors, we offer one-on-one coaching, role and industry analysis, interview training, mock interviews, salary negotiation and pre-employment training.",
           zh: "结合行业导师的专业经验，提供一对一求职辅导、岗位与行业分析、面试技巧训练、Mock Interview、薪酬谈判及职前培训。",
@@ -71,7 +66,6 @@ export const luminaryCareer: BrandData = {
           en: ["Job screening and application lists", "Application guidance", "Mentor referral opportunities", "Career news, industry talks, employer events"],
           zh: ["职位筛选与岗位投递列表", "申请指导", "行业导师内推机会", "职业资讯、行业讲座与企业交流"],
         },
-        outcome: { en: "Get the offer", zh: "拿到 Offer" },
         desc: {
           en: "Job screening, application lists, application guidance and mentor referral opportunities, plus career news, industry talks and employer events to understand hiring trends.",
           zh: "提供职位筛选、岗位投递列表、申请指导及行业导师内推机会，并结合职业发展资讯、行业讲座及企业交流资源，帮助学生了解招聘趋势、拓展职业视野。",
@@ -122,32 +116,32 @@ export const luminaryCareer: BrandData = {
         tag: { en: "Explore", zh: "探索阶段" },
         title: { en: "Undergraduates Exploring Careers", zh: "职业探索阶段的本科生" },
         desc: {
-          en: "For students who want to understand the U.S. job market early: industry insight, career positioning, resume prep, skill building and internship planning.",
-          zh: "面向希望提前了解美国就业市场、探索职业方向的在校本科生，提供行业认知、职业定位、简历准备、技能提升及实习规划支持。",
+          en: "Understand the U.S. job market early, with career positioning, resume prep, skill building and internship planning.",
+          zh: "提前了解美国就业市场，提供职业定位、简历准备、技能提升及实习规划。",
         },
       },
       {
         tag: { en: "Apply", zh: "申请阶段" },
         title: { en: "Undergraduates Applying for Internships & Jobs", zh: "实习与全职申请阶段的本科生" },
         desc: {
-          en: "For students preparing for summer internships, campus recruiting and graduation jobs: target role planning, materials, interview coaching, applications and career resources.",
-          zh: "面向准备申请暑期实习、校园招聘及毕业全职岗位的学生，提供目标岗位规划、求职材料优化、面试辅导、申请投递及相关职业资源支持。",
+          en: "Summer internships, campus recruiting and graduation jobs, with role planning, application materials and interview coaching.",
+          zh: "面向暑期实习、校园招聘及毕业全职，提供岗位规划、材料优化与面试辅导。",
         },
       },
       {
         tag: { en: "Graduate school", zh: "研究生阶段" },
         title: { en: "Graduate Students", zh: "在读研究生" },
         desc: {
-          en: "For students who want to use their graduate training to find U.S. internships and full-time roles: career direction, role matching, skill building, coaching and application support.",
-          zh: "面向希望结合研究生专业背景寻找美国实习及全职工作的学生，提供职业方向分析、行业岗位匹配、专业技能提升、求职辅导及招聘申请支持。",
+          en: "Turn graduate training into U.S. internships and full-time roles, with role matching, coaching and application support.",
+          zh: "结合研究生专业背景寻找实习及全职，提供岗位匹配、求职辅导与申请支持。",
         },
       },
       {
         tag: { en: "After graduation", zh: "毕业后" },
         title: { en: "Recent Graduates & Early-Stage Job Seekers", zh: "应届毕业生及毕业初期求职者" },
         desc: {
-          en: "For international students applying for full-time U.S. jobs, including those on OPT: strategy adjustments, job screening, resume and interview polish, and career guidance.",
-          zh: "面向正在申请美国全职工作、处于 OPT 等毕业后求职阶段的留学生，提供求职策略调整、岗位筛选、简历与面试优化，以及职业发展指导。",
+          en: "Full-time U.S. job applications, including on OPT, with strategy, job screening and interview polish.",
+          zh: "面向 OPT 等毕业后求职阶段，提供策略调整、岗位筛选与面试优化。",
         },
       },
     ],

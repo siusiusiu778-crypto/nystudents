@@ -1,3 +1,4 @@
+import { foundation } from "@/data/foundationPage";
 import { luminaryEducation } from "@/data/luminaryEducationPage";
 import { luminaryCareer } from "@/data/luminaryCareerPage";
 import { tsi } from "@/data/tsiPage";
@@ -60,12 +61,17 @@ const serviceList: Service[] = [
     icon: "🎓",
     name: { zh: "留明留学", en: "Luminary Education" },
     summary: {
-      zh: "以长远目光，规划每一种可能：覆盖中小学至博士阶段的美国升学规划。",
-      en: "Planning every possibility with the long view: U.S. admissions guidance from K-12 through doctoral studies.",
+      zh: "指引今日，塑造未来：覆盖中小学至博士阶段的美国升学规划。",
+      en: "Guiding today, shaping tomorrow: U.S. admissions guidance from K-12 through doctoral studies.",
     },
     // 详情页为独立页面（services/liuming），内容见 src/data/luminaryEducationPage.ts
     offerings: luminaryEducation.services.items,
-    audience: luminaryEducation.who.items.map((w) => w.title),
+    audience: [
+      { en: "K-12 Students & Families", zh: "中小学生及家庭" },
+      { en: "High School Students & Undergraduate Applicants", zh: "高中生及本科申请者" },
+      { en: "Current Undergraduates & Transfer Students", zh: "本科在读及转学学生" },
+      { en: "Master's & Doctoral Applicants", zh: "硕士及博士申请者" },
+    ],
     link: { url: "" },
   },
   {
@@ -78,7 +84,7 @@ const serviceList: Service[] = [
     },
     // 详情页为独立页面（services/luminary-career），内容见 src/data/luminaryCareerPage.ts
     offerings: luminaryCareer.services.items,
-    audience: luminaryCareer.who.items.map((w) => w.title),
+    audience: (luminaryCareer.who?.items ?? []).map((w) => w.title),
     link: { url: "" },
   },
   {
@@ -212,11 +218,12 @@ const serviceList: Service[] = [
     icon: "💛",
     name: { zh: "北美留学生基金会", en: "Overseas Students Foundation" },
     summary: {
-      zh: "公益与资助项目，回馈留学生社区。",
-      en: "Charity and support programs giving back to the student community.",
+      zh: "专注北美留学生成长与发展的公益组织。",
+      en: "A nonprofit focused on the growth and well-being of international students.",
     },
-    offerings: pendingOfferings,
-    audience: pendingAudience,
+    // 详情页为独立页面（services/foundation），内容见 src/data/foundationPage.ts
+    offerings: foundation.services.items,
+    audience: foundation.who!.items.map((w) => w.title),
     link: { url: "" },
   },
 ];

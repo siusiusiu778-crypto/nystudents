@@ -22,7 +22,7 @@ export default async function CityPage({
       <PageHero white center title={t.city.title} />
       <section className="bg-[var(--surface-white)] pb-14">
         <div className="mx-auto max-w-6xl px-4">
-          <CityGrid locale={locale} pending={t.city.linkPending} />
+          <CityGrid locale={locale} />
         </div>
       </section>
     </>

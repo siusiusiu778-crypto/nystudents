@@ -5,11 +5,11 @@ type Text = Record<Locale, string>;
 export type City = {
   slug: string;
   name: Text;
-  /** 该城市的链接；留空则导航指向城市总览页，页面显示「链接待补充」 */
+  /** 该城市的独立网站；留空则卡片和导航进入本站城市详情页 /city/[slug] */
   url: string;
 };
 
-// 导航 City 下拉与城市页的条目，链接待补充
+// 导航 City 下拉与城市页的条目
 export const cities: City[] = [
   { slug: "ny", name: { zh: "NYStudents", en: "NYStudents" }, url: "" },
   {

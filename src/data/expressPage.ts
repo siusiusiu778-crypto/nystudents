@@ -23,20 +23,16 @@ export const express = {
     approachBg: "#fdf8ea",
     ctaBg: "#ffffff",
   },
-  eyebrow: { en: "Student Luggage & Parcel Shipping", zh: "留学生行李与包裹寄送" } as Text,
+  eyebrow: { en: "Luggage & Parcel Shipping", zh: "行李与包裹寄送" } as Text,
   hero: {
     title: {
-      en: "It starts with one suitcase. Every journey, made easier.",
-      zh: "从一箱行李开始，让每段旅程更轻松。",
+      en: "Making Every Journey Easier.",
+      zh: "让每段旅程，更轻松。",
     } as Text,
     cta: { en: "Learn More", zh: "了解更多" } as Text,
     body: {
-      zh: "天寄线快递是 OSSC Group 旗下专注于留学生行李邮寄与跨境物流服务的品牌，围绕毕业回国、赴美留学、美国境内搬家及日常寄件等需求，提供国际行李、美国境内行李、小包裹及信封寄送服务。",
-      en: "Skyline Express is OSSC Group's brand for student luggage and cross-border shipping. Whether you are heading home after graduation, coming to study in the U.S., moving within the U.S. or just sending something, we ship international and domestic luggage, small parcels and envelopes.",
-    } as Text,
-    body2: {
-      zh: "以留学生的实际需求为出发点，天寄线整合专业物流渠道与线下服务资源，通过多对一客服支持、上门取件预约、打包指导及国际清关协助，为客户提供便捷、灵活且具有价格竞争力的寄件方案，让繁琐的行李寄送过程更加省心。",
-      en: "Built around what students actually need, we combine professional carriers with in-person service: a dedicated support team, pickup booking, packing guidance and customs help, so shipping your luggage is convenient, flexible and competitively priced.",
+      zh: "天寄线快递是 OSSC Group 旗下的寄送服务品牌，提供可靠的美国境内及国际行李与包裹寄送，专为搬家、求学及出行海外的留学生提供支持。",
+      en: "Skyline Express is OSSC Group’s shipping service, offering reliable domestic and international luggage and parcel delivery, with dedicated support for students moving, studying and traveling abroad.",
     } as Text,
   },
   services: {
@@ -155,13 +151,31 @@ export const express = {
       zh: "扎根留学生社区，连接更便捷的寄送服务。",
     } as Text,
     body: {
-      zh: "天寄线在波士顿、纽约 Long Island City（LIC）及曼哈顿中城等地布局线下服务网点，结合实际门店服务与专业物流运输渠道，为不同地区的留学生提供更加灵活的寄件选择。",
-      en: "We have locations in Boston, Long Island City (LIC) and Midtown Manhattan, combining in-store service with professional carriers to give students in different areas more flexible ways to ship.",
+      zh: "门店服务结合专业物流渠道，让寄件方式更灵活。",
+      en: "In-store service combined with professional carriers, for more flexible ways to ship.",
     } as Text,
     body2: {
-      zh: "同时，天寄线持续服务美国高校留学生群体，并与多所高校学生组织开展过寄件相关合作，深入了解毕业季、搬家季等不同时期的集中寄件需求，为留学生社区提供更贴近实际需要的行李邮寄服务。",
-      en: "We have long served international students at U.S. universities and have partnered with student organizations at many schools on shipping, so we understand the rush at graduation and moving season and shape our service around it.",
+      zh: "长期服务美国高校留学生，并与多所学校的学生组织开展寄件合作。",
+      en: "We have long served international students and partnered with student organizations at many U.S. schools.",
     } as Text,
+    split: {
+      image: "/images/express-packing-table.webp",
+      stores: {
+        title: { en: "Three local locations", zh: "三地线下网点" } as Text,
+        places: [
+          { name: { en: "Boston", zh: "波士顿" }, area: { en: "Massachusetts", zh: "马萨诸塞州" } },
+          { name: { en: "LIC", zh: "长岛市 LIC" }, area: { en: "Long Island City", zh: "纽约皇后区" } },
+          { name: { en: "Midtown", zh: "中城" }, area: { en: "Manhattan", zh: "纽约曼哈顿" } },
+        ],
+      },
+      partners: {
+        title: { en: "Campus partnerships", zh: "校园合作" } as Text,
+        tags: [
+          { en: "Graduation season", zh: "毕业季" },
+          { en: "Moving season", zh: "搬家季" },
+        ],
+      },
+    },
   },
   cta: {
     label: { en: "Learn More", zh: "了解更多" } as Text,

@@ -9,28 +9,22 @@ type Item = { title: Text; desc: Text };
  * 承保及理赔主体以各计划文件为准。可申请豁免的学校名单、节省金额、服务人数待业务方核实后再补充。
  */
 export const insurance = {
-  /** 主色沿用 OSSCINS 品牌的长春花蓝；底色（含 Hero）统一用极浅的薰衣草紫，理念区和 CTA 深一档 */
-  theme: { accent: "#5a64d8", soft: "#f8f8fe", soft2: "#f2f2fd", approachBg: "#f2f2fd", ctaBg: "#f2f2fd", whoBg: "#f0f0fc" },
-  /** 排版（按设计稿）：核心业务两类产品对比表 → 学校保险豁免四步 → 服务人群时间轴（实心胶囊标签，纯色浅紫底） → 服务理念勾选卡片 */
+  /** 主色沿用 OSSCINS 品牌的长春花蓝，只用在小字、按钮和细线上；大面积底色用米白和白，与留明页一致 */
+  theme: { accent: "#5a64d8", heroBg: "#f8f6f2", soft: "#ffffff", soft2: "#ecece9", approachBg: "#f8f6f2", networkBg: "#f8f6f2", whoBg: "#f8f6f2", ctaBg: "#ffffff" },
+  /** 排版（按设计稿）：核心业务两类产品对比表 → 学校保险豁免四步 → 服务人群（左图右手风琴） → 服务理念勾选卡片 */
   servicesLayout: "compare" as const,
   approachLayout: "checks" as const,
-  whoLayout: "timeline" as const,
-  whoTagPill: true,
+  whoLayout: "accordion" as const,
+  whoImage: "/images/insurance-application.webp",
   whoFirst: true,
+  motion: "web" as const,
   eyebrow: { en: "Student Health Insurance", zh: "留学生医疗保险" } as Text,
   hero: {
-    title: {
-      en: "Health coverage for your studies and OPT in the U.S.",
-      zh: "为在美留学和 OPT 阶段安排医疗保障。",
-    } as Text,
+    title: { en: "Coverage for Every Step.", zh: "每一步，都有保障。" } as Text,
     cta: { en: "Learn More", zh: "了解更多" } as Text,
     body: {
-      zh: "途美保险是 OSSC Group 留学生服务体系中的医疗保险业务，主要面向 F-1 全日制在校生及处于 F-1 OPT 阶段的毕业生，提供医疗保险计划选择与投保指引。",
-      en: "OSSCINS is the health insurance service within OSSC Group's student services. We help full-time F-1 students and graduates on F-1 OPT choose a plan and enroll.",
-    } as Text,
-    body2: {
-      zh: "从入学时考虑是否替换学校保险，到毕业后重新安排医疗保障，途美保险帮助学生了解适用的计划、费用和办理流程，并在投保后提供电子保险卡下载、网络内医生查询等使用指引。",
-      en: "From deciding whether to replace your school insurance when you enroll, to arranging new coverage after graduation, we help you understand the plans, costs and steps that apply. After you enroll, we show you how to download your e-card and find in-network doctors.",
+      zh: "途美保险（OSSCINS）是 OSSC Group 旗下医疗保险服务，帮助在美国际学生与 OPT 毕业生找到合适的保障、顺利完成投保，并安心使用医疗服务。",
+      en: "OSSCINS is OSSC Group’s health insurance service, helping international students and OPT graduates in the U.S. find suitable coverage, navigate enrollment and access healthcare with confidence.",
     } as Text,
   },
   services: {
@@ -121,39 +115,36 @@ export const insurance = {
   /** 学校保险豁免四步（内容来自「学校保险豁免与投保指引」，英文为参考翻译，待校对） */
   steps: {
     label: { en: "School Waiver", zh: "学校保险豁免" } as Text,
-    title: { en: "Replacing school insurance, in four steps.", zh: "替换学校保险，分四步。" } as Text,
+    title: { en: "Waive your school insurance in four steps.", zh: "四步豁免学校保险。" } as Text,
     body: {
-      en: "If your school allows outside insurance, this is the order things happen in.",
-      zh: "如果学校允许使用校外保险，流程按以下顺序进行。",
+      en: "If your school accepts outside coverage, here’s how it works.",
+      zh: "如果学校接受校外保险，流程如下。",
     } as Text,
     items: [
       {
-        title: { en: "You compare", zh: "了解与比较" },
-        desc: { en: "We explain your school's waiver requirements, deadlines and steps.", zh: "我们讲清学校豁免的申请要求、截止日期和提交步骤。" },
+        title: { en: "Compare plans", zh: "比较方案" },
+        desc: { en: "We walk you through your school’s requirements and deadlines. Then weigh a plan’s coverage and cost against your school insurance.", zh: "讲清学校的豁免要求和截止日期，再把校外方案的保障与费用和学校保险作比较。" },
       },
       {
-        title: { en: "You enroll", zh: "自行投保" },
-        desc: { en: "Through the insurance website.", zh: "通过保险业务官网自行投保。" },
+        title: { en: "Enroll online", zh: "在线投保" },
+        desc: { en: "Sign up for your plan on the insurer’s website. Once you’re enrolled, you can download your e-card.", zh: "在保险官网完成投保。投保后即可下载电子保险卡。" },
       },
       {
-        title: { en: "You submit", zh: "提交豁免" },
-        desc: { en: "The waiver in your school's system.", zh: "在学校系统提交豁免申请。" },
+        title: { en: "Submit your waiver", zh: "提交豁免" },
+        desc: { en: "File the request through your school’s online portal. Be sure to send it in before the deadline.", zh: "在学校系统里提交豁免申请，注意赶在截止日期之前。" },
       },
       {
-        title: { en: "School decides", zh: "学校审核" },
-        desc: { en: "The school decides the result.", zh: "申请结果由学校审核决定。" },
+        title: { en: "Get a decision", zh: "等待结果" },
+        desc: { en: "Your school reviews the request and confirms the result. The final decision rests with the school.", zh: "学校审核申请并确认结果，是否通过以学校决定为准。" },
       },
     ] as Item[],
   },
   approach: {
     label: { en: "Our Approach", zh: "服务理念" } as Text,
-    title: {
-      en: "Check eligibility and coverage first, then decide how to buy.",
-      zh: "先看资格和保障，再决定怎么买。",
-    } as Text,
+    title: { en: "Check your coverage before you buy.", zh: "先看清保障，再购买。" } as Text,
     body: {
-      zh: "保险是否适合，取决于学生当前的身份、学校要求和实际就医需求。途美保险帮助学生把购买前需要确认的问题逐项弄清楚。",
-      en: "Whether a plan fits depends on your current status, your school's requirements and your actual medical needs. We help you work through every question to settle before you buy.",
+      zh: "哪款保险合适，取决于你的身份、学校要求和就医需求。我们帮你逐项确认。",
+      en: "The right plan depends on your status, your school’s rules and your medical needs. We help you check each one.",
     } as Text,
     items: [
       {
@@ -181,62 +172,63 @@ export const insurance = {
   },
   who: {
     label: { en: "Who We Serve", zh: "服务人群" } as Text,
-    title: {
-      en: "From choosing insurance at enrollment to staying covered after graduation.",
-      zh: "从入学选保险，到毕业后衔接保障。",
-    } as Text,
-    body: {
-      zh: "途美保险主要服务 F-1 在校生和 OPT 人群，覆盖首次投保、比较学校保险及毕业后重新安排保障等需求。",
-      en: "We mainly serve F-1 students and people on OPT: first-time enrollment, comparing against school insurance, and arranging new coverage after graduation.",
-    } as Text,
+    title: { en: "Covered in school and after.", zh: "在校到毕业，保障不断档。" } as Text,
+    body: { en: "For F-1 students and people on OPT.", zh: "主要服务 F-1 在校生和 OPT 人群。" } as Text,
     items: [
       {
         tag: { en: "Arrive", zh: "入学" },
         title: { zh: "即将赴美的 F-1 新生", en: "Incoming F-1 Students" },
         desc: {
-          zh: "面向入学前后需要安排医疗保险的新生，帮助他们了解学校的保险要求、可选计划及办理时间。",
-          en: "For new students who need to arrange health insurance around enrollment: your school's requirements, available plans and timing.",
+          zh: "面向入学前后需要安排保险的新生：了解学校要求、可选计划和办理时间。",
+          en: "New to the U.S.? Learn your school’s requirements, the available plans and when to enroll.",
         },
       },
       {
         tag: { en: "In school", zh: "在校" },
         title: { zh: "希望申请学校保险豁免的 F-1 在校生", en: "F-1 Students Seeking a Waiver" },
         desc: {
-          zh: "面向所在学校允许申请校外保险豁免、希望比较保障和费用的全日制学生，提供计划查看与 Waiver 申请指引。",
-          en: "For full-time students whose schools allow outside insurance waivers and who want to compare coverage and cost, with plan review and waiver guidance.",
+          zh: "学校允许豁免时，比较校外计划与学校保险的保障和费用，并获得申请指引。",
+          en: "If your school allows waivers, compare coverage and cost with your school plan and get help applying.",
         },
       },
       {
         tag: { en: "Graduating", zh: "毕业前" },
         title: { zh: "即将毕业并计划进入 OPT 的学生", en: "Students About to Start OPT" },
         desc: {
-          zh: "面向正在确认校内保险何时结束、准备安排毕业后医疗保障的学生，帮助他们了解 OPT 计划的资格条件与可选生效日期。",
-          en: "For students checking when school insurance ends and planning coverage after graduation: OPT plan eligibility and available effective dates.",
+          zh: "确认校内保险何时结束，提前了解 OPT 计划的资格条件和可选生效日期。",
+          en: "Check when your school insurance ends, then plan ahead with OPT plan eligibility and effective dates.",
         },
       },
       {
         tag: { en: "On OPT", zh: "OPT 阶段" },
         title: { zh: "已处于 F-1 OPT 阶段的毕业生", en: "Graduates Already on F-1 OPT" },
         desc: {
-          zh: "面向有投保或续保需求的 OPT 人群，提供计划选择、购买流程及投保后的使用指引。",
-          en: "For OPT graduates who need to enroll or renew: plan selection, the purchase process and guidance on using your coverage.",
+          zh: "需要投保或续保时，协助选择计划、完成购买，并了解如何使用保障。",
+          en: "Enroll or renew with help choosing a plan, completing the purchase and using your coverage.",
         },
       },
     ] as (Item & { tag: Text })[],
   },
   network: {
     label: { en: "Professional Network", zh: "专业资源" } as Text,
-    title: {
-      en: "Find doctors and facilities through the medical network.",
-      zh: "通过医疗网络查询医生与就医机构。",
-    } as Text,
+    title: { en: "Find care, with help when you need it.", zh: "方便就医，需要时有人帮。" } as Text,
+    cardTitles: [
+      { en: "The UHC medical network", zh: "UHC 医疗网络" },
+      { en: "Guidance in Chinese", zh: "中文指引" },
+      { en: "Preventive care", zh: "预防保健" },
+    ] as Text[],
     body: {
-      zh: "相关医疗保险计划使用 UnitedHealthcare（UHC）医疗网络。投保后，学生可通过计划提供的查询入口查找网络内医生和医疗机构。具体网络与保障范围以所选计划文件为准。",
-      en: "These plans use the UnitedHealthcare (UHC) medical network. After you enroll, use the plan's search tool to find in-network doctors and facilities. The exact network and coverage are set by your plan documents.",
+      zh: "用计划的查询工具查找网络内医生和机构，保障范围以计划文件为准。",
+      en: "Use your plan’s search tool to find in-network doctors. Coverage is set by your plan documents.",
     } as Text,
     body2: {
-      zh: "途美保险提供中文咨询与流程指引，协助学生查看计划文件、了解学校保险豁免步骤，并在投保后找到保险卡、医疗网络查询和理赔申请入口。",
-      en: "We offer consultation and step-by-step guidance in Chinese: reviewing plan documents, understanding the school waiver steps, and, after you enroll, finding your insurance card, the network search and where to file a claim.",
+      zh: "用中文带你看懂计划文件、办理学校豁免，并了解理赔在哪里提交。",
+      en: "Help in Chinese with plan documents, school waivers and where to file a claim.",
+    } as Text,
+    // 第三卡参考 pcinsuranceus.com 2019 年方案页的「预防保健与疫苗」；是否仍全额赔付待业务方核实，措辞保持保守
+    body3: {
+      zh: "常规体检和 CDC 推荐的疫苗可能在保障范围内，预约前请对照计划文件。",
+      en: "Checkups and CDC-recommended vaccines may be covered. Check your plan documents before you book.",
     } as Text,
   },
   cta: {

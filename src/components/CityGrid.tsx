@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { cities } from "@/data/cities";
 import type { Locale } from "@/lib/i18n";
 
@@ -41,13 +42,7 @@ const meta: Record<
   },
 };
 
-export default function CityGrid({
-  locale,
-  pending,
-}: {
-  locale: Locale;
-  pending: string;
-}) {
+export default function CityGrid({ locale }: { locale: Locale }) {
   return (
     <ul className="grid gap-5 sm:grid-cols-2">
       {cities.map((c) => {
@@ -67,18 +62,12 @@ export default function CityGrid({
               aria-hidden
               className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
             />
-            {c.url ? (
-              <span
-                aria-hidden
-                className="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full bg-white text-sm text-[#282f83]"
-              >
-                ↗
-              </span>
-            ) : (
-              <span className="absolute top-3 right-3 rounded-full bg-white px-3 py-1 text-[0.7rem] font-medium text-[#282f83]">
-                {pending}
-              </span>
-            )}
+            <span
+              aria-hidden
+              className="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full bg-white text-sm text-[#282f83]"
+            >
+              {c.url ? "↗" : "→"}
+            </span>
             <div className="absolute inset-x-0 bottom-0 p-4 text-white">
               <h2 className="text-lg leading-tight font-semibold">
                 {c.name[locale]}
@@ -101,16 +90,13 @@ export default function CityGrid({
         return (
           <li key={c.slug} id={c.slug} className="scroll-mt-24">
             {c.url ? (
-              <a
-                href={c.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cls}
-              >
+              <a href={c.url} target="_blank" rel="noopener noreferrer" className={cls}>
                 {inner}
               </a>
             ) : (
-              <div className={cls}>{inner}</div>
+              <Link href={`/${locale}/city/${c.slug}`} className={cls}>
+                {inner}
+              </Link>
             )}
           </li>
         );

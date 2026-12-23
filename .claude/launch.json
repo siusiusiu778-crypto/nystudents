@@ -11,6 +11,17 @@
       "port": 3000
     },
     {
+      "name": "dev-3001",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "next",
+        "dev",
+        "-p",
+        "3001"
+      ],
+      "port": 3001
+    },
+    {
       "name": "dev-existing",
       "port": 3000,
       "url": "http://localhost:3000"

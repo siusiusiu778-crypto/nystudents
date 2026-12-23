@@ -1,18 +1,18 @@
 import type { Locale } from "@/lib/i18n";
 
 type Text = Record<Locale, string>;
-type Item = { title: Text; desc: Text };
+type Item = { title: Text; desc: Text; image?: string };
 
 /** CeleHome Realty 塞拉家品质生活详情页文案（中文为定稿；英文为参考翻译，待校对） */
 export const celehome = {
+  motion: "web" as const,
   /** 配色取自 CeleHome 品牌素材：暖灰粉底 #ede4df、灰褐色线条（按钮用深一档保证白字可读） */
   theme: { accent: "#8c7160", soft: "#f6f1ee", soft2: "#ede4df", approachBg: "#ede4df", ctaBg: "#ede4df" },
   /** 排版（按设计稿）：核心业务 2×2 卡片、服务理念带编号、服务人群一行四栏、专业资源三张数据卡 */
   servicesLayout: "boxes" as const,
   approachLayout: "numbered" as const,
   /** 服务人群每栏上方一张扁图；各项 image 待补充，留空显示「图片待补充」 */
-  whoRowImages: true,
-  whoLayout: "row" as const,
+  whoLayout: "cards" as const,
   eyebrow: { en: "New York Luxury Real Estate", zh: "纽约高端房地产" } as Text,
   hero: {
     title: {
@@ -21,15 +21,12 @@ export const celehome = {
     } as Text,
     cta: { en: "Learn More", zh: "了解更多" } as Text,
     body: {
-      zh: "CeleHome Realty（塞拉家品质生活）是专注于纽约高端房地产与品质置业服务的品牌，面向全球购房者、高净值客户及房地产投资者，提供房产筛选、购房咨询、交易协助及房地产市场分析等专业服务。",
-      en: "CeleHome Realty focuses on luxury real estate in New York. We serve buyers worldwide, high-net-worth clients and real estate investors with property search, buying advice, transaction support and market analysis.",
-    } as Text,
-    body2: {
-      zh: "以纽约本土房地产市场经验为基础，CeleHome 聚焦曼哈顿高端住宅及稀缺房产资源，将客户的居住需求、生活方式与长期资产配置目标相结合，为客户提供个性化、注重隐私的置业服务。从寻找理想住宅，到规划长期房地产投资，CeleHome 不仅关注房产本身，更重视地段价值、居住品质及资产的长期发展潜力。",
-      en: "Drawing on local New York market experience, we focus on luxury Manhattan homes and rare properties, matching each client's living needs and lifestyle with long-term asset goals through personal, private service. From finding the right home to planning long-term investment, we look beyond the property itself to location, quality of living and long-term potential.",
+      zh: "CeleHome Realty（塞拉家品质生活）专注纽约高端房地产，为全球购房者、高净值客户及投资者提供房产筛选、购房咨询、交易协助和市场分析，以深厚的曼哈顿经验提供私密、个性化的置业服务。",
+      en: "CeleHome Realty specializes in luxury New York real estate. We help buyers worldwide, high-net-worth clients and investors with property search, buying advice, transaction support and market analysis, through private, personal service built on deep Manhattan experience.",
     } as Text,
   },
   services: {
+    titleCompact: true,
     label: { en: "Our Services", zh: "核心业务" } as Text,
     title: {
       en: "From the right home to long-term asset planning.",
@@ -117,6 +114,7 @@ export const celehome = {
     items: [
       {
         title: { zh: "有纽约自住购房需求的个人与家庭", en: "Buyers Making New York Home" },
+        image: "/images/celehome-skyline.webp",
         desc: {
           zh: "面向计划在纽约长期居住、工作及生活的客户，根据通勤需求、社区环境、住宅品质及生活配套，提供适合个人与家庭需求的房产选择。",
           en: "For clients planning to live and work in New York long term, with homes chosen around commute, neighborhood, quality and amenities.",
@@ -124,6 +122,7 @@ export const celehome = {
       },
       {
         title: { zh: "有海外置业需求的留学生及家庭", en: "Students and Families Buying Abroad" },
+        image: "/images/celehome-students.webp",
         desc: {
           zh: "面向希望为子女在美留学、毕业后发展及长期居住提前安排住房的家庭，提供纽约房地产市场介绍、房源筛选及购房流程指引。",
           en: "For families arranging housing ahead of a child's studies, career and life in the U.S., with a market overview, property search and buying guidance.",
@@ -131,6 +130,7 @@ export const celehome = {
       },
       {
         title: { zh: "有改善型住房需求的客户", en: "Clients Upgrading Their Home" },
+        image: "/images/celehome-buyers.webp",
         desc: {
           zh: "面向希望提升居住品质、改善住宅空间或更换优质地段房产的客户，结合其生活方式与家庭需求，提供高端住宅及品质公寓的置业建议。",
           en: "For clients who want more space, better quality or a better location, with advice on luxury homes and apartments that fit their lifestyle and family.",
@@ -138,6 +138,7 @@ export const celehome = {
       },
       {
         title: { zh: "高净值客户及全球房地产投资者", en: "High-Net-Worth Clients and Global Investors" },
+        image: "/images/celehome-investors.webp",
         desc: {
           zh: "面向关注纽约核心地段房产、海外资产配置及长期财富规划的客户，提供高端房地产资源、市场分析及投资置业参考。",
           en: "For clients focused on prime New York property, overseas asset allocation and long-term wealth planning, with luxury listings, market analysis and investment insight.",
@@ -159,6 +160,25 @@ export const celehome = {
       zh: "根据品牌官网资料，CeleHome 团队拥有 15 年房地产行业经验，核心房地产经纪团队包括 Kendra、Maggie、Jackson。",
       en: "According to the brand's website, the CeleHome team has 15 years of real estate experience; its core agents are Kendra, Maggie and Jackson.",
     } as Text,
+    statsLayout: "photo" as const,
+    /** 「资历 + 团队 + 区域」左图右文排版（statsLayout: "photo"）用的内容 */
+    facts: {
+      years: "15",
+      yearsUnit: { zh: "年", en: "yrs" } as Text,
+      yearsLabel: { zh: "房地产行业经验", en: "in real estate" } as Text,
+      headline: {
+        zh: "15 年深耕纽约高端房地产，聚焦曼哈顿核心区域。",
+        en: "15 years in New York luxury real estate, focused on Manhattan’s core.",
+      } as Text,
+      image: "/images/celehome-sunset.webp",
+      keepTop: true,
+      agents: { label: { zh: "核心经纪团队", en: "Core agents" } as Text, items: ["Kendra", "Maggie", "Jackson"] },
+      areas: { label: { zh: "重点区域", en: "Focus areas" } as Text, items: ["Upper East Side", "Billionaires’ Row"] },
+      experience: {
+        label: { zh: "经验", en: "Experience" } as Text,
+        value: { zh: "15 年房地产行业经验", en: "15 years in real estate" } as Text,
+      },
+    },
     /** 数据卡片：最后一张高亮 */
     stats: [
       { value: "15", label: { zh: "年房地产行业经验", en: "Years of real estate experience" } },
