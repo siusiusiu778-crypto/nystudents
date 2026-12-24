@@ -6,7 +6,7 @@
 export const homeImages = {
   // Hero，整幅背景图（横图，建议 2400×1350 以上；上面会盖一层 50% 黑色遮罩保证文字清晰）
   // hero.video 填了视频就优先播放视频（静音循环），src 作为视频加载前的封面图
-  hero: { src: "", video: "/videos/hero.mp4" },
+  hero: { src: "", video: "/videos/hero.mp4", videoMobile: "/videos/hero-mobile.mp4" },
   // Our Story，左侧图（4:3）
   story: { src: "/images/story-washington-square.webp" },
   // Our Businesses 四张卡片顶部图（16:10），顺序与 messages 里 home.businesses.groups 一致

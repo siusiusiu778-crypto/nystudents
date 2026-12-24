@@ -6,7 +6,7 @@ const WebMotionContext = createContext(false);
 /** 在 WebMotion 里时，Appear 的逐板块动效关闭，统一由这里接管 */
 export const useWebMotion = () => useContext(WebMotionContext);
 
-const TARGETS = "h2, p, li, dl > div, table, details, a.rounded-full, [data-slot]";
+const TARGETS = "h2, p, li, dl > div, table, details, a.rounded-full, [data-slot], [data-rise]";
 
 /**
  * 网站式滚动动效：内容滚到时轻轻上浮淡入（同组依次）、图片视差、数字滚动。

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import ImageSlot from "@/components/ImageSlot";
 import WebMotion from "@/components/WebMotion";
-import type { CityPageData } from "@/data/cityPages";
-import { nyPage as g } from "@/data/nyPage";
+import type { CityEditorial } from "@/data/nyPage";
 import { getDictionary, type Locale } from "@/lib/i18n";
 
 const H2 = "mt-4 text-3xl font-bold text-balance sm:text-4xl";
+const shade = (opacity: number, at: number) => `color-mix(in srgb, var(--color-accent) ${opacity}%, transparent) ${at}%`;
+const HERO_SHADE = `linear-gradient(to right, ${[[90, 0], [84, 18], [70, 34], [50, 48], [30, 62], [14, 75], [4, 88], [0, 100]].map(([o, at]) => shade(o, at)).join(", ")})`;
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
 /** 服务图标：房子、纸箱、医疗十字、学位帽、公文包、对话气泡 */
@@ -16,19 +17,22 @@ const ICONS = {
   cap: "M22 9 12 5 2 9l10 4 10-4v6M6 10.6V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.4",
   briefcase: "M3 8h18v12H3zM9 8V5h6v3M3 13h18",
   chat: "M4 5h16v11H9l-5 4z",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4",
+  globe: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
+  compass: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z",
 };
 
 function Eyebrow({ children }: { children: string }) {
   return <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent/70">{children}</p>;
 }
 
-/** 纽约页：整屏大图 → 简介 → 三列服务卡 → 理念三张竖图 → 人群时间线 → 品牌图文 → 了解更多 */
-export default function NYPage({
-  d,
+/** 纽约、波士顿共用版式：整屏大图 → 简介 → 三列服务卡 → 理念三张竖图 → 人群时间线 → 品牌图文 → 了解更多 */
+export default function CityEditorialPage({
+  g,
   locale,
   shortName,
 }: {
-  d: CityPageData;
+  g: CityEditorial;
   locale: Locale;
   shortName: string;
 }) {
@@ -37,16 +41,16 @@ export default function NYPage({
     <WebMotion>
       {/* 首屏：电脑版照片铺满、左侧蓝色渐变压字；手机版照片在上、白卡片压住下缘 */}
       <section className="relative bg-white md:h-[calc(100svh-77px)] md:min-h-[34rem] md:overflow-hidden">
-        <div className="h-[58svh] md:absolute md:inset-y-0 md:right-0 md:left-[12%] md:h-auto">
+        <div className="h-[58svh] md:absolute md:inset-0 md:h-auto">
           <ImageSlot src={g.heroImage} alt={shortName} t={t} className="h-full" priority sizes="(min-width: 768px) 100vw, 180vw" quality={90} />
         </div>
-        {/* 实色部分要盖过照片左边缘（12%），否则会露出一条接缝 */}
-        <div aria-hidden className="absolute inset-y-0 left-0 hidden w-[44%] bg-gradient-to-r from-accent from-40% via-accent/75 via-68% to-transparent md:block" />
-        <div className="relative mx-4 -mt-12 rounded-[1.75rem] bg-white p-6 shadow-xl md:absolute md:inset-y-0 md:left-0 md:m-0 md:flex md:max-w-[48%] md:flex-col md:justify-center md:rounded-none md:bg-transparent md:py-0 md:pr-0 md:pl-12 md:text-white md:shadow-none md:[text-shadow:0_1px_12px_rgb(0_0_0/0.35)]">
+        {/* 多段缓降的渐变：照片铺满，左侧逐渐压深，没有明显的分界 */}
+        <div aria-hidden className="absolute inset-y-0 left-0 hidden w-[75%] md:block" style={{ background: HERO_SHADE }} />
+        <div className="relative mx-4 -mt-12 rounded-[1.75rem] bg-white p-6 shadow-xl md:absolute md:inset-y-0 md:left-0 md:m-0 md:flex md:max-w-[56%] md:flex-col md:justify-center md:rounded-none md:bg-transparent md:py-0 md:pr-0 md:pl-12 md:text-white md:shadow-none md:[text-shadow:0_1px_12px_rgb(0_0_0/0.35)]">
           <Link href={`/${locale}/city`} className="text-sm text-ink-soft hover:text-accent md:text-white/80 md:hover:text-white">
             ← {t.city.title}
           </Link>
-          <h1 className="mt-4 whitespace-pre-line text-balance text-[1.75rem] font-bold leading-[1.2] tracking-tight xl:text-4xl">{g.hero.title[locale]}</h1>
+          <h1 className="mt-4 whitespace-pre-line text-balance text-[2rem] font-bold leading-[1.15] tracking-tight md:text-[2.75rem] xl:text-[3.25rem]">{g.hero.title[locale]}</h1>
           <p className="mt-3 leading-relaxed text-ink-soft md:mt-5 md:max-w-sm md:text-white/85">{g.hero.body[locale]}</p>
           <a href="#local" className="mt-5 inline-block self-start rounded-full bg-accent px-7 py-3 font-medium text-white hover:opacity-90 md:mt-7 md:bg-white md:text-accent md:[text-shadow:none]">
             {g.hero.cta[locale]} ↓
@@ -54,13 +58,27 @@ export default function NYPage({
         </div>
       </section>
 
-      {/* 简介：两段大字正文 */}
+      {/* 简介：有创立年份的城市用大号年份 + 正文，其余两到三段并排 */}
       <section className="bg-white">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-14 sm:py-20 md:grid-cols-2 md:gap-16">
-          {g.intro.map((p) => (
-            <p key={p.en} className="text-lg leading-relaxed">{p[locale]}</p>
-          ))}
-        </div>
+        {g.since ? (
+          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:py-20 md:grid-cols-[2fr_3fr] md:gap-16">
+            <div className="md:sticky md:top-28 md:self-start">
+              <p className="font-heading text-7xl font-bold leading-none tracking-tight text-accent sm:text-8xl lg:text-9xl">{g.since.year}</p>
+              <p className="mt-4 text-lg font-medium">{g.since.caption[locale]}</p>
+            </div>
+            <div className="space-y-5 border-t border-line pt-8 md:border-t-0 md:border-l md:pt-0 md:pl-16">
+              {g.intro.map((p) => (
+                <p key={p.en} className="text-lg leading-relaxed">{p[locale]}</p>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className={`mx-auto grid max-w-6xl gap-6 px-4 py-14 sm:py-20 ${g.intro.length > 2 ? "md:grid-cols-3 md:gap-10" : "md:grid-cols-2 md:gap-16"}`}>
+            {g.intro.map((p) => (
+              <p key={p.en} className="text-lg leading-relaxed">{p[locale]}</p>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* 核心服务：三列对齐，统一浅灰底；卡片用精简版介绍（brief），四行以内 */}
@@ -71,7 +89,7 @@ export default function NYPage({
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {g.services.items.map((s) => (
               <li key={s.title.en}>
-                <div className="h-full rounded-[2rem] bg-[#f6f6f4] p-6 transition-transform duration-300 hover:-translate-y-1.5">
+                <div className="h-full rounded-[2rem] bg-[#eef0f9] p-6 transition-transform duration-300 hover:-translate-y-1.5">
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-accent">
                     <svg aria-hidden viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                       <path d={ICONS[s.icon]} />
@@ -85,6 +103,25 @@ export default function NYPage({
           </ul>
         </div>
       </section>
+
+      {/* 城市特色活动（仅部分城市） */}
+      {g.highlight && (
+        <section className="bg-accent text-white">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:py-24 md:grid-cols-2 md:gap-16">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/70">{g.highlight.label[locale]}</p>
+              <h2 className="mt-4 whitespace-pre-line text-4xl font-bold leading-tight sm:text-5xl">{g.highlight.title[locale]}</h2>
+              <p className="mt-6 max-w-md leading-relaxed text-white/85">{g.highlight.body[locale]}</p>
+              <ul className="mt-8 flex flex-wrap gap-2">
+                {g.highlight.tags.map((tag) => (
+                  <li key={tag.en} className="rounded-full border border-white/30 px-4 py-2 text-sm">{tag[locale]}</li>
+                ))}
+              </ul>
+            </div>
+            <ImageSlot src={g.highlight.image} alt="" t={t} className="aspect-[4/3] rounded-[2rem]" sizes="(min-width: 768px) 560px, 100vw" quality={90} />
+          </div>
+        </section>
+      )}
 
       {/* 服务理念：三张竖图并排（窄屏上下排列） */}
       <section className="bg-white">
@@ -138,8 +175,8 @@ export default function NYPage({
         <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
           <Eyebrow>{g.network.label[locale]}</Eyebrow>
           <h2 className={H2}>{g.network.title[locale]}</h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-16">
-            <ImageSlot src="/images/celehome-skyline.webp" alt="" t={t} className="aspect-[4/3] rounded-[2rem] md:aspect-auto md:h-full" sizes="(min-width: 768px) 800px, 130vw" quality={90} />
+          <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-16" style={{ "--pos": g.network.imagePosition } as React.CSSProperties}>
+            <ImageSlot src={g.network.image} alt="" t={t} className="aspect-[4/3] rounded-[2rem] md:aspect-auto md:h-full" imgClassName="object-cover object-[var(--pos)]" sizes="(min-width: 768px) 800px, 130vw" quality={90} />
             <div>
               {g.network.body.map((p) => (
                 <p key={p.en} className="mb-4 text-ink-soft">{p[locale]}</p>
@@ -162,7 +199,7 @@ export default function NYPage({
       {/* 了解更多（-mb-20 抵消页脚的 mt-20） */}
       <section className="-mb-20 bg-[#f6f6f4]">
         <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:py-28">
-          <h2 className="text-3xl font-bold text-balance sm:text-5xl">{g.cta.title[locale]}</h2>
+          <h2 className="whitespace-pre-line text-3xl font-bold text-balance sm:text-5xl">{g.cta.title[locale]}</h2>
           <p className="mt-5 text-lg text-ink-soft">{g.cta.body[locale]}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href={`/${locale}/services`} className="rounded-full bg-accent px-8 py-3.5 font-medium text-white hover:opacity-90">

@@ -20,7 +20,7 @@ export const aboutImages = {
 export const about = {
   hero: {
     label: { en: "ABOUT US", zh: "关于我们" } as Text,
-    title: { en: "It All Started in New York.", zh: "一切，从纽约开始。" } as Text,
+    title: { en: "It All Started with Students.", zh: "一切，从留学生开始。" } as Text,
     body: [
       {
         en: "Founded in 2012, OSSC began by helping international students navigate life in New York, from finding a place to live to settling into a new city.",

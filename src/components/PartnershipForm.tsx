@@ -10,8 +10,8 @@ const f = partnership.form;
 export default function PartnershipForm({ locale }: { locale: Locale }) {
   const [sent, setSent] = useState(false);
   const field =
-    "mt-1.5 w-full rounded-lg border border-white/15 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 focus:border-white/60 focus:outline-none";
-  const label = "block text-sm font-medium text-white/80";
+    "mt-1.5 w-full rounded-lg border border-line bg-white px-4 py-3 focus:border-[#282f83] focus:outline-none";
+  const label = "block text-sm font-medium";
   return (
     <form
       onSubmit={(e) => {
@@ -39,7 +39,7 @@ export default function PartnershipForm({ locale }: { locale: Locale }) {
         <select
           name="interest"
           defaultValue={f.options[0].en}
-          className={`${field} [&>option]:text-black`}
+          className={`${field}`}
         >
           {f.options.map((o) => (
             <option key={o.en} value={o.en}>
@@ -55,11 +55,11 @@ export default function PartnershipForm({ locale }: { locale: Locale }) {
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          className="rounded-sm bg-white px-6 py-3 font-medium text-[#303038] hover:opacity-90"
+          className="rounded-sm bg-[#282f83] px-6 py-3 font-medium text-white hover:opacity-90"
         >
           {f.submit[locale]}
         </button>
-        {sent && <p className="text-sm text-white/70">{f.pending[locale]}</p>}
+        {sent && <p className="text-sm t-muted">{f.pending[locale]}</p>}
       </div>
     </form>
   );

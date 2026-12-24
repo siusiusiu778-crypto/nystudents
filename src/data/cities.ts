@@ -11,7 +11,7 @@ export type City = {
 
 // 导航 City 下拉与城市页的条目
 export const cities: City[] = [
-  { slug: "ny", name: { zh: "NYStudents", en: "NYStudents" }, url: "" },
+  { slug: "ny", name: { zh: "New York Students", en: "New York Students" }, url: "" },
   {
     slug: "boston",
     name: { zh: "Boston Students", en: "Boston Students" },
@@ -22,5 +22,5 @@ export const cities: City[] = [
     name: { zh: "California Students", en: "California Students" },
     url: "",
   },
-  { slug: "uk", name: { zh: "UKStudents", en: "UKStudents" }, url: "" },
+  { slug: "uk", name: { zh: "United Kingdom Students", en: "United Kingdom Students" }, url: "" },
 ];

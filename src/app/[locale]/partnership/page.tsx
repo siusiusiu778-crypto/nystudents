@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import PartnershipForm from "@/components/PartnershipForm";
+import WebMotion from "@/components/WebMotion";
 import { partnership as p } from "@/data/partnershipPage";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 
@@ -26,7 +27,7 @@ export default async function PartnershipPage({
   const num = (i: number) => String(i + 1).padStart(2, "0");
 
   return (
-    <>
+    <WebMotion>
       {/* 01 Hero */}
       <section className="l-section l-bg-dark relative overflow-hidden py-24 lg:py-32">
         <Image
@@ -42,19 +43,21 @@ export default async function PartnershipPage({
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/30"
         />
         <div className="l-container relative">
-          {eyebrow(p.hero.label[locale])}
-          <h1 className="max-w-4xl text-5xl leading-[1.05] font-bold text-balance sm:text-7xl">
-            {p.hero.title[locale]}
-          </h1>
-          <p className="mt-[var(--space-heading-gap)] max-w-2xl text-lg t-muted">
-            {p.hero.body[locale]}
-          </p>
-          <a
-            href="#contact"
-            className="btn-primary mt-[var(--space-action-gap)] inline-block rounded-sm px-6 py-3 font-medium hover:opacity-90"
-          >
-            {p.hero.cta[locale]} →
-          </a>
+          <div>
+            {eyebrow(p.hero.label[locale])}
+            <h1 className="max-w-4xl text-5xl leading-[1.05] font-bold text-balance sm:text-7xl">
+              {p.hero.title[locale]}
+            </h1>
+            <p className="mt-[var(--space-heading-gap)] max-w-2xl text-lg t-muted">
+              {p.hero.body[locale]}
+            </p>
+            <a
+              href="#contact"
+              className="btn-primary mt-[var(--space-action-gap)] inline-block rounded-sm px-6 py-3 font-medium hover:opacity-90"
+            >
+              {p.hero.cta[locale]} →
+            </a>
+          </div>
         </div>
       </section>
 
@@ -89,11 +92,12 @@ export default async function PartnershipPage({
             {p.strengths.items.map((it, i) => (
               <div
                 key={it.title.en}
-                className="rounded-[20px] border border-line bg-white p-7"
+                data-rise
+                className="rounded-[20px] bg-[#282f83] p-7 text-white"
               >
-                <p className="text-sm font-medium text-[#282f83]">{num(i)}</p>
+                <p className="text-sm font-medium text-white/60">{num(i)}</p>
                 <h3 className="mt-6 text-xl font-bold">{it.title[locale]}</h3>
-                <p className="mt-3 leading-relaxed text-[#857d75]">
+                <p className="mt-3 leading-relaxed text-white/75">
                   {it.desc[locale]}
                 </p>
               </div>
@@ -131,10 +135,10 @@ export default async function PartnershipPage({
         </div>
       </section>
 
-      {/* 05 Contact —— 与页脚同为黑底，抵消页脚的 mt-20，中间不留白 */}
+      {/* 05 Contact —— 背景分配同 About：米白 / 白交替；-mb-20 抵消页脚的 mt-20 */}
       <section
         id="contact"
-        className="l-section relative -mb-20 scroll-mt-16 bg-[var(--surface-dark)] pb-[calc(var(--space-section-y)+5rem)] text-white"
+        className="l-section l-bg-gray relative -mb-20 scroll-mt-16"
       >
         <div className="l-container grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
@@ -142,19 +146,22 @@ export default async function PartnershipPage({
             <h2 className="text-4xl leading-[1.05] font-bold text-balance sm:text-6xl">
               {p.contact.title[locale]}
             </h2>
-            <p className="mt-[var(--space-heading-gap)] max-w-md text-lg text-white/70">
+            <p className="mt-[var(--space-heading-gap)] max-w-md text-lg t-muted">
               {p.contact.body[locale]}
             </p>
             <a
+              data-rise
               href={`/${locale}/contact`}
-              className="mt-[var(--space-action-gap)] inline-block rounded-sm border border-white/40 px-6 py-3 font-medium hover:bg-white/10"
+              className="mt-[var(--space-action-gap)] inline-block rounded-sm border border-[#282f83]/40 px-6 py-3 font-medium text-[#282f83] hover:bg-[#282f83]/5"
             >
               {p.contact.cta[locale]} →
             </a>
           </div>
-          <PartnershipForm locale={locale} />
+          <div data-rise>
+            <PartnershipForm locale={locale} />
+          </div>
         </div>
       </section>
-    </>
+    </WebMotion>
   );
 }

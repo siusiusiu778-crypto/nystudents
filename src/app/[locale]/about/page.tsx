@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import AboutMotion from "@/components/AboutMotion";
 import ImageSlot from "@/components/ImageSlot";
 import JourneySteps from "@/components/JourneySteps";
 import { about as a, aboutImages } from "@/data/aboutPage";
@@ -27,23 +28,23 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
   );
 
   return (
-    <>
+    <AboutMotion>
       {/* 01 Hero：左右对半分屏，右侧图片铺满 */}
       <section className="l-bg-gray grid min-h-[calc(100svh-4.9rem)] grid-rows-[minmax(240px,42svh)_1fr] lg:grid-cols-2 lg:grid-rows-1">
         <div className="order-2 flex items-center px-5 py-12 lg:order-1 lg:py-20 lg:pr-20 lg:pl-[max(var(--space-gutter),calc((100vw-var(--space-container))/2+var(--space-gutter)))]">
-          <div>
+          <div data-am-hero-text>
             {eyebrow(a.hero.label[locale])}
-            <h1 className="max-w-2xl text-4xl leading-[1.08] font-bold text-balance sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-2xl text-4xl leading-[1.08] font-bold text-balance sm:text-6xl lg:text-[3.5rem] xl:text-6xl">
               {a.hero.title[locale]}
             </h1>
-            <div className="mt-[var(--space-heading-gap)] grid max-w-xl gap-4 text-lg t-muted lg:mt-8 lg:text-xl lg:leading-relaxed">
+            <div className="mt-[var(--space-heading-gap)] grid max-w-xl gap-4 text-base leading-7 t-muted lg:mt-8 lg:text-[1.0625rem] lg:leading-8">
               {a.hero.body.map((b) => (
                 <p key={b.en}>{b[locale]}</p>
               ))}
             </div>
           </div>
         </div>
-        <div className="relative order-1 bg-[var(--slot-bg)] lg:order-2">
+        <div data-am-hero-img className="relative order-1 overflow-hidden bg-[var(--slot-bg)] lg:order-2">
           {aboutImages.hero && (
             <Image
               src={aboutImages.hero}
@@ -67,7 +68,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                 {a.journey.title[locale]}
               </h2>
             </div>
-            <div className="grid gap-4 text-lg t-muted lg:pt-9">
+            <div data-am-view data-am-read className="grid gap-4 text-lg t-muted lg:pt-9">
               {a.journey.body.map((b) => (
                 <p key={b.en}>{b[locale]}</p>
               ))}
@@ -75,6 +76,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           </div>
 
           {/* 四列：当前列蓝色色块，默认第 2 列，鼠标移入切换 */}
+          <div data-am-view data-am-grow>
           <JourneySteps
             images={JOURNEY_VARIANT === "image" ? aboutImages.steps : undefined}
             steps={a.journey.steps.map((s) => ({
@@ -83,6 +85,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               desc: s.desc[locale],
             }))}
           />
+          </div>
         </div>
       </section>
 
@@ -101,7 +104,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             </p>
           </div>
 
-          <div className="mt-[var(--space-block-gap)] grid gap-4 lg:mt-16 lg:h-[540px] lg:grid-cols-12">
+          <div data-am-view data-am-collage className="mt-[var(--space-block-gap)] grid gap-4 lg:mt-16 lg:h-[540px] lg:grid-cols-12">
             <ImageSlot
               src={aboutImages.culture}
               alt={a.culture.title[locale]}
@@ -136,10 +139,10 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               {a.ahead.title[locale]}
             </h2>
           </div>
-          <div className="relative mt-16 grid gap-10 lg:grid-cols-3 lg:gap-8">
-            <div aria-hidden className="absolute top-[11px] right-0 left-0 hidden h-px bg-[var(--brand)]/30 lg:block" />
+          <div data-am-view className="relative mt-16 grid gap-10 lg:grid-cols-3 lg:gap-8">
+            <div aria-hidden data-am-line className="absolute top-[11px] right-0 left-0 hidden h-px bg-[var(--brand)]/30 lg:block" />
             {a.ahead.body.map((b, i) => (
-              <div key={b.en} className="relative">
+              <div key={b.en} data-am-step className="relative">
                 <span
                   className={`relative block h-[22px] w-[22px] rounded-full border-2 border-[var(--brand)] ${i === a.ahead.body.length - 1 ? "bg-white" : "bg-[var(--brand)]"}`}
                 />
@@ -160,6 +163,6 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           </div>
         </div>
       </section>
-    </>
+    </AboutMotion>
   );
 }

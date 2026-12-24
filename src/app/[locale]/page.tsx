@@ -29,11 +29,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <>
       {/* 01 Hero：整幅背景图 + 居中文字 */}
-      <section className="l-hero l-bg-dark relative flex min-h-[560px] items-end overflow-hidden pb-16 lg:min-h-[min(82vh,760px)] lg:pb-24">
+      <section className="l-hero l-bg-dark relative flex min-h-[480px] items-end overflow-hidden pb-16 md:min-h-[560px] lg:min-h-[min(82vh,760px)] lg:pb-24">
         {homeImages.hero.video ? (
           <>
             <video
-              src={homeImages.hero.video}
               poster={homeImages.hero.src || undefined}
               autoPlay
               muted
@@ -42,7 +41,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               preload="auto"
               aria-hidden
               className="absolute inset-0 h-full w-full object-cover"
-            />
+            >
+              {/* 手机用单独裁好的竖版，保证公司路牌完整；换视频时两个文件都要换 */}
+              <source src={homeImages.hero.videoMobile} media="(max-width: 767px)" type="video/mp4" />
+              <source src={homeImages.hero.video} type="video/mp4" />
+            </video>
           </>
         ) : homeImages.hero.src ? (
           <>
