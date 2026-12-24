@@ -609,11 +609,11 @@ h3 {
   [data-am-hero-text] > :nth-child(3) { animation-delay: 0.7s; }
 
   /* 进场前先藏好 */
-  [data-am="on"] [data-am-grow] > div > *,
-  [data-am="on"] [data-am-collage] > :first-child,
-  [data-am="on"] [data-am-collage] > div > * {
+  [data-am="on"] [data-am-grow] > div > * {
     clip-path: inset(100% 0 0 0 round 20px);
   }
+  [data-am="on"] [data-am-collage] > :first-child,
+  [data-am="on"] [data-am-collage] > div > *,
   [data-am="on"] [data-am-read] > p,
   [data-am="on"] [data-am-step] {
     opacity: 0;
@@ -624,17 +624,16 @@ h3 {
   }
 
   /* 进场：用 animation，不影响组件自己的悬停过渡 */
-  [data-am="on"] [data-in][data-am-grow] > div > *,
+  [data-am="on"] [data-in][data-am-grow] > div > * {
+    animation: am-curtain 1.3s cubic-bezier(0.77, 0, 0.18, 1) both;
+  }
   [data-am="on"] [data-in][data-am-collage] > :first-child,
   [data-am="on"] [data-in][data-am-collage] > div > * {
-    animation: am-curtain 1.3s cubic-bezier(0.77, 0, 0.18, 1) both;
+    animation: am-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   [data-am="on"] [data-in] > div > :nth-child(2) { animation-delay: 0.18s; }
   [data-am="on"] [data-in] > div > :nth-child(3) { animation-delay: 0.36s; }
   [data-am="on"] [data-in] > div > :nth-child(4) { animation-delay: 0.54s; }
-  [data-am="on"] [data-in][data-am-collage] img {
-    animation: am-settle 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
   [data-am="on"] [data-in][data-am-read] > p {
     animation: am-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
