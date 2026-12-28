@@ -87,12 +87,44 @@ const sorted = servicesByDisplay;
 
 export default function ServiceGrid({
   locale,
+  t,
 }: {
   locale: Locale;
   t: Dictionary;
 }) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <>
+    {/* 手机端：点开展开的列表（前两项默认展开，每项单独开合） */}
+    <div className="border-t border-line md:hidden">
+      {sorted.map((s, i) => {
+        const m = meta[s.slug];
+        return (
+          <details key={s.slug} open={i < 2} className="group border-b border-line">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+              <h3 className="text-base font-semibold">{s.name[locale]}</h3>
+              <span aria-hidden className="text-xl leading-none text-brand transition-transform duration-300 group-open:rotate-45">
+                +
+              </span>
+            </summary>
+            <Link href={`/${locale}/services/${s.slug}`} className="block pb-5">
+              {m && (
+                <span className="relative block aspect-[16/10] overflow-hidden rounded-[10px] bg-[var(--slot-bg)]">
+                  <Image src={m.img} alt="" fill sizes="100vw" className="object-cover" />
+                </span>
+              )}
+              <span className="mt-3 flex items-center justify-between gap-3">
+                <span className="text-xs t-muted">{m?.tags.map((tag) => tag[locale]).join(" · ")}</span>
+                <span className="shrink-0 text-sm font-medium text-brand underline underline-offset-4">
+                  {t.servicesPage.viewDetails} →
+                </span>
+              </span>
+            </Link>
+          </details>
+        );
+      })}
+    </div>
+
+    <div className="grid gap-5 max-md:hidden sm:grid-cols-2 lg:grid-cols-3">
       {sorted.map((s) => {
         const m = meta[s.slug];
         return (
@@ -140,5 +172,6 @@ export default function ServiceGrid({
         );
       })}
     </div>
+    </>
   );
 }

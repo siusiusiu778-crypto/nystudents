@@ -50,6 +50,7 @@
     "switchTo": "English"
   },
   "servicesPage": {
+    "viewDetails": "查看详情",
     "title": "业务介绍",
     "subtitle": "纽约留学生网旗下的全部业务线，选择你需要的服务了解详情。"
   },
@@ -185,6 +186,7 @@
     },
     "imagePending": "图片待补充",
     "showcase": {
+      "tags": [["留明留学", "留学申请"], ["北美留学生基金会", "公益社群"], ["美窝 USWOO", "租房购房"], ["留明求职", "求职辅导"], ["Aura Institute", "医美"], ["The Smile Institute", "牙科"], ["天寄线快递", "快递物流"]],
       "swipeHint": "左右滑动切换",
       "label": "业务一览",
       "title": "留学生活所需，一站解决",

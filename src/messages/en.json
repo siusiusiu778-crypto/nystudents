@@ -50,6 +50,7 @@
     "switchTo": "中文"
   },
   "servicesPage": {
+    "viewDetails": "View details",
     "title": "Services",
     "subtitle": "All business lines under NY Students Network. Pick the service you need to learn more."
   },
@@ -185,6 +186,7 @@
     },
     "imagePending": "Image to be added",
     "showcase": {
+      "tags": [["Luminary Education", "Study Abroad"], ["Overseas Students Foundation", "Community"], ["USWOO", "Rentals & Housing"], ["Luminary Career", "Career Consulting"], ["Aura Institute", "Med Spa"], ["The Smile Institute", "Dental"], ["Skyline Express", "Shipping"]],
       "swipeHint": "Swipe to browse",
       "label": "Showcase",
       "title": "Everything You Need, In One Place",

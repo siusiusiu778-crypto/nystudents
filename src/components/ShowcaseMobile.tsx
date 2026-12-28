@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { homeImages } from "@/data/homeImages";
 
-type Copy = { label: string; title: string; body: string; cta: string; swipeHint: string };
+type Copy = { label: string; title: string; body: string; cta: string; swipeHint: string; tags: string[][] };
 
 const pics = homeImages.showcase.map((b) => b.src).filter(Boolean);
 
@@ -29,14 +29,14 @@ export default function ShowcaseMobile({ copy, href }: { copy: Copy; href: strin
   return (
     <div className="l-section md:hidden">
       {heading}
-      <Stack hint={copy.swipeHint} />
+      <Stack hint={copy.swipeHint} tags={copy.tags} />
       {cta}
     </div>
   );
 }
 
 /** 叠放的照片自动翻页，也可以左右滑动手动翻 */
-function Stack({ hint }: { hint: string }) {
+function Stack({ hint, tags }: { hint: string; tags: string[][] }) {
   const n = pics.length;
   const ref = useRef<HTMLDivElement>(null);
   const startX = useRef(0);
@@ -88,6 +88,14 @@ function Stack({ hint }: { hint: string }) {
               className={`absolute inset-0 overflow-hidden rounded-[10px] bg-[var(--slot-bg)] shadow-[0_10px_28px_rgba(0,0,0,0.16)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${look}`}
             >
               <Image src={src} alt="" fill sizes="320px" className="object-cover" />
+              {/* 业务名称和业务类型，顺序与 homeImages.showcase 一致 */}
+              <div className="absolute inset-x-0 bottom-0 flex flex-wrap gap-2 bg-gradient-to-t from-black/60 to-transparent p-3 pt-12">
+                {tags[i]?.map((tag) => (
+                  <span key={tag} className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#303038]">
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
           );
         })}
