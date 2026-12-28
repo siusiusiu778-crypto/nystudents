@@ -23,7 +23,7 @@ const author: Text = { zh: "OSSC 团队", en: "OSSC Team" };
 export const posts: Post[] = [
   {
     slug: "first-year-guide",
-    img: "/images/news-first-year.webp",
+    img: "/images/news-first-year-skyline.webp",
     title: {
       zh: "纽约留学第一年：从落地到安顿，我们帮你理清每一步",
       en: "Your first year in New York: from landing to feeling at home",
@@ -43,7 +43,7 @@ export const posts: Post[] = [
   },
   {
     slug: "renting",
-    img: "/images/news-renting.webp",
+    img: "/images/news-renting-brownstone.webp",
     title: {
       zh: "在纽约租房，签约前一定要看的 6 件事",
       en: "Renting in New York: 6 things to check before you sign",
@@ -91,7 +91,7 @@ export const posts: Post[] = [
   },
   {
     slug: "shipping",
-    img: "/images/news-shipping.webp",
+    img: "/images/news-shipping-suitcase.webp",
     title: {
       zh: "寄行李回国还是留在纽约？暑假前的打包与寄送清单",
       en: "Ship it home or store it here? A pre-summer packing checklist",
@@ -108,7 +108,7 @@ export const posts: Post[] = [
   },
   {
     slug: "career-prep",
-    img: "/images/news-career.webp",
+    img: "/images/news-career-coaching.webp",
     title: {
       zh: "毕业前一年，留学生求职该做的 5 件事",
       en: "5 things to do a year before graduation to prepare for your job search",
@@ -125,7 +125,7 @@ export const posts: Post[] = [
   },
   {
     slug: "campus-life",
-    img: "/images/news-campus.webp",
+    img: "/images/news-campus-park.webp",
     title: {
       zh: "开学季：纽约各大校区周边吃住行速览",
       en: "Back to school: a quick guide to life around NYC campuses",
@@ -142,7 +142,7 @@ export const posts: Post[] = [
   },
   {
     slug: "skincare",
-    img: "/images/news-skincare.webp",
+    img: "/images/news-skincare-essence-bright.webp",
     title: {
       zh: "换季皮肤状态不稳定？医美顾问的护肤小建议",
       en: "Seasonal skin acting up? Simple tips from an aesthetics advisor",
@@ -185,8 +185,4 @@ export const newsLabels = {
   more: { zh: "更多文章", en: "More posts" } as Text,
   featured: { zh: "精选文章", en: "Featured posts" } as Text,
   viewAll: { zh: "查看全部", en: "View all posts" } as Text,
-  note: {
-    zh: "以上为示例内容，真实文章待补充。",
-    en: "Sample content shown — real articles coming soon.",
-  } as Text,
 };

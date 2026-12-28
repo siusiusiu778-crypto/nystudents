@@ -174,7 +174,7 @@ export const ukPage: CityEditorial = {
           "zh": "放眼国际，保留多元选择",
           "en": "An International Perspective"
         },
-        "image": "/images/uk-approach-city.webp",
+        "image": "/images/uk-approach-towerbridge-crop.webp",
         "desc": {
           "zh": "关注英国与中国两地的就业市场，支持学生结合自身背景与长期目标，探索各自适合的发展方向。",
           "en": "By looking at career opportunities in both the UK and China, we help students consider different routes and shape a future that fits their goals."
@@ -243,7 +243,7 @@ export const ukPage: CityEditorial = {
       "zh": "连接英国与全球教育、职业资源。",
       "en": "UK connections. A global perspective."
     },
-    "image": "/images/uk-network-thames.webp",
+    "image": "/images/uk-network-skyline-sunset.webp",
     "imagePosition": "50% 50%",
     "body": [
       {

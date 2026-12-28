@@ -167,7 +167,6 @@ export default async function NewsPage({
             </Link>
           ))}
         </div>
-        <p className="mt-10 text-sm text-[#b0a89e]">{L.note[locale]}</p>
       </div>
     </section>
     </div>

@@ -152,7 +152,7 @@ export const californiaPage: CityEditorial = {
           "zh": "实用信息，贴近真实生活",
           "en": "Information You Can Put to Use"
         },
-        "image": "/images/ca-approach-street.webp",
+        "image": "/images/ca-approach-palm-street.webp",
         "desc": {
           "zh": "从交通、住房到当地动态，聚焦留学生在不同地区生活时真正需要了解的资讯。",
           "en": "We focus on the things that matter in daily life, from housing and transportation to local updates across California."
@@ -163,7 +163,7 @@ export const californiaPage: CityEditorial = {
           "zh": "鼓励探索，发现个人兴趣",
           "en": "More Reasons to Get Out and Explore"
         },
-        "image": "/images/ca-approach-beach.webp",
+        "image": "/images/ca-approach-coast-truck-crop.webp",
         "desc": {
           "zh": "通过旅行、美食、文化与社区内容，帮助学生走出熟悉的环境，认识加州多元的生活方式。",
           "en": "Through travel, food, culture, and community content, we encourage students to step outside their routines and experience the region in new ways."
@@ -174,7 +174,7 @@ export const californiaPage: CityEditorial = {
           "zh": "连接机会，支持独立成长",
           "en": "Resources for Your Next Move"
         },
-        "image": "/images/ca-approach-campus.webp",
+        "image": "/images/ca-approach-study-crop.webp",
         "desc": {
           "zh": "整合集团的专业服务，让学生在学业、职业及生活选择中获得所需资源，更有信心地规划未来。",
           "en": "Our wider professional network helps you make informed choices about your education, career, and life in the U.S."
@@ -243,7 +243,7 @@ export const californiaPage: CityEditorial = {
       "zh": "连接加州生活与专业支持。",
       "en": "Local knowledge backed by a wider network."
     },
-    "image": "/images/ca-network-golden-gate.webp",
+    "image": "/images/ca-network-la-downtown.webp",
     "imagePosition": "50% 50%",
     "body": [
       {

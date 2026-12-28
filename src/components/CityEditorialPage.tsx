@@ -5,8 +5,7 @@ import type { CityEditorial } from "@/data/nyPage";
 import { getDictionary, type Locale } from "@/lib/i18n";
 
 const H2 = "mt-4 text-3xl font-bold text-balance sm:text-4xl";
-const shade = (opacity: number, at: number) => `color-mix(in srgb, var(--color-accent) ${opacity}%, transparent) ${at}%`;
-const HERO_SHADE = `linear-gradient(to right, ${[[90, 0], [84, 18], [70, 34], [50, 48], [30, 62], [14, 75], [4, 88], [0, 100]].map(([o, at]) => shade(o, at)).join(", ")})`;
+const HERO_SHADE = "linear-gradient(to right, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.4) 25%, rgb(0 0 0 / 0.18) 48%, rgb(0 0 0 / 0.04) 66%, transparent 80%)";
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
 /** 服务图标：房子、纸箱、医疗十字、学位帽、公文包、对话气泡 */
@@ -39,7 +38,7 @@ export default function CityEditorialPage({
   const t = getDictionary(locale);
   return (
     <WebMotion>
-      {/* 首屏：电脑版照片铺满、左侧蓝色渐变压字；手机版照片在上、白卡片压住下缘 */}
+      {/* 首屏：电脑版照片铺满、左侧淡黑渐变压字；手机版照片在上、白卡片压住下缘 */}
       <section className="relative bg-white md:h-[calc(100svh-77px)] md:min-h-[34rem] md:overflow-hidden">
         <div className="h-[58svh] md:absolute md:inset-0 md:h-auto">
           <ImageSlot src={g.heroImage} alt={shortName} t={t} className="h-full" priority sizes="(min-width: 768px) 100vw, 180vw" quality={90} />
