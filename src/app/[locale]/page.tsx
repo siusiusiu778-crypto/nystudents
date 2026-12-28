@@ -7,6 +7,7 @@ import BusinessLayouts from "@/components/BusinessLayouts";
 import BusinessMobile from "@/components/BusinessMobile";
 import ImageSlot from "@/components/ImageSlot";
 import Reveal from "@/components/Reveal";
+import ShowcaseMobile from "@/components/ShowcaseMobile";
 import ShowcaseVariants from "@/components/ShowcaseVariants";
 import NetworkVariants from "@/components/NetworkVariants";
 import NetworkShowcase from "@/components/NetworkShowcase";
@@ -126,7 +127,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {h.businesses.body}
           </p>
           <div className="mt-[var(--space-block-gap)]">
-            {/* 手机端看对比版 A / B，平板和电脑保持原卡片 */}
+            {/* 手机端用左右滑动卡片，平板和电脑保持原卡片 */}
             <BusinessMobile t={t} />
             <div className="max-md:hidden">
               <BusinessLayouts t={t} layout="chips" part="all" />
@@ -150,11 +151,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* Showcase：左文右双列滚动（图片列上下贴着 section 边缘，没有内边距） */}
       <section className="l-bg-gray overflow-hidden">
-        <ShowcaseVariants
-          copy={h.showcase}
-          href={`/${locale}/services`}
-          variant="columns"
-        />
+        {/* 手机端看对比版 A / C，平板和电脑保持左文右双列 */}
+        <ShowcaseMobile copy={h.showcase} href={`/${locale}/services`} />
+        <div className="max-md:hidden">
+          <ShowcaseVariants
+            copy={h.showcase}
+            href={`/${locale}/services`}
+            variant="columns"
+          />
+        </div>
       </section>
 
       {/* 04a Our network 新版：居中标题 + 一排城市卡（与下面原版同时显示，选定后删掉一个） */}
@@ -184,12 +189,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {networkLogos.map((row, i) => (
               <ul
                 key={i}
-                className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6 pt-8"
+                className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6 pt-8 max-md:grid max-md:grid-cols-3 max-md:gap-x-4 max-md:pt-6"
               >
                 {row.map((logo) => (
                   <li
                     key={logo.name}
-                    className="relative h-16 w-[120px] sm:w-[150px]"
+                    className="relative h-16 w-[120px] max-md:w-full sm:w-[150px]"
                   >
                     {logo.src ? (
                       <Image
