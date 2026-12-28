@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 // import ShowcaseCarousel from "@/components/ShowcaseCarousel"; // 版本 A 已隐藏
 import { ShowcaseFan } from "@/components/HomeShowcase";
 import BusinessLayouts from "@/components/BusinessLayouts";
+import BusinessMobile from "@/components/BusinessMobile";
 import ImageSlot from "@/components/ImageSlot";
 import Reveal from "@/components/Reveal";
 import ShowcaseVariants from "@/components/ShowcaseVariants";
@@ -69,7 +70,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* 02 Who we are */}
       <section className="l-section l-bg-gray">
         <div className="l-container l-split">
-          <Reveal from="left">
+          {/* 手机上文字在前、图片在后 */}
+          <Reveal from="left" className="max-md:order-2">
             <ImageSlot src={homeImages.story.src} alt={h.story.title} t={t} />
           </Reveal>
           <Reveal delay={150}>
@@ -124,7 +126,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {h.businesses.body}
           </p>
           <div className="mt-[var(--space-block-gap)]">
-            <BusinessLayouts t={t} layout="chips" part="all" />
+            {/* 手机端看对比版 A / B，平板和电脑保持原卡片 */}
+            <BusinessMobile t={t} />
+            <div className="max-md:hidden">
+              <BusinessLayouts t={t} layout="chips" part="all" />
+            </div>
           </div>
           <div className="mt-[var(--space-block-gap)]">
             <Link href={`/${locale}/services`} className={primaryBtn}>

@@ -686,3 +686,30 @@ h3 {
     scale: 1 1;
   }
 }
+
+/* ===== 手机端（≤767px）正文字号调小；标题、导航、按钮、电脑端不变 ===== */
+@media (max-width: 767px) {
+  /* 只在正文元素上改字号变量，text-* 工具类会自动取到小一号的值 */
+  p,
+  dd,
+  li:not(:has(h2, h3)),
+  div:is(.text-base, .text-lg):has(> p) {
+    --text-sm: 0.8125rem; /* 14 → 13px */
+    --text-base: 0.875rem; /* 16 → 14px */
+    --text-lg: 0.9375rem; /* 18 → 15px */
+    --text-xl: 1.0625rem; /* 20 → 17px */
+  }
+  p.text-\[0\.95rem\] {
+    font-size: 0.875rem;
+  }
+  /* 没有指定字号的正文 */
+  @layer base {
+    main {
+      font-size: 0.875rem;
+    }
+    /* 输入框保持 16px，避免 iOS 点击时自动放大页面 */
+    main :is(input, select, textarea) {
+      font-size: 1rem;
+    }
+  }
+}
