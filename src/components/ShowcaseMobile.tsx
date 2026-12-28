@@ -5,13 +5,12 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { homeImages } from "@/data/homeImages";
 
-type Copy = { label: string; title: string; body: string; cta: string };
+type Copy = { label: string; title: string; body: string; cta: string; swipeHint: string };
 
 const pics = homeImages.showcase.map((b) => b.src).filter(Boolean);
 
-/** 手机端 showcase 对比版：A 两排横向滚动 / C 叠放照片翻页（选定后删掉另一个和版本标签） */
+/** 手机端 showcase：标题 + 叠放照片翻页 + 按钮 */
 export default function ShowcaseMobile({ copy, href }: { copy: Copy; href: string }) {
-  const versionTag = "mb-4 text-xs font-semibold tracking-widest t-faint";
   const heading = (
     <div className="l-container">
       <p className="text-sm font-medium tracking-[0.35em] t-faint">{copy.label.toUpperCase()}</p>
@@ -28,42 +27,16 @@ export default function ShowcaseMobile({ copy, href }: { copy: Copy; href: strin
   );
 
   return (
-    <div className="md:hidden">
-      <div className="l-section">
-        <p className={`l-container ${versionTag}`}>VERSION A</p>
-        {heading}
-        <Rows />
-        {cta}
-      </div>
-      <div className="l-section border-t border-line">
-        <p className={`l-container ${versionTag}`}>VERSION C</p>
-        {heading}
-        <Stack />
-        {cta}
-      </div>
+    <div className="l-section md:hidden">
+      {heading}
+      <Stack hint={copy.swipeHint} />
+      {cta}
     </div>
   );
 }
 
-/** A：两排照片，一排向左、一排向右循环滚动 */
-function Rows() {
-  return (
-    <div className="mt-[var(--space-block-gap)] grid gap-3 overflow-hidden">
-      {[0, 1].map((k) => (
-        <ul key={k} className={`flex w-max gap-3 pr-3 ${k ? "show-row-right" : "net-marquee"}`}>
-          {[...pics, ...pics].map((_, j) => (
-            <li key={j} className="relative h-[150px] w-[200px] shrink-0 overflow-hidden rounded-[16px] bg-[var(--slot-bg)]">
-              <Image src={pics[(j + k * 3) % pics.length]} alt="" fill sizes="200px" className="object-cover" />
-            </li>
-          ))}
-        </ul>
-      ))}
-    </div>
-  );
-}
-
-/** C：叠放的照片自动翻页，也可以左右滑动手动翻 */
-function Stack() {
+/** 叠放的照片自动翻页，也可以左右滑动手动翻 */
+function Stack({ hint }: { hint: string }) {
   const n = pics.length;
   const ref = useRef<HTMLDivElement>(null);
   const startX = useRef(0);
@@ -112,13 +85,22 @@ function Stack() {
           return (
             <div
               key={src}
-              className={`absolute inset-0 overflow-hidden rounded-[20px] bg-[var(--slot-bg)] shadow-[0_10px_28px_rgba(0,0,0,0.16)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${look}`}
+              className={`absolute inset-0 overflow-hidden rounded-[10px] bg-[var(--slot-bg)] shadow-[0_10px_28px_rgba(0,0,0,0.16)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${look}`}
             >
               <Image src={src} alt="" fill sizes="320px" className="object-cover" />
             </div>
           );
         })}
       </div>
+      {/* 提示访客可以用手指左右滑动切换 */}
+      <p className="mt-6 flex items-center justify-center gap-2 text-xs font-medium t-muted">
+        <span aria-hidden>←</span>
+        <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V12M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a1.5 1.5 0 0 1 .5-2.5 2 2 0 0 1 2.2.5L8 15" />
+        </svg>
+        {hint}
+        <span aria-hidden>→</span>
+      </p>
     </div>
   );
 }

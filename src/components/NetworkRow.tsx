@@ -47,7 +47,7 @@ export default function NetworkRow({ cities }: { cities: City[] }) {
                 transitionDelay: open ? `${Math.abs(t) * 80}ms` : "0ms",
               } as React.CSSProperties
             }
-            className={`relative aspect-[3/4] overflow-hidden rounded-[20px] bg-[var(--slot-bg)] ${i === 0 ? "max-md:col-span-2 max-md:aspect-[4/3]" : "max-md:aspect-square"} transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`relative aspect-[3/4] overflow-hidden rounded-[20px] max-md:rounded-[10px] bg-[var(--slot-bg)] ${i === 0 ? "max-md:col-span-2 max-md:aspect-[4/3]" : "max-md:aspect-square"} transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
               i % 2 ? "lg:mt-10" : ""
             } ${open ? "lg:translate-x-0" : "lg:translate-x-[var(--closed)]"}`}
           >

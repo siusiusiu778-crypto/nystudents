@@ -185,6 +185,7 @@
     },
     "imagePending": "Image to be added",
     "showcase": {
+      "swipeHint": "Swipe to browse",
       "label": "Showcase",
       "title": "Everything You Need, In One Place",
       "body": "From study and career to health, housing and daily life, OSSC brings trusted services together for students and families.",

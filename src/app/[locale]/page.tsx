@@ -151,7 +151,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* Showcase：左文右双列滚动（图片列上下贴着 section 边缘，没有内边距） */}
       <section className="l-bg-gray overflow-hidden">
-        {/* 手机端看对比版 A / C，平板和电脑保持左文右双列 */}
+        {/* 手机端用叠放照片翻页，平板和电脑保持左文右双列 */}
         <ShowcaseMobile copy={h.showcase} href={`/${locale}/services`} />
         <div className="max-md:hidden">
           <ShowcaseVariants
