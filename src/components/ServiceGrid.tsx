@@ -94,12 +94,12 @@ export default function ServiceGrid({
 }) {
   return (
     <>
-    {/* 手机端：点开展开的列表（前两项默认展开，每项单独开合） */}
-    <div className="border-t border-line md:hidden">
-      {sorted.map((s, i) => {
+    {/* 手机端：点开展开的列表（默认展开 USWOO 和留明留学，每项单独开合） */}
+    <div className="md:hidden">
+      {sorted.map((s) => {
         const m = meta[s.slug];
         return (
-          <details key={s.slug} open={i < 2} className="group border-b border-line">
+          <details key={s.slug} open={s.slug === "uswoo" || s.slug === "liuming"} className="group border-b border-line">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
               <h3 className="text-base font-semibold">{s.name[locale]}</h3>
               <span aria-hidden className="text-xl leading-none text-brand transition-transform duration-300 group-open:rotate-45">

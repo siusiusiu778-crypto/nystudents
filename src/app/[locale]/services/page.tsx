@@ -15,8 +15,8 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
   const t = getDictionary(locale);
   return (
     <>
-      <PageHero white center title={t.servicesPage.title} />
-      <section className="bg-[var(--surface-white)] pb-14">
+      <PageHero white center mobilePlain title={t.servicesPage.title} />
+      <section className="bg-[var(--surface-white)] pb-14 max-md:bg-white">
         <div className="mx-auto max-w-6xl px-4">
           <ServiceGrid locale={locale} t={t} />
         </div>

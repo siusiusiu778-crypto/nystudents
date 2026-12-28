@@ -32,7 +32,7 @@ export default function Header({
   const cta = { href: `/${locale}/contact`, label: t.nav.contact };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur-[10px]">
+    <header className="sticky top-0 z-40 border-b border-line bg-white/90 max-md:border-b-0 backdrop-blur-[10px]">
       <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-6 px-[clamp(20px,5vw,56px)] py-[18px]">
         <Link
           href={`/${locale}`}
