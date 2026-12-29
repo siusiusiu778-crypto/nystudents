@@ -92,7 +92,7 @@ export default async function AuraPage({
       </section>
 
       {/* Who we serve: 左图右文 */}
-      <Appear variant="drop" className={BLUSH}>
+      <Appear variant="drop" className={`max-md-no-ap ${BLUSH}`}>
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 max-md:gap-8 max-md:pt-0 max-md:pb-12 sm:py-24 md:grid-cols-2 md:gap-16">
         <ImageSlot src="/images/aura-prime.webp" alt="AURA Prime" t={t} className="aspect-[5/3] rounded-[2rem] max-md:-mx-4 max-md:!w-auto max-md:rounded-none" imgClassName="object-cover object-[90%_center]" />
         <div>

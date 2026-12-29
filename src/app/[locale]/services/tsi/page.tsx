@@ -17,12 +17,15 @@ export default async function TsiPage({
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
   return (
-    <BrandPage
-      d={tsi}
-      locale={locale}
-      shortName="TSI"
-      image="/images/showcase-tsi.webp"
-      imageAlt="The Smile Institute"
-    />
+    // 手机端不做出场动画
+    <div data-mobile-static>
+      <BrandPage
+        d={tsi}
+        locale={locale}
+        shortName="TSI"
+        image="/images/showcase-tsi.webp"
+        imageAlt="The Smile Institute"
+      />
+    </div>
   );
 }

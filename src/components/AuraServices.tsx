@@ -159,7 +159,7 @@ export default function AuraServices({
   if (layout === "arches") {
     // 电脑版：方形图片错落排布；手机版：左图右文的列表
     return (
-      <ul className="mt-14 grid gap-x-6 gap-y-14 max-md:mt-8 max-md:!grid-cols-1 max-md:gap-0 max-md:border-t max-md:border-[#b07e6a]/30 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
+      <ul className="mt-14 grid gap-x-6 gap-y-14 max-md:mt-8 max-md:!grid-cols-1 max-md:gap-0 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
         {items.map((s, i) => (
           <li
             key={i}

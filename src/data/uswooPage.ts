@@ -17,8 +17,8 @@ export const uswooPage = {
       zh: "纽约租房服务，从第一次看房到住进新家的第一晚，我们陪你走完。帮你挑选合适的区域，讲清每一条租约细节，直到你安顿下来。",
     } as Text,
     mobileBody: {
-      en: "New York apartment rentals, with help from your first tour to your first night at home.",
-      zh: "纽约租房，从第一次看房到住进新家，全程陪你。",
+      en: "New York apartment rentals, with help from your first tour to your first night at home. We help you choose the right neighborhood and explain every lease detail.",
+      zh: "纽约租房，从第一次看房到住进新家，全程陪你。帮你挑选合适的区域，讲清租约细节。",
     },
     cta: { en: "Learn More", zh: "了解更多" } as Text,
     image: "/images/uswoo-hero.webp",

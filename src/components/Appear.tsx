@@ -26,7 +26,9 @@ export default function Appear({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // 减少动效，或手机端标了 data-mobile-static 的页面：直接显示
+    const mobileStatic = el.closest("[data-mobile-static]") && window.matchMedia("(max-width: 767px)").matches;
+    if (mobileStatic || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShown(true);
       return;
     }

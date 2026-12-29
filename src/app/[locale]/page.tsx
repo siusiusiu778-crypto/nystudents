@@ -32,7 +32,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <>
       {/* 01 Hero：整幅背景图 + 居中文字 */}
-      <section className="l-hero l-bg-dark relative flex min-h-[480px] items-end overflow-hidden pb-16 md:min-h-[560px] lg:min-h-[min(82vh,760px)] lg:pb-24">
+      <section className="l-hero l-bg-dark relative flex min-h-[480px] items-end overflow-hidden pb-16 md:min-h-[560px] lg:min-h-[min(82vh,760px)] lg:pb-24 max-md:-mt-[76px] max-md:min-h-[540px]">
         {homeImages.hero.video ? (
           <HeroVideo
             poster={homeImages.hero.src || undefined}
@@ -56,6 +56,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {h.imagePending}
           </p>
         )}
+        {/* 手机端顶栏是透明的，顶部压一层浅阴影保证按钮看得清 */}
+        <div aria-hidden className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent md:hidden" />
       </section>
 
       {/* 02 Who we are */}

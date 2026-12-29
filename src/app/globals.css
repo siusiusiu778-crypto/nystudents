@@ -733,3 +733,37 @@ h3 {
     }
   }
 }
+
+/* ===== 手机端首页：顶栏透明，开头视频铺到最上面；下滑或打开菜单时变回白色 ===== */
+@media (max-width: 767px) {
+  header[data-overlay]:not(:has([aria-expanded="true"])) {
+    background: transparent;
+    backdrop-filter: none;
+  }
+  header[data-overlay]:not(:has([aria-expanded="true"])) :is(a[aria-label] > span, a[aria-label]) {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.6);
+  }
+  header[data-overlay]:not(:has([aria-expanded="true"])) button[aria-expanded] > span {
+    background: #fff;
+  }
+}
+
+/* ===== 手机端：AURA 页 Who We Serve 不做出场动画，直接显示 ===== */
+@media (max-width: 767px) {
+  [data-ap].max-md-no-ap > div > :first-child,
+  [data-ap].max-md-no-ap > div > :last-child > * {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+}
+
+/* ===== 手机端：标了 data-mobile-static 的页面（The Smile Institute）不做出场动画 ===== */
+@media (max-width: 767px) {
+  [data-mobile-static] [data-ap],
+  [data-mobile-static] [data-ap] * {
+    transition: none !important;
+  }
+}

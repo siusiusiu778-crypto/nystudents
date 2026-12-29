@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { cities } from "@/data/cities";
 import { servicesByDisplay } from "@/data/services";
+import HeaderShell from "./HeaderShell";
 import LanguageSwitch from "./LanguageSwitch";
 import MobileMenu from "./MobileMenu";
 import NavDropdown from "./NavDropdown";
@@ -32,15 +33,15 @@ export default function Header({
   const cta = { href: `/${locale}/contact`, label: t.nav.contact };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/90 max-md:border-b-0 backdrop-blur-[10px]">
+    <HeaderShell className="sticky top-0 z-40 border-b border-line bg-white/90 max-md:border-b-0 backdrop-blur-[10px]">
       <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-6 px-[clamp(20px,5vw,56px)] py-[18px]">
         <Link
           href={`/${locale}`}
           aria-label={t.siteName}
-          className="flex shrink-0 items-center"
+          className="flex shrink-0 items-center max-md:h-10"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt={t.siteName} width={40} height={40} className="h-10 w-10" />
+          <img src="/logo.png" alt={t.siteName} width={40} height={40} className="h-10 w-10 max-md:h-8 max-md:w-8" />
         </Link>
         <nav className="hidden items-center gap-[clamp(12px,1.8vw,22px)] md:flex">
           {links.map((l) => {
@@ -75,6 +76,6 @@ export default function Header({
           <MobileMenu links={[...links, cta]} />
         </div>
       </div>
-    </header>
+    </HeaderShell>
   );
 }
