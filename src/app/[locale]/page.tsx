@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ShowcaseFan } from "@/components/HomeShowcase";
 import BusinessLayouts from "@/components/BusinessLayouts";
 import BusinessMobile from "@/components/BusinessMobile";
+import HeroVideo from "@/components/HeroVideo";
 import ImageSlot from "@/components/ImageSlot";
 import Reveal from "@/components/Reveal";
 import ShowcaseMobile from "@/components/ShowcaseMobile";
@@ -33,22 +34,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* 01 Hero：整幅背景图 + 居中文字 */}
       <section className="l-hero l-bg-dark relative flex min-h-[480px] items-end overflow-hidden pb-16 md:min-h-[560px] lg:min-h-[min(82vh,760px)] lg:pb-24">
         {homeImages.hero.video ? (
-          <>
-            <video
-              poster={homeImages.hero.src || undefined}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              aria-hidden
-              className="absolute inset-0 h-full w-full object-cover"
-            >
-              {/* 手机用单独裁好的竖版，保证公司路牌完整；换视频时两个文件都要换 */}
-              <source src={homeImages.hero.videoMobile} media="(max-width: 767px)" type="video/mp4" />
-              <source src={homeImages.hero.video} type="video/mp4" />
-            </video>
-          </>
+          <HeroVideo
+            poster={homeImages.hero.src || undefined}
+            src={homeImages.hero.video}
+            mobileSrc={homeImages.hero.videoMobile}
+          />
         ) : homeImages.hero.src ? (
           <>
             <Image
