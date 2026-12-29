@@ -13,6 +13,11 @@ export const aura = {
       en: "Located at Rockefeller Center in New York City, AURA Institute brings together advanced medical aesthetics and personalized wellness care.",
       zh: "AURA Institute 位于纽约洛克菲勒中心，融合先进医美技术与个性化健康护理。",
     },
+    /** 手机版首屏用的短文案（代替 body + body2） */
+    mobileBody: {
+      en: "At Rockefeller Center in New York, we pair advanced medical aesthetics with personalized wellness care, combining Eastern aesthetic principles with modern technology.",
+      zh: "位于纽约洛克菲勒中心，融合先进医美技术与个性化健康护理，将东方美学理念与现代科技结合。",
+    },
     body2: {
       en: "As part of OSSC Group, we believe taking care of yourself is an important part of living well. Our approach combines Eastern aesthetic principles with modern technology to help you look and feel like the best version of yourself.",
       zh: "作为 OSSC 集团的一员，我们相信照顾自己是美好生活的重要一部分。我们将东方美学理念与现代科技结合，帮助你呈现并感受最好的自己。",
@@ -76,10 +81,10 @@ export const aura = {
     label: { en: "Our Technology", zh: "设备与技术" },
     title: { en: "Good Care Starts with Trust.", zh: "好的护理，从信任开始。" },
     body: {
-      en: "We bring together trusted aesthetic technologies, including Thermage® FLX, EMFACE®, Exion™, EXOMIND™, and BBL™, with personalized care from licensed professionals.",
-      zh: "我们汇集值得信赖的医美设备，包括 Thermage® FLX、EMFACE®、Exion™、EXOMIND™ 与 BBL™，并由持证专业人员提供个性化护理。",
+      en: "We bring together trusted aesthetic technologies, including HydraFacial MD® Elite, Thermage® FLX, EMFACE®, and BBL™ on the Sciton JOULE® X, with personalized care from licensed professionals.",
+      zh: "我们汇集值得信赖的医美设备，包括 HydraFacial MD® Elite、Thermage® FLX、EMFACE® 与搭载于 Sciton JOULE® X 的 BBL™，并由持证专业人员提供个性化护理。",
     },
-    names: ["Thermage® FLX", "EMFACE®", "Exion™", "EXOMIND™", "BBL™"],
+    names: ["HydraFacial MD® Elite", "Thermage® FLX", "EMFACE®", "BBL™ · Sciton JOULE® X"],
   },
   cta: {
     /** 跳转到 Aura 官网/预约页的链接，待补充 */

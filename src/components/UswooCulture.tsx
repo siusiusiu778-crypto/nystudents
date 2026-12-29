@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 
-type Item = { title: Record<Locale, string>; desc: Record<Locale, string> };
+type Item = { title: Record<Locale, string>; desc: Record<Locale, string>; mobileDesc?: Record<Locale, string> };
 type Culture = {
   label: Record<Locale, string>;
   title: Record<Locale, string>;
@@ -43,12 +43,17 @@ export default function UswooCulture({
           <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#FC8C94]">{c.label[locale]}</p>
           <h2 className="mt-4 text-3xl font-bold text-balance sm:text-5xl">{c.title[locale]}</h2>
         </div>
-        <ul className="mt-14 grid md:grid-cols-3">
+        <ul className="mt-14 grid max-md:mt-8 max-md:gap-3 md:grid-cols-3">
           {c.items.map((it, i) => (
-            <li key={i} className="border-t border-black/15 py-8 md:border-t-0 md:border-l md:px-8 md:first:border-l-0 md:first:pl-0">
-              <span className="text-[#FC8C94] [&_svg]:h-9 [&_svg]:w-9">{ICONS[i]}</span>
-              <h3 className="mt-8 text-xl font-semibold">{it.title[locale]}</h3>
-              <p className="mt-3 text-sm leading-[1.8] text-ink-soft">{it.desc[locale]}</p>
+            <li key={i} className="border-t border-black/15 py-8 max-md:flex max-md:gap-4 max-md:rounded-[10px] max-md:border max-md:border-[#e5e2dc] max-md:bg-white max-md:p-4 md:border-t-0 md:border-l md:px-8 md:first:border-l-0 md:first:pl-0">
+              <span className="text-[#FC8C94] max-md:shrink-0 [&_svg]:h-9 [&_svg]:w-9 max-md:[&_svg]:h-7 max-md:[&_svg]:w-7">{ICONS[i]}</span>
+              <div>
+                <h3 className="mt-8 text-xl font-semibold max-md:mt-0 max-md:text-base">{it.title[locale]}</h3>
+                <p className="mt-3 text-sm leading-[1.8] text-ink-soft max-md:mt-1.5 max-md:text-[0.9375rem] max-md:leading-relaxed">
+                  <span className="md:hidden">{(it.mobileDesc ?? it.desc)[locale]}</span>
+                  <span className="max-md:hidden">{it.desc[locale]}</span>
+                </p>
+              </div>
             </li>
           ))}
         </ul>

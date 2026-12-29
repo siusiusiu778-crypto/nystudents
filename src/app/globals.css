@@ -713,3 +713,23 @@ h3 {
     }
   }
 }
+
+/* ===== 手机端业务子页面：正文统一 15px（以 USWOO 页为准）=====
+   不含业务总览页（data-services-index）和 USWOO 页本身（data-uswoo） */
+@media (max-width: 767px) {
+  .svc-page:not(:has([data-services-index], [data-uswoo]))
+    :is(p, dd, li:not(:has(h2, h3), .rounded-full)) {
+    --text-sm: 0.9375rem;
+    --text-base: 0.9375rem;
+    --text-lg: 0.9375rem;
+  }
+  .svc-page:not(:has([data-services-index], [data-uswoo])) p.text-\[0\.95rem\] {
+    font-size: 0.9375rem;
+  }
+  @layer base {
+    .svc-page:not(:has([data-services-index], [data-uswoo]))
+      :is(p, dd, li:not(:has(h2, h3), .rounded-full)) {
+      font-size: 0.9375rem;
+    }
+  }
+}

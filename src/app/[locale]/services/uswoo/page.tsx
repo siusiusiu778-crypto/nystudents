@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import UswooCulture from "@/components/UswooCulture";
+import UswooServicesMobile from "@/components/UswooServicesMobile";
 import ImageSlot from "@/components/ImageSlot";
 import { getService } from "@/data/services";
 import { uswooPage as u } from "@/data/uswooPage";
@@ -64,7 +65,10 @@ export default async function UswooPage({
             <h1 className="mt-5 text-4xl leading-[1.1] font-bold sm:text-6xl">
               {u.title[locale]}
             </h1>
-            <p className="mt-6 text-lg text-ink-soft">{u.hero.body[locale]}</p>
+            <p className="mt-6 text-lg text-ink-soft max-md:text-[0.9375rem]">
+              <span className="md:hidden">{u.hero.mobileBody[locale]}</span>
+              <span className="max-md:hidden">{u.hero.body[locale]}</span>
+            </p>
             <a href={url || "#services"} {...ext} className={btn}>
               {u.hero.cta[locale]}
               <span className="ml-0 max-w-0 overflow-hidden opacity-0 transition-all duration-300 group-hover:ml-2 group-hover:max-w-6 group-hover:opacity-100">{url ? "→" : "↓"}</span>
@@ -74,14 +78,14 @@ export default async function UswooPage({
             src={u.hero.image}
             alt={u.title[locale]}
             t={t}
-            className="aspect-[4/5] rounded-[2rem]"
+            className="aspect-[4/5] rounded-[2rem] max-md:aspect-[4/3]"
             priority
           />
         </div>
       </section>
 
       {/* Our Services: 标题 + 介绍 + 三张方图（错落） */}
-      <section id="services" className="l-bg-gray scroll-mt-16">
+      <section data-uswoo id="services" className="l-bg-gray scroll-mt-16">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
           <div className="grid gap-6 md:grid-cols-2 md:gap-16">
             <div>
@@ -90,9 +94,20 @@ export default async function UswooPage({
                 {u.services.title[locale]}
               </h2>
             </div>
-            <p className="text-lg text-ink-soft">{u.services.body[locale]}</p>
+            <p className="text-lg text-ink-soft max-md:text-[0.9375rem]">
+              <span className="md:hidden">{u.services.mobileBody[locale]}</span>
+              <span className="max-md:hidden">{u.services.body[locale]}</span>
+            </p>
           </div>
-          <ul className="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-3 sm:items-start">
+          <UswooServicesMobile
+            pending={t.home.imagePending}
+            items={u.services.items.map((o, i) => ({
+              title: o.title[locale],
+              desc: (o.mobileDesc ?? o.desc)[locale],
+              image: u.services.images[i],
+            }))}
+          />
+          <ul className="mt-14 grid gap-x-8 gap-y-16 max-md:hidden sm:grid-cols-3 sm:items-start">
             {u.services.items.map((o, i) => (
               <li
                 key={i}
@@ -131,14 +146,28 @@ export default async function UswooPage({
             src={u.audience.image}
             alt={u.audience.label.en}
             t={t}
-            className="aspect-[4/5] rounded-[2rem] md:sticky md:top-24 md:self-start"
+            className="aspect-[4/5] rounded-[2rem] max-md:aspect-[4/3] md:sticky md:top-24 md:self-start"
           />
           <div>
             <Eyebrow>{u.audience.label[locale]}</Eyebrow>
             <h2 className="mt-4 text-3xl font-bold text-balance sm:text-4xl">
               {u.audience.title[locale]}
             </h2>
-            <ol className="mt-8 border-t border-line">
+            {/* 手机端：点开展开，同一时间只展开一项，第一项默认展开 */}
+            <div className="mt-6 border-t border-line md:hidden">
+              {u.audience.items.map((a, i) => (
+                <details key={i} name="audience" open={i === 0} className="group border-b border-line">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                    <h3 className="text-base leading-snug font-semibold">{a.title[locale]}</h3>
+                    <span aria-hidden className="text-xl leading-none text-black transition-transform duration-300 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="pb-4 text-ink-soft max-md:text-[0.9375rem]">{(a.mobileDesc ?? a.desc)[locale]}</p>
+                </details>
+              ))}
+            </div>
+            <ol className="mt-8 border-t border-line max-md:hidden">
               {u.audience.items.map((a, i) => (
                 <li
                   key={i}

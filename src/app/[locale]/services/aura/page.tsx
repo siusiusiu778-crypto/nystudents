@@ -18,7 +18,7 @@ export async function generateMetadata({
   return { title: "AURA Institute", description: aura.hero.body[locale] };
 }
 
-function Eyebrow({ children }: { children: string }) {
+function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#9a7b63]">
       {children}
@@ -46,13 +46,19 @@ export default async function AuraPage({
               ← {t.services.back}
             </Link>
             <div className="mt-8">
-              <Eyebrow>{`AURA Institute · ${aura.eyebrow[locale]}`}</Eyebrow>
+              <Eyebrow>
+                <span className="max-md:hidden">AURA Institute · </span>
+                {aura.eyebrow[locale]}
+              </Eyebrow>
             </div>
             <h1 className="mt-5 text-4xl font-bold leading-[1.1] sm:text-6xl">
               {aura.hero.title[locale]}
             </h1>
-            <p className="mt-6 text-lg text-ink-soft">{aura.hero.body[locale]}</p>
-            <p className="mt-4 text-ink-soft">{aura.hero.body2[locale]}</p>
+            <p className="mt-6 text-lg text-ink-soft">
+              <span className="md:hidden">{aura.hero.mobileBody[locale]}</span>
+              <span className="max-md:hidden">{aura.hero.body[locale]}</span>
+            </p>
+            <p className="mt-4 text-ink-soft max-md:hidden">{aura.hero.body2[locale]}</p>
             <a
               href={aura.cta.url || "#services"}
               {...(aura.cta.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -62,7 +68,7 @@ export default async function AuraPage({
             </a>
           </Appear>
           <Appear variant="wipe">
-            <ImageSlot src="/images/aura-hero.jpg" alt="AURA Institute reception" t={t} className="aspect-[4/5] rounded-[2rem]" priority />
+            <ImageSlot src="/images/aura-hero.jpg" alt="AURA Institute reception" t={t} className="aspect-[4/5] rounded-[2rem] max-md:aspect-[4/3]" priority />
           </Appear>
         </div>
       </section>
@@ -87,8 +93,8 @@ export default async function AuraPage({
 
       {/* Who we serve: 左图右文 */}
       <Appear variant="drop" className={BLUSH}>
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:py-24 md:grid-cols-2 md:gap-16">
-        <ImageSlot src="/images/aura-prime.webp" alt="AURA Prime" t={t} className="aspect-[5/3] rounded-[2rem]" imgClassName="object-cover object-[90%_center]" />
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 max-md:gap-8 max-md:pt-0 max-md:pb-12 sm:py-24 md:grid-cols-2 md:gap-16">
+        <ImageSlot src="/images/aura-prime.webp" alt="AURA Prime" t={t} className="aspect-[5/3] rounded-[2rem] max-md:-mx-4 max-md:!w-auto max-md:rounded-none" imgClassName="object-cover object-[90%_center]" />
         <div>
           <Eyebrow>{aura.who.label[locale]}</Eyebrow>
           <h2 className="mt-4 text-3xl font-bold sm:text-4xl">{aura.who.title[locale]}</h2>
@@ -109,7 +115,7 @@ export default async function AuraPage({
             <p className="mt-4 text-ink-soft">{aura.tech.body[locale]}</p>
           </div>
           <Appear variant="shutter">
-          <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[#b07e6a]/25 sm:grid-cols-3 lg:grid-cols-5">
+          <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[#b07e6a]/25 lg:grid-cols-4">
             {aura.tech.names.map((n) => (
               <li key={n} className="bg-white px-5 py-8 text-center text-lg font-semibold">
                 <span className="block">{n}</span>

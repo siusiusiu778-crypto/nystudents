@@ -157,19 +157,24 @@ export default function AuraServices({
   }
 
   if (layout === "arches") {
-    // 方形图片，错落排布
+    // 电脑版：方形图片错落排布；手机版：左图右文的列表
     return (
-      <ul className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
+      <ul className="mt-14 grid gap-x-6 gap-y-14 max-md:mt-8 max-md:!grid-cols-1 max-md:gap-0 max-md:border-t max-md:border-[#b07e6a]/30 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
         {items.map((s, i) => (
-          <li key={i} className={`text-center ${i % 2 ? "lg:mt-16" : ""}`}>
+          <li
+            key={i}
+            className={`text-center max-md:flex max-md:items-center max-md:gap-4 max-md:border-b max-md:border-[#b07e6a]/30 max-md:py-4 max-md:text-left ${i % 2 ? "lg:mt-16" : ""}`}
+          >
             <Pic
               i={i}
-              sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 100vw"
-              className="aspect-square rounded-[1.25rem]"
+              sizes="(min-width: 1024px) 270px, (min-width: 768px) 45vw, 144px"
+              className="aspect-square rounded-[1.25rem] max-md:aspect-auto max-md:h-28 max-md:w-36 max-md:shrink-0 max-md:rounded-xl"
             />
-            <p className="mt-6 text-sm text-[#9a7b63]">{num(i)}</p>
-            <h3 className="mt-1 text-xl font-semibold">{s.title[locale]}</h3>
-            <p className="mx-auto mt-2 max-w-[16rem] text-ink-soft">{s.desc[locale]}</p>
+            <div className="min-w-0">
+              <p className="mt-6 text-sm text-[#9a7b63] max-md:hidden">{num(i)}</p>
+              <h3 className="mt-1 text-xl font-semibold max-md:mt-0 max-md:text-base">{s.title[locale]}</h3>
+              <p className="mx-auto mt-2 max-w-[16rem] text-ink-soft max-md:mt-1 max-md:max-w-none">{s.desc[locale]}</p>
+            </div>
           </li>
         ))}
       </ul>
