@@ -25,7 +25,7 @@ export default function WebMotion({ children }: { children: React.ReactNode }) {
 
     // 1) 上浮淡入。首屏（第一个 section）用 CSS 动画，这里只处理后面的内容
     const targets = [...root.querySelectorAll<HTMLElement>(TARGETS)].filter(
-      (el) => !el.closest("section:first-of-type") && !el.parentElement!.closest(TARGETS),
+      (el) => !el.closest("section:first-of-type, [data-still]") && !el.parentElement!.closest(TARGETS),
     );
     const reveal = new IntersectionObserver(
       (entries) => {

@@ -66,7 +66,7 @@ export default function CityGrid({ locale }: { locale: Locale }) {
               aria-hidden
               className="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full bg-white text-sm text-[#282f83]"
             >
-              {c.url ? "↗" : "→"}
+              →
             </span>
             <div className="absolute inset-x-0 bottom-0 p-4 text-white">
               <h2 className="text-lg leading-tight font-semibold">

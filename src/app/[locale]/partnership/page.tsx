@@ -53,7 +53,7 @@ export default async function PartnershipPage({
         <div className="l-container relative">
           <div>
             {eyebrow(p.hero.label[locale])}
-            <h1 className="max-w-4xl text-5xl leading-[1.05] font-bold text-balance sm:text-7xl">
+            <h1 className="max-w-4xl text-5xl leading-[1.05] font-bold text-balance max-md:text-[1.75rem] max-md:leading-[1.15] sm:text-7xl">
               {p.hero.title[locale]}
             </h1>
             <p className="mt-[var(--space-heading-gap)] max-w-2xl text-lg t-muted">

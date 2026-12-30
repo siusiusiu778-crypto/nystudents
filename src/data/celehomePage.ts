@@ -129,7 +129,7 @@ export const celehome = {
         },
       },
       {
-        title: { zh: "有海外置业需求的留学生及家庭", en: "Students and Families Buying Abroad" },
+        title: { zh: "有海外置业需求的留学生及家庭", en: "Families Buying Abroad" },
         image: "/images/celehome-students.webp",
         desc: {
           zh: "面向希望为子女在美留学、毕业后发展及长期居住提前安排住房的家庭，提供纽约房地产市场介绍、房源筛选及购房流程指引。",
@@ -145,7 +145,7 @@ export const celehome = {
         },
       },
       {
-        title: { zh: "高净值客户及全球房地产投资者", en: "High-Net-Worth Clients and Global Investors" },
+        title: { zh: "高净值客户及全球房地产投资者", en: "Global Investors" },
         image: "/images/celehome-investors.webp",
         desc: {
           zh: "面向关注纽约核心地段房产、海外资产配置及长期财富规划的客户，提供高端房地产资源、市场分析及投资置业参考。",

@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
-type City = { slug: string; name: string; img: string; p: number };
+type City = { slug: string; name: string; href: string; img: string; p: number };
 
 /**
  * 一排城市卡的出场动画（参考 Everything You Need 的扇形展开）：
@@ -51,22 +52,24 @@ export default function NetworkRow({ cities }: { cities: City[] }) {
               i % 2 ? "lg:mt-10" : ""
             } ${open ? "lg:translate-x-0" : "lg:translate-x-[var(--closed)]"}`}
           >
-            <Image
-              src={c.img}
-              alt=""
-              fill
-              unoptimized
-              sizes="300px"
-              className={`object-cover ${i === 0 ? "max-md:!object-[42%_18%]" : ""}`}
-              style={{ objectPosition: `${Math.round(c.p * 100)}% 30%` }}
-            />
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
-            />
-            <p className="absolute inset-x-0 bottom-0 p-4 text-center text-sm font-semibold tracking-[0.15em] text-white uppercase max-md:p-3 max-md:text-xs">
-              {c.name}
-            </p>
+            <Link href={c.href} className="group absolute inset-0 block">
+              <Image
+                src={c.img}
+                alt=""
+                fill
+                unoptimized
+                sizes="300px"
+                className={`object-cover ${i === 0 ? "max-md:!object-[42%_18%]" : ""}`}
+                style={{ objectPosition: `${Math.round(c.p * 100)}% 30%` }}
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
+              />
+              <p className="absolute inset-x-0 bottom-0 p-4 text-center text-sm font-semibold tracking-[0.15em] text-white uppercase max-md:p-3 max-md:text-xs">
+                {c.name}
+              </p>
+            </Link>
           </li>
         );
       })}

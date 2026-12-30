@@ -29,7 +29,7 @@ export const insurance = {
   services: {
     label: { en: "Our Services", zh: "核心业务" } as Text,
     title: {
-      en: "Health insurance for your status, in school and after graduation.",
+      en: "Health insurance, during school and after.",
       zh: "在校和毕业后，按身份选择医疗保险。",
     } as Text,
     body: {

@@ -53,7 +53,13 @@ export default function NetworkVariants({
           <p className="mx-auto mt-6 max-w-xl text-lg t-muted">{n.body[locale]}</p>
         </div>
         <NetworkRow
-          cities={networkCities.map((c) => ({ slug: c.slug, name: c.name[locale], img: c.img, p: c.p }))}
+          cities={networkCities.map((c) => ({
+            slug: c.slug,
+            name: c.name[locale],
+            href: c.page ? `${href}/${c.page}` : href,
+            img: c.img,
+            p: c.p,
+          }))}
         />
         <div className="mt-10 text-center">{link}</div>
       </div>

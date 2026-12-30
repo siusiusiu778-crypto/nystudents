@@ -714,6 +714,15 @@ h3 {
   }
 }
 
+/* ===== 手机端：板块大标题调小到 22px，保证最多两行（小号的 h2 不受影响） ===== */
+@media (max-width: 767px) {
+  main h2:not(.text-sm, .text-base, .text-lg, .text-xl) {
+    font-size: 1.375rem;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+}
+
 /* ===== 手机端业务子页面：正文统一 15px（以 USWOO 页为准）=====
    不含业务总览页（data-services-index）和 USWOO 页本身（data-uswoo） */
 @media (max-width: 767px) {

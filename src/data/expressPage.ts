@@ -176,7 +176,7 @@ export const express = {
   network: {
     label: { en: "Local Presence & Community", zh: "线下服务与校园合作" } as Text,
     title: {
-      en: "Rooted in the student community, for easier shipping.",
+      en: "Rooted in student life, easier shipping.",
       zh: "扎根留学生社区，连接更便捷的寄送服务。",
     } as Text,
     body: {

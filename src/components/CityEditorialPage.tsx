@@ -260,7 +260,7 @@ export default function CityEditorialPage({
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {website && (
               <a href={website} target="_blank" rel="noopener noreferrer" className="rounded-full bg-accent px-8 py-3.5 font-medium text-white hover:opacity-90">
-                {t.city.visit} ↗
+                {t.city.visit} →
               </a>
             )}
             <Link href={`/${locale}/services`} className={`rounded-full px-8 py-3.5 font-medium ${website ? "border border-black/15 hover:bg-white max-md:hidden" : "bg-accent text-white hover:opacity-90"}`}>

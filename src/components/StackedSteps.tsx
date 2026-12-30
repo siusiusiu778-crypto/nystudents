@@ -24,20 +24,14 @@ function Head({ i, title, locale }: { i: number; title: string; locale: string }
   );
 }
 
-/** 手机端步骤区：层叠卡片。每张吸顶位置依次下移，一张张叠上来；
- *  外层 li 的上下留白之和相同，所以最后一起滚走，不会挤在一起盖住前面的标题 */
+/** 手机端步骤区：四张卡片顺序排列，不做动效 */
 export default function StackedSteps({ items, locale }: { items: Step[]; locale: string }) {
   return (
-    <ol className="mt-8 md:hidden">
+    <ol className="mt-8 space-y-3 md:hidden">
       {items.map((s, i) => (
-        <li key={s.title} className={`pointer-events-none sticky top-20 ${i ? "-mt-[17rem]" : ""}`} style={{ paddingTop: `${i * 4.5}rem`, paddingBottom: `${(items.length - 1 - i) * 4.5}rem` }}>
-          {/* 占位高度统一（保证最后一起滚走），卡片本身按文字自动收高 */}
-          <div className="h-48">
-            <div className="rounded-[1.5rem] border border-line bg-white p-5 shadow-[0_-4px_14px_rgba(0,0,0,0.05)]">
-              <Head i={i} title={s.title} locale={locale} />
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">{s.desc}</p>
-            </div>
-          </div>
+        <li key={s.title} className="rounded-[1.5rem] border border-line bg-white p-5">
+          <Head i={i} title={s.title} locale={locale} />
+          <p className="mt-3 text-sm leading-relaxed text-ink-soft">{s.desc}</p>
         </li>
       ))}
     </ol>

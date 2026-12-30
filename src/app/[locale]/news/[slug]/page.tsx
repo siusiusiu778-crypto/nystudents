@@ -44,7 +44,7 @@ export default async function ArticlePage({
         <p className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-[#282f83]">
           {post.tags.map((tag) => tag[locale]).join(" · ")}
         </p>
-        <h1 className="mt-4 text-3xl font-bold leading-[1.2] tracking-tight text-balance sm:text-[2.75rem]">
+        <h1 className="mt-4 text-3xl font-bold leading-[1.2] tracking-tight text-balance max-md:text-2xl sm:text-[2.75rem]">
           {post.title[locale]}
         </h1>
         <p className="mt-5 text-sm text-[#857d75]">

@@ -24,7 +24,7 @@ export const tsi = {
   },
   services: {
     label: { en: "Our Services", zh: "核心业务" } as Text,
-    title: { en: "From Everyday Care to Orthodontics and Oral Surgery.", zh: "从日常口腔护理，到正畸与口腔外科。" } as Text,
+    title: { en: "Everyday Care, Orthodontics and Surgery.", zh: "从日常口腔护理，到正畸与口腔外科。" } as Text,
     mobileList: true,
     body: {
       zh: "TSI 为儿童和成人提供牙科服务，涵盖预防护理、牙齿修复、牙齿矫正及口腔外科治疗。医生会结合面诊和检查结果，与患者讨论适合的治疗方案。",

@@ -120,7 +120,7 @@ export type BrandData = {
   /** "timeline" 排版时阶段标签用实心胶囊 */
   whoTagPill?: boolean;
   /** 核心业务之后的「步骤」区（可选）：空心大数字 + 箭头，一行四步 */
-  steps?: { label: Text; title: Text; body: Text; items: Item[]; /** 手机端改成层叠卡片 */ mobileStacked?: boolean };
+  steps?: { label: Text; title: Text; body: Text; items: Item[]; /** 手机端改成竖排卡片 */ mobileStacked?: boolean };
   /** 为 true 时服务人群放在服务理念前面 */
   whoFirst?: boolean;
   eyebrow: Text;
@@ -763,7 +763,7 @@ export default function BrandPage({
             <div className="mt-6">
               <Eyebrow>{d.eyebrow[locale]}</Eyebrow>
             </div>
-            <h1 className="mt-4 text-4xl leading-[1.1] font-bold sm:text-5xl lg:text-[3.4rem]">{shortName}</h1>
+            <h1 className="mt-4 text-4xl leading-[1.1] font-bold max-md:text-[1.875rem] sm:text-5xl lg:text-[3.4rem]">{shortName}</h1>
             {/* 两段正文同一字号 */}
             <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-soft">
               {d.hero.mobileBody ? (
@@ -1053,7 +1053,7 @@ export default function BrandPage({
 
       {/* 步骤区（可选）：横向流程（曲线路线图） */}
       {d.steps && (
-        <section className="border-t border-line bg-white">
+        <section data-still className="border-t border-line bg-white">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
             <div className="max-w-4xl">
               <Eyebrow>{d.steps.label[locale]}</Eyebrow>
