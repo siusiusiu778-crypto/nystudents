@@ -754,7 +754,7 @@ export default function BrandPage({
     >
       {/* Hero: 左文右图。桌面端整块控制在一屏内（含按钮）：图片高度跟随视口，正文字号收小 */}
       <section className={th.heroBg ? "bg-[var(--hero-bg)]" : SOFT}>
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-8 sm:py-10 md:grid-cols-2 md:gap-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-8 max-md:pt-1 sm:py-10 md:grid-cols-2 md:gap-16">
           <Appear variant="focus">
             <Link href={`/${locale}/services`} className="text-sm text-ink-soft hover:text-black">
               ← {t.services.back}

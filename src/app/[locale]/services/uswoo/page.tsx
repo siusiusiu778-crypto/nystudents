@@ -51,7 +51,7 @@ export default async function UswooPage({
     <div style={pink}>
       {/* Hero: 左文右图 */}
       <section className="l-bg-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-20 md:grid-cols-2 md:gap-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 max-md:pt-1 sm:py-20 md:grid-cols-2 md:gap-16">
           <div>
             <Link
               href={`/${locale}/services`}
@@ -71,7 +71,7 @@ export default async function UswooPage({
             </p>
             <a href={url || "#services"} {...ext} className={btn}>
               {u.hero.cta[locale]}
-              <span className="ml-0 max-w-0 overflow-hidden opacity-0 transition-all duration-300 group-hover:ml-2 group-hover:max-w-6 group-hover:opacity-100">→</span>
+              <span className="ml-2">→</span>
             </a>
           </div>
           <ImageSlot
@@ -195,7 +195,7 @@ export default async function UswooPage({
           <p className="mt-5 text-lg text-ink-soft">{u.cta.body[locale]}</p>
           <a href={url || "#"} {...ext} className={btn}>
             {u.cta.button[locale]}
-            <span className="ml-0 max-w-0 overflow-hidden opacity-0 transition-all duration-300 group-hover:ml-2 group-hover:max-w-6 group-hover:opacity-100">→</span>
+            <span className="ml-2">→</span>
           </a>
         </div>
       </section>

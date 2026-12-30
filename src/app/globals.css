@@ -734,10 +734,18 @@ h3 {
   }
 }
 
-/* ===== 手机端首页：顶栏透明，开头视频铺到最上面；下滑或打开菜单时变回白色 ===== */
+/* ===== 手机端顶栏：颜色跟首屏一致；首屏是照片或视频时顶栏透明、盖在上面；打开菜单时变回白色 ===== */
 @media (max-width: 767px) {
+  header:not([data-overlay]):not(:has([aria-expanded="true"])) {
+    background: var(--top-bg, #fff);
+    backdrop-filter: none;
+  }
+  /* 76px = 顶栏高度 */
+  header[data-overlay] + main {
+    margin-top: -76px;
+  }
   header[data-overlay]:not(:has([aria-expanded="true"])) {
-    background: transparent;
+    background: linear-gradient(rgb(0 0 0 / 0.4), transparent);
     backdrop-filter: none;
   }
   header[data-overlay]:not(:has([aria-expanded="true"])) :is(a[aria-label] > span, a[aria-label]) {

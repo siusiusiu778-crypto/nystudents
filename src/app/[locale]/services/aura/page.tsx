@@ -40,7 +40,7 @@ export default async function AuraPage({
     <>
       {/* Hero: 左文右图 */}
       <section className={CREAM}>
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-20 md:grid-cols-2 md:gap-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 max-md:pt-1 sm:py-20 md:grid-cols-2 md:gap-16">
           <Appear variant="focus">
             <Link href={`/${locale}/services`} className="text-sm text-ink-soft hover:text-black">
               ← {t.services.back}

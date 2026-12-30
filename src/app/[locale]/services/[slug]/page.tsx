@@ -30,7 +30,7 @@ export default async function ServicePage({
   return (
     <>
       <section className="bg-brand-soft">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 py-12 max-md:pt-1 sm:py-16">
           <Link href={`/${locale}/services`} className="text-sm text-accent">
             ← {t.services.back}
           </Link>
