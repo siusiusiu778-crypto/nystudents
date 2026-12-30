@@ -2,7 +2,6 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import PartnershipForm from "@/components/PartnershipForm";
 import StrengthsMobile from "@/components/StrengthsMobile";
-import WebMotion from "@/components/WebMotion";
 import { partnership as p } from "@/data/partnershipPage";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 
@@ -35,7 +34,7 @@ export default async function PartnershipPage({
   const num = (i: number) => String(i + 1).padStart(2, "0");
 
   return (
-    <WebMotion>
+    <>
       {/* 01 Hero */}
       <section className="l-section l-bg-dark relative overflow-hidden py-24 lg:py-32">
         <Image
@@ -216,6 +215,6 @@ export default async function PartnershipPage({
           </div>
         </div>
       </section>
-    </WebMotion>
+    </>
   );
 }

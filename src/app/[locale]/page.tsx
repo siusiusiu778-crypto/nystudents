@@ -7,7 +7,6 @@ import BusinessLayouts from "@/components/BusinessLayouts";
 import BusinessMobile from "@/components/BusinessMobile";
 import HeroVideo from "@/components/HeroVideo";
 import ImageSlot from "@/components/ImageSlot";
-import Reveal from "@/components/Reveal";
 import ShowcaseMobile from "@/components/ShowcaseMobile";
 import ShowcaseVariants from "@/components/ShowcaseVariants";
 import NetworkVariants from "@/components/NetworkVariants";
@@ -64,10 +63,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <section className="l-section l-bg-gray">
         <div className="l-container l-split">
           {/* 手机上文字在前、图片在后 */}
-          <Reveal from="left" className="max-md:order-2">
+          <div className="max-md:order-2">
             <ImageSlot src={homeImages.story.src} alt={h.story.title} t={t} />
-          </Reveal>
-          <Reveal delay={150}>
+          </div>
+          <div>
             {eyebrow(h.story.label)}
             <h2 className="text-3xl font-bold sm:text-4xl">{h.story.title}</h2>
             <p className="mt-[var(--space-heading-gap)] text-lg t-muted">
@@ -79,7 +78,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             >
               {h.story.cta} →
             </Link>
-          </Reveal>
+          </div>
         </div>
       </section>
 

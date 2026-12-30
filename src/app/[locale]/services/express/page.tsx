@@ -20,8 +20,7 @@ export default async function ExpressPage({
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
   return (
-    /* data-static：本页不做出场动画 */
-    <div data-static>
+    <div>
       <BrandPage
         d={express}
         locale={locale}

@@ -20,8 +20,7 @@ export default async function FoundationPage({
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
   return (
-    /* data-static：本页不做出场动画 */
-    <div data-static>
+    <div>
       <BrandPage
         d={foundation}
         locale={locale}

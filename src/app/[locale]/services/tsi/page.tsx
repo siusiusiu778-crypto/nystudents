@@ -17,8 +17,7 @@ export default async function TsiPage({
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
   return (
-    // 手机端不做出场动画
-    <div data-mobile-static>
+    <div data-motion="varied">
       <BrandPage
         d={tsi}
         locale={locale}

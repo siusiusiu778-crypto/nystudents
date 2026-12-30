@@ -1,4 +1,3 @@
-import BizRowReveal from "@/components/BizRowReveal";
 import ImageSlot from "@/components/ImageSlot";
 import { homeImages } from "@/data/homeImages";
 import type { Dictionary } from "@/lib/i18n";
@@ -255,7 +254,6 @@ export default function BusinessLayouts({
   // part 选择显示第几排（每排两张）：首页把两排放在两个 section 里，后一个 section 向上盖住前一个。
   const row = part === "all" ? groups : groups.slice(part * 2, part * 2 + 2);
   const base = part === "all" ? 0 : part * 2;
-  const animate = part !== 0;
   const grid = (
     <div className="grid gap-5 md:grid-cols-2 lg:min-h-[531px]">
       {row.map((g, k) => {
@@ -263,18 +261,17 @@ export default function BusinessLayouts({
         return (
           <div
             key={g.title}
-            style={{ "--k": k } as React.CSSProperties}
-            className={`flex h-full flex-col rounded-[24px] border border-line bg-white p-7 sm:p-9 ${animate ? "biz-card" : ""}`}
+            data-rise
+            className={`flex h-full flex-col rounded-[24px] border border-line bg-white p-7 sm:p-9`}
           >
             <p className="text-sm font-medium t-faint">{num(i)}</p>
             <h3 className="mt-3 text-2xl font-bold sm:text-3xl">{g.title}</h3>
             <p className="mt-3 t-muted">{g.body}</p>
             <ul className="mt-5 flex flex-wrap gap-2">
-              {g.brands.split(" · ").map((n, ti) => (
+              {g.brands.split(" · ").map((n) => (
                 <li
                   key={n}
-                  style={{ "--t": ti } as React.CSSProperties}
-                  className={`rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-medium ${animate ? "biz-tag" : ""}`}
+                  className="rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-medium"
                 >
                   {n}
                 </li>
@@ -284,12 +281,12 @@ export default function BusinessLayouts({
               src={img(i)}
               alt={g.title}
               t={t}
-              className={`mt-7 min-h-[255px] flex-1 rounded-[14px] ${animate ? "biz-img" : ""}`}
+              className="mt-7 min-h-[255px] flex-1 rounded-[14px]"
             />
           </div>
         );
       })}
     </div>
   );
-  return animate ? <BizRowReveal>{grid}</BizRowReveal> : grid;
+  return grid;
 }

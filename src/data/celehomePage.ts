@@ -5,7 +5,6 @@ type Item = { title: Text; desc: Text; image?: string };
 
 /** CeleHome Realty 塞拉家品质生活详情页文案（中文为定稿；英文为参考翻译，待校对） */
 export const celehome = {
-  motion: "web" as const,
   /** 配色取自 CeleHome 品牌素材：暖灰粉底 #ede4df、灰褐色线条（按钮用深一档保证白字可读） */
   theme: { accent: "#8c7160", soft: "#f6f1ee", soft2: "#ede4df", approachBg: "#ede4df", ctaBg: "#ede4df" },
   /** 排版（按设计稿）：核心业务 2×2 卡片、服务理念带编号、服务人群一行四栏、专业资源三张数据卡 */

@@ -14,10 +14,6 @@ export const tsi = {
   hero: {
     cta: { en: "Learn More", zh: "了解更多" } as Text,
     body: {
-      zh: "The Smile Institute（TSI 牙科）是 OSSC Group 旗下的牙科品牌，在波士顿 Brookline（2019 年）和纽约曼哈顿（2022 年）设有诊所。全科牙医与专科医生共同接诊，全程中英文沟通，让您在治疗开始前，就清楚治疗方案、保险与费用。",
-      en: "The Smile Institute (TSI) is part of OSSC Group, with clinics in Brookline, Boston (2019) and Manhattan (2022). General dentists and specialists work side by side, in Chinese and English, so you understand your options, insurance and costs before treatment begins.",
-    } as Text,
-    mobileBody: {
       zh: "The Smile Institute 在波士顿和纽约提供全面的牙科服务，从全科牙科到专科治疗。多学科团队提供个性化诊疗，让您的笑容更健康、更自信。",
       en: "The Smile Institute offers comprehensive dental care in Boston and New York, from general dentistry to specialized treatments. Its multidisciplinary team provides personalized care for healthier, more confident smiles.",
     } as Text,

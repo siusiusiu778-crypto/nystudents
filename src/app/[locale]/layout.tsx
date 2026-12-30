@@ -5,6 +5,7 @@ import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
+import SiteMotion from "@/components/SiteMotion";
 import { getDictionary, hasLocale, locales } from "@/lib/i18n";
 
 const inter = Inter({
@@ -51,6 +52,7 @@ export default async function LocaleLayout({
         <Header locale={locale} t={t} />
         <main className="flex-1">{children}</main>
         <Footer locale={locale} t={t} />
+        <SiteMotion />
         <BackToTop label={locale === "zh" ? "回到顶部" : "Back to top"} />
       </body>
     </html>

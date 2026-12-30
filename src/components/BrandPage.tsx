@@ -1,13 +1,11 @@
 import PhotoSwipe from "@/components/PhotoSwipe";
 import Link from "next/link";
-import Appear from "@/components/Appear";
 import ImageSlot from "@/components/ImageSlot";
 import ServiceTiles from "@/components/ServiceTiles";
 import CompareTabs from "@/components/CompareTabs";
 import StackedSteps from "@/components/StackedSteps";
 import { RouteSteps } from "@/components/StepsFlow";
 import IconGrid from "@/components/IconGrid";
-import WebMotion from "@/components/WebMotion";
 import { getDictionary, type Locale } from "@/lib/i18n";
 
 // 排版沿用 Aura 页：Hero → 服务 → 理念 → 人群 → 专业资源 → CTA。配色用品牌蓝的浅色调
@@ -82,8 +80,6 @@ const WHO_ICONS = [
 
 /** 业务线详情页（Aura 结构）所需文案，见 src/data/tsiPage.ts 等 */
 export type BrandData = {
-  /** "web" = 网站式滚动动效（上浮淡入、图片视差、数字滚动），替代默认的逐板块动效 */
-  motion?: "web";
   /** 配色：主色（按钮、编号等强调）/ 浅灰底 / 深一档灰底；不填则用品牌蓝 + 白灰 */
   theme?: {
     accent: string;
@@ -243,7 +239,7 @@ export default function BrandPage({
     <>
       {d.approachLayout === "checks" ? (
         /* 左标题（桌面端吸顶），右侧浅底卡片，每张前带勾选框 */
-        <Appear variant="drop" className="bg-white">
+        <div className="bg-white">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:py-24 md:grid-cols-[2fr_3fr] md:gap-16">
             <div className="md:sticky md:top-28 md:self-start">
               <Eyebrow>{d.approach.label[locale]}</Eyebrow>
@@ -285,10 +281,10 @@ export default function BrandPage({
               ))}
             </ul>
           </div>
-        </Appear>
+        </div>
       ) : d.approachLayout === "panel" ? (
         /* 白底上的一块圆角色块：标题 + 竖线分隔的三栏 */
-        <Appear variant="drop" className="bg-white">
+        <div className="bg-white">
           <div className={`mx-auto max-w-6xl px-4 py-12 sm:py-16 ${d.approach.mobileCentered || d.approach.mobileCards ? "max-md:p-0" : ""}`}>
             <div className={`rounded-[1.75rem] px-6 py-10 sm:px-12 sm:py-14 ${d.approach.mobileCentered || d.approach.mobileCards ? "max-md:rounded-none" : ""} ${d.theme?.approachBg ? "bg-[var(--approach-bg)]" : SOFT2}`}>
               <div className={d.approach.mobileCentered ? "max-md:text-center" : ""}>
@@ -314,10 +310,10 @@ export default function BrandPage({
               </ul>
             </div>
           </div>
-        </Appear>
+        </div>
       ) : d.approachLayout === "cards" ? (
         /* 左对齐标题 + 一行白色卡片（大编号） */
-        <Appear variant="drop" className={d.theme?.approachBg ? "bg-[var(--approach-bg)]" : SOFT2}>
+        <div className={d.theme?.approachBg ? "bg-[var(--approach-bg)]" : SOFT2}>
           <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
             <div className="max-w-2xl">
               <Eyebrow>{d.approach.label[locale]}</Eyebrow>
@@ -334,9 +330,9 @@ export default function BrandPage({
               ))}
             </ul>
           </div>
-        </Appear>
+        </div>
       ) : d.approachLayout === "columns" ? (
-        <Appear variant="drop" className={d.theme?.approachBg ? "bg-[var(--approach-bg)]" : SOFT2}>
+        <div className={d.theme?.approachBg ? "bg-[var(--approach-bg)]" : SOFT2}>
           <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
             <div className="mx-auto max-w-2xl text-center">
               <Eyebrow>{d.approach.label[locale]}</Eyebrow>
@@ -375,10 +371,10 @@ export default function BrandPage({
               ))}
             </ul>
           </div>
-        </Appear>
+        </div>
       ) : (
       /* 左标题右三条要点（"numbered" 时每条前加编号） */
-      <Appear variant="drop" className={`${d.theme?.approachBg ? "bg-[var(--approach-bg)]" : SOFT2} ${d.approach.mobileAccordion ? "max-md:bg-[#f6f1ee]" : ""}`}>
+      <div className={`${d.theme?.approachBg ? "bg-[var(--approach-bg)]" : SOFT2} ${d.approach.mobileAccordion ? "max-md:bg-[#f6f1ee]" : ""}`}>
         <div className={`mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:py-24 md:grid-cols-2 md:gap-16`}>
           <div className={d.approach.mobileAccordion ? "max-md:text-center" : ""}>
             <Eyebrow>{d.approach.label[locale]}</Eyebrow>
@@ -450,7 +446,7 @@ export default function BrandPage({
             ))}
           </ul>
         </div>
-      </Appear>
+      </div>
       )}
     </>
   );
@@ -755,7 +751,7 @@ export default function BrandPage({
       {/* Hero: 左文右图。桌面端整块控制在一屏内（含按钮）：图片高度跟随视口，正文字号收小 */}
       <section className={th.heroBg ? "bg-[var(--hero-bg)]" : SOFT}>
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-8 max-md:pt-1 sm:py-10 md:grid-cols-2 md:gap-16">
-          <Appear variant="focus">
+          <div>
             <Link href={`/${locale}/services`} className="text-sm text-ink-soft hover:text-black">
               ← {t.services.back}
             </Link>
@@ -782,8 +778,8 @@ export default function BrandPage({
             >
               {d.hero.cta[locale]} →
             </a>
-          </Appear>
-          <Appear variant="wipe">
+          </div>
+          <div>
             <ImageSlot
               src={image}
               alt={imageAlt}
@@ -793,7 +789,7 @@ export default function BrandPage({
               sizes="(min-width: 768px) 800px, 130vw"
               quality={90}
             />
-          </Appear>
+          </div>
         </div>
       </section>
 
@@ -853,7 +849,7 @@ export default function BrandPage({
               }))}
             />
           )}
-          <Appear variant={d.servicesLayout === "icons" ? undefined : "flip"}>
+          <div>
             {d.servicesLayout === "staggered" ? (
             /* 与 Aura 页同款：四张方图错落排布，文字左对齐 */
             <ul className={`mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4 lg:items-start ${d.services.mobilePhotos ? "max-md:hidden" : ""}`}>
@@ -1047,7 +1043,7 @@ export default function BrandPage({
               ))}
             </ul>
             )}
-          </Appear>
+          </div>
         </div>
       </section>
 
@@ -1253,7 +1249,7 @@ export default function BrandPage({
             ) : d.network.logoWall ? (
               /* 左图右文：图片 + 标题、行业标签、合作企业 logo 墙 */
               <div className="grid items-center gap-10 md:grid-cols-[5fr_7fr] md:gap-14">
-                <Appear variant="wipe">
+                <div>
                   <ImageSlot
                     src={d.network.logoWall.image}
                     alt={d.network.logoWall.imageAlt[locale]}
@@ -1262,7 +1258,7 @@ export default function BrandPage({
                     sizes="(min-width: 768px) 800px, 130vw"
                     quality={90}
                   />
-                </Appear>
+                </div>
                 <div>
                   <Eyebrow>{d.network.label[locale]}</Eyebrow>
                   <h2 className="mt-4 text-3xl font-bold text-balance sm:text-4xl">{d.network.title[locale]}</h2>
@@ -1298,7 +1294,7 @@ export default function BrandPage({
               <>
                 <Eyebrow>{d.network.label[locale]}</Eyebrow>
                 {d.network.stats && (
-                  <Appear variant="shutter">
+                  <div>
                     <ul className="mt-6 grid gap-8 border-y border-[var(--accent)]/15 py-10 sm:grid-cols-3">
                       {d.network.stats.map((s) => (
                         <li key={s.value}>
@@ -1307,7 +1303,7 @@ export default function BrandPage({
                         </li>
                       ))}
                     </ul>
-                  </Appear>
+                  </div>
                 )}
                 <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-16">
                   <h2 className="text-2xl font-bold text-balance sm:text-3xl">{d.network.title[locale]}</h2>
@@ -1326,7 +1322,7 @@ export default function BrandPage({
                   {d.network.body2 && <p className="mt-4 text-ink-soft">{d.network.body2[locale]}</p>}
                 </div>
                 {d.network.stats && (
-                  <Appear variant="shutter">
+                  <div>
                     <ul className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-10">
                       {d.network.stats.map((s) => (
                         <li key={s.value} className="border-t-2 border-[var(--accent)]/30 pt-6">
@@ -1335,7 +1331,7 @@ export default function BrandPage({
                         </li>
                       ))}
                     </ul>
-                  </Appear>
+                  </div>
                 )}
               </>
             ) : d.network.quoteLayout ? (
@@ -1346,20 +1342,20 @@ export default function BrandPage({
                   <h2 className="mt-4 text-2xl font-bold leading-snug text-balance sm:text-4xl">{d.network.title[locale]}</h2>
                 </div>
                 {d.network.stats && (
-                  <Appear variant="shutter">
-                    <ul className="mt-10 flex flex-wrap justify-center gap-x-14 gap-y-8">
+                  <div className="w-full">
+                    <ul className="mx-auto mt-10 grid max-w-xl gap-4 sm:grid-cols-2">
                       {d.network.stats.map((s) => (
-                        <li key={s.value} className="border-l-[3px] border-[var(--accent)] px-5 text-center">
+                        <li key={s.value} className="rounded-[20px] bg-[var(--accent)]/10 px-6 py-8 text-center">
                           <p className="text-4xl font-bold leading-none sm:text-5xl">
                             {/* 手机端数字不带 ~ */}
                             <span className="md:hidden">{s.value.replace("~", "")}</span>
                             <span className="max-md:hidden">{s.value}</span>
                           </p>
-                          <p className="mt-2 text-ink-soft">{s.label[locale]}</p>
+                          <p className="mt-3 text-ink-soft">{s.label[locale]}</p>
                         </li>
                       ))}
                     </ul>
-                  </Appear>
+                  </div>
                 )}
                 <p className="mx-auto mt-10 max-w-2xl text-center text-balance text-ink-soft">{d.network.body[locale]}</p>
               </div>
@@ -1371,7 +1367,7 @@ export default function BrandPage({
               {d.network.body2 && <p className="mt-4 text-ink-soft">{d.network.body2[locale]}</p>}
             </div>
             )}
-            <Appear variant="shutter">
+            <div>
               {/* 数据卡片：与职业机会页「Why join」同款（圆角 20、细边框、编号） */}
               {d.network.stats && d.network.statsLayout === "inline" && !d.network.quoteLayout && (
                 <ul className="mt-10 flex flex-wrap justify-center gap-x-14 gap-y-8">
@@ -1429,12 +1425,12 @@ export default function BrandPage({
                   ))}
                 </ul>
               )}
-            </Appear>
+            </div>
             {d.network.note && <p className={`mt-8 max-w-3xl text-sm ${darkFacts ? "text-white/70" : "text-ink-soft"} ${d.network.quoteLayout ? "mx-auto text-center" : ""} ${d.network.mobileBody ? "max-md:hidden" : ""}`}>{d.network.note[locale]}</p>}
           </div>
         </div>
         <div className={d.theme?.ctaBg ? "bg-[var(--cta-bg)]" : SOFT2}>
-          <Appear variant="zoom" className={`mx-auto max-w-3xl px-4 py-20 text-center sm:py-28 ${d.network.mobileBlock ? "max-md:hidden" : ""}`}>
+          <div className={`mx-auto max-w-3xl px-4 py-20 text-center sm:py-28 ${d.network.mobileBlock ? "max-md:hidden" : ""}`}>
             <h2 className="text-4xl font-bold text-balance sm:text-5xl">
               {d.cta.mobileTitle ? (
                 <>
@@ -1458,11 +1454,11 @@ export default function BrandPage({
                 </a>
               ))}
             </div>
-          </Appear>
+          </div>
         </div>
       </section>
     </div>
   );
 
-  return d.motion === "web" ? <WebMotion>{page}</WebMotion> : page;
+  return page;
 }

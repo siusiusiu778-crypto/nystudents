@@ -102,7 +102,7 @@ export default async function NewsPage({
         </div>
       </section>
 
-    <section className="bg-[var(--surface-white)] pb-16 max-md:bg-white">
+    <section data-still className="bg-[var(--surface-white)] pb-16 max-md:bg-white">
       <div className="mx-auto max-w-6xl px-4">
         {/* 精选文章 */}
         <div id="featured" className="flex scroll-mt-24 items-center justify-between gap-4 max-md:pt-5 md:mt-14">

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Appear from "@/components/Appear";
 import ImageSlot from "@/components/ImageSlot";
 import AuraServices, { type AuraServicesLayout } from "@/components/AuraServices";
 import { aura } from "@/data/auraPage";
@@ -41,7 +40,7 @@ export default async function AuraPage({
       {/* Hero: 左文右图 */}
       <section className={CREAM}>
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 max-md:pt-1 sm:py-20 md:grid-cols-2 md:gap-16">
-          <Appear variant="focus">
+          <div>
             <Link href={`/${locale}/services`} className="text-sm text-ink-soft hover:text-black">
               ← {t.services.back}
             </Link>
@@ -66,10 +65,10 @@ export default async function AuraPage({
             >
               {aura.hero.cta[locale]} →
             </a>
-          </Appear>
-          <Appear variant="wipe">
+          </div>
+          <div>
             <ImageSlot src="/images/aura-hero.jpg" alt="AURA Institute reception" t={t} className="aspect-[4/5] rounded-[2rem] max-md:aspect-[4/3]" priority />
-          </Appear>
+          </div>
         </div>
       </section>
 
@@ -85,14 +84,14 @@ export default async function AuraPage({
             </div>
             <p className="text-lg text-ink-soft">{aura.services.body[locale]}</p>
           </div>
-          <Appear variant="flip">
+          <div>
             <AuraServices locale={locale} t={t} layout={layout} />
-          </Appear>
+          </div>
         </div>
       </section>
 
       {/* Who we serve: 左图右文 */}
-      <Appear variant="drop" className={`max-md-no-ap ${BLUSH}`}>
+      <div className={BLUSH}>
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 max-md:gap-8 max-md:pt-0 max-md:pb-12 sm:py-24 md:grid-cols-2 md:gap-16">
         <ImageSlot src="/images/aura-prime.webp" alt="AURA Prime" t={t} className="aspect-[5/3] rounded-[2rem] max-md:-mx-4 max-md:!w-auto max-md:rounded-none" imgClassName="object-cover object-[90%_center]" />
         <div>
@@ -101,7 +100,7 @@ export default async function AuraPage({
           <p className="mt-4 text-lg text-ink-soft">{aura.who.body[locale]}</p>
         </div>
       </div>
-      </Appear>
+      </div>
 
       {/* Technology + CTA 合并为一个区块（-mb-20 抵消页脚的 mt-20，避免底部露出空白条） */}
       <section className="md:-mb-20">
@@ -114,7 +113,7 @@ export default async function AuraPage({
             <h2 className="mt-4 text-3xl font-bold sm:text-4xl">{aura.tech.title[locale]}</h2>
             <p className="mt-4 text-ink-soft">{aura.tech.body[locale]}</p>
           </div>
-          <Appear variant="shutter">
+          <div>
           <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[#b07e6a]/25 lg:grid-cols-4">
             {aura.tech.names.map((n) => (
               <li key={n} className="bg-white px-5 py-8 text-center text-lg font-semibold">
@@ -122,11 +121,11 @@ export default async function AuraPage({
               </li>
             ))}
           </ul>
-          </Appear>
+          </div>
         </div>
         </div>
         <div className={CREAM}>
-        <Appear variant="zoom" className="mx-auto max-w-3xl px-4 py-20 text-center sm:py-28">
+        <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:py-28">
           <h2 className="text-4xl font-bold sm:text-5xl">{aura.cta.title[locale]}</h2>
           <p className="mt-5 text-lg text-ink-soft">{aura.cta.body[locale]}</p>
           <a
@@ -137,7 +136,7 @@ export default async function AuraPage({
           >
             {aura.cta.button[locale]} →
           </a>
-        </Appear>
+        </div>
         </div>
       </section>
     </>

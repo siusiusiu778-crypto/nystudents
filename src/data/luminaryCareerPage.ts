@@ -7,7 +7,6 @@ export const luminaryCareer: BrandData = {
   servicesLayout: "checklist",
   whoLayout: "timeline",
   whoFirst: true,
-  motion: "web" as const,
   approachLayout: "numbered",
   eyebrow: { en: "U.S. Career Services", zh: "美国职业发展" },
   hero: {

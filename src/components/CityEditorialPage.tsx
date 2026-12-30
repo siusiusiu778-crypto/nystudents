@@ -3,7 +3,6 @@ import ApproachTabs from "@/components/ApproachTabs";
 import BrandIcons from "@/components/BrandIcons";
 import IconGrid from "@/components/IconGrid";
 import ImageSlot from "@/components/ImageSlot";
-import WebMotion from "@/components/WebMotion";
 import type { CityEditorial } from "@/data/nyPage";
 import { getDictionary, type Locale } from "@/lib/i18n";
 
@@ -49,7 +48,7 @@ export default function CityEditorialPage({
 }) {
   const t = getDictionary(locale);
   return (
-    <WebMotion>
+    <>
       {/* 首屏：电脑版照片铺满、左侧淡黑渐变压字；手机版照片在上、白卡片压住下缘 */}
       <section className="relative bg-white md:h-[calc(100svh-77px)] md:min-h-[34rem] md:overflow-hidden">
         <div className="h-[40svh] md:absolute md:inset-0 md:h-auto">
@@ -272,6 +271,6 @@ export default function CityEditorialPage({
           </div>
         </div>
       </section>
-    </WebMotion>
+    </>
   );
 }

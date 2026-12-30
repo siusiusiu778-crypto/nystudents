@@ -5,7 +5,6 @@ export const luminaryEducation: BrandData = {
   /** 全页只用白色和暖米白两种底色交替：Hero 白、核心业务米白、教育理念白、专业资源米白、CTA 白；蓝色（留明 logo 蓝）只用在小字、图标和按钮 */
   theme: { accent: "#29b6e5", heroBg: "#ffffff", servicesBg: "#f8f6f2", soft: "#ffffff", soft2: "#ecece9", approachBg: "#ffffff", networkBg: "#f8f6f2", ctaBg: "#ffffff" },
   // 按设计稿：核心业务横排列表、教育理念圆角色块、服务人群阶梯卡片、专业资源数字在下
-  motion: "web",
   servicesLayout: "icons",
   approachLayout: "panel",
   eyebrow: { en: "U.S. Admissions", zh: "美国升学" },

@@ -17,7 +17,6 @@ export const insurance = {
   whoLayout: "accordion" as const,
   whoImage: "/images/insurance-application.webp",
   whoFirst: true,
-  motion: "web" as const,
   eyebrow: { en: "Student Health Insurance", zh: "留学生医疗保险" } as Text,
   hero: {
     cta: { en: "Learn More", zh: "了解更多" } as Text,

@@ -382,308 +382,41 @@ h3 {
   }
 }
 
-/* ===== 业务四张卡片动效（BizRowReveal）：卡片轻轻上浮淡入；图片随滚动做视差，悬停时缓慢放大 ===== */
+/* ===== 全站动效（SiteMotion）：首屏依次上浮，其余内容滚到时淡入，图片悬停轻微放大 ===== */
 @media (prefers-reduced-motion: no-preference) {
-  .biz-row .biz-card {
-    opacity: 0;
-    translate: 0 36px;
-    transition:
-      opacity 0.9s ease,
-      translate 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: calc(var(--k, 0) * 90ms);
+  main section:first-of-type :is(h1, p:has(~ h1), h1 ~ p, h1 ~ div) {
+    animation: web-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .biz-row[data-in] .biz-card {
-    opacity: 1;
-    translate: 0 0;
+  main section:first-of-type h1 ~ p {
+    animation-delay: 0.08s;
   }
-  /* 图片比框大一圈，--py 由滚动位置实时写入 */
-  .biz-row .biz-img > * {
-    transform: translate3d(0, var(--py, 0%), 0) scale(1.18);
-    transition: scale 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  main section:first-of-type h1 ~ div {
+    animation-delay: 0.16s;
   }
-  .biz-row .biz-card:hover .biz-img > * {
-    scale: 1.05;
+  [data-slot] img {
+    transition: scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :is(a, li):hover > [data-slot] img,
+  [data-slot]:hover img {
+    scale: 1.04;
   }
 }
-
-/* ===== Aura 页：每个板块各自的入场动效（Appear 组件） ===== */
+/* TSI 页首屏：照片从略放大缓缓收回 */
 @media (prefers-reduced-motion: no-preference) {
-  /* focus（Hero 文字）：由虚焦变清晰，逐项错开 */
-  [data-ap="focus"] > * {
-    opacity: 0;
-    filter: blur(14px);
-    transition: opacity 0.9s ease, filter 1.1s ease;
+  [data-motion="varied"] section:first-of-type img {
+    animation: web-settle 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  [data-ap="focus"][data-in] > * {
-    opacity: 1;
-    filter: none;
-  }
-  /* wipe（Hero 图片）：从左到右擦开，图片同时缩回 */
-  [data-ap="wipe"] > * {
-    clip-path: inset(0 100% 0 0 round 2rem);
-    transition: clip-path 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
-  }
-  [data-ap="wipe"] img {
-    transform: scale(1.25);
-    transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
-  }
-  [data-ap="wipe"][data-in] > * {
-    clip-path: inset(0 0 0 0 round 2rem);
-  }
-  [data-ap="wipe"][data-in] img {
-    transform: scale(1);
-  }
-  /* flip（Our Services 四张卡）：像翻页一样从上沿翻落，依次出现 */
-  [data-ap="flip"] {
-    perspective: 1400px;
-  }
-  [data-ap="flip"] li {
-    opacity: 0;
-    transform-origin: 50% 0%;
-    transform: rotateX(-80deg);
-    transition:
-      opacity 0.4s ease,
-      transform 1s cubic-bezier(0.22, 1.25, 0.36, 1);
-  }
-  [data-ap="flip"][data-in] li {
-    opacity: 1;
-    transform: none;
-  }
-  /* drop（Who we serve）：照片像拍立得一样斜着落下、摆正；文字从左到右逐行擦出 */
-  [data-ap="drop"] > div > :first-child {
-    opacity: 0;
-    transform: translateY(-70px) rotate(-9deg) scale(0.88);
-    transition:
-      opacity 0.5s ease,
-      transform 1.1s cubic-bezier(0.34, 1.5, 0.5, 1);
-  }
-  /* 文字：像荧光笔划过一样，从左到右逐行「擦」出来 */
-  [data-ap="drop"] > div > :last-child > * {
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  [data-ap="drop"] > div > :last-child > :nth-child(1) { transition-delay: 0.45s; }
-  [data-ap="drop"] > div > :last-child > :nth-child(2) { transition-delay: 0.6s; }
-  [data-ap="drop"] > div > :last-child > :nth-child(3) { transition-delay: 0.75s; }
-  [data-ap="drop"][data-in] > div > :first-child {
-    opacity: 1;
-    transform: none;
-  }
-  [data-ap="drop"][data-in] > div > :last-child > * {
-    clip-path: inset(0 0 0 0);
-  }
-  /* shutter（Technology 品牌格）：先是一条细线，像百叶窗一样上下拉开，品牌名再逐个浮现 */
-  [data-ap="shutter"] ul {
-    clip-path: inset(49% 0 49% 0 round 1rem);
-    transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  [data-ap="shutter"][data-in] ul {
-    clip-path: inset(0 0 0 0 round 1rem);
-  }
-  [data-ap="shutter"] li > * {
-    opacity: 0;
-    filter: blur(6px);
-    transition: opacity 0.7s ease, filter 0.7s ease;
-  }
-  [data-ap="shutter"][data-in] li > * {
-    opacity: 1;
-    filter: none;
-  }
-  /* zoom（底部 CTA）：标题从放大虚焦收拢，正文和按钮跟上 */
-  [data-ap="zoom"] h2 {
-    opacity: 0;
-    transform: scale(1.3);
-    filter: blur(16px);
-    transition:
-      opacity 0.9s ease,
-      transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
-      filter 1.1s ease;
-  }
-  [data-ap="zoom"] p,
-  [data-ap="zoom"] a {
-    opacity: 0;
-    transform: scale(0.9);
-    transition:
-      opacity 0.7s ease 0.6s,
-      transform 0.8s cubic-bezier(0.34, 1.5, 0.64, 1) 0.6s;
-  }
-  [data-ap="zoom"] a {
-    transition-delay: 0.85s;
-  }
-  [data-ap="zoom"][data-in] h2 {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-  [data-ap="zoom"][data-in] p,
-  [data-ap="zoom"][data-in] a {
-    opacity: 1;
-    transform: none;
-  }
-  [data-ap="focus"] > *:nth-child(1) { transition-delay: 0ms; }
-  [data-ap="flip"] li:nth-child(1) { transition-delay: 0ms; }
-  [data-ap="focus"] > *:nth-child(2) { transition-delay: 110ms; }
-  [data-ap="flip"] li:nth-child(2) { transition-delay: 180ms; }
-  [data-ap="focus"] > *:nth-child(3) { transition-delay: 220ms; }
-  [data-ap="flip"] li:nth-child(3) { transition-delay: 360ms; }
-  [data-ap="focus"] > *:nth-child(4) { transition-delay: 330ms; }
-  [data-ap="flip"] li:nth-child(4) { transition-delay: 540ms; }
-  [data-ap="focus"] > *:nth-child(5) { transition-delay: 440ms; }
-  [data-ap="flip"] li:nth-child(5) { transition-delay: 720ms; }
-  [data-ap="focus"] > *:nth-child(6) { transition-delay: 550ms; }
-  [data-ap="flip"] li:nth-child(6) { transition-delay: 900ms; }
-  [data-ap="focus"] > *:nth-child(7) { transition-delay: 660ms; }
-  [data-ap="flip"] li:nth-child(7) { transition-delay: 1080ms; }
-  [data-ap="focus"] > *:nth-child(8) { transition-delay: 770ms; }
-  [data-ap="flip"] li:nth-child(8) { transition-delay: 1260ms; }
-  [data-ap="shutter"] li:nth-child(1) > * { transition-delay: 800ms; }
-  [data-ap="shutter"] li:nth-child(2) > * { transition-delay: 910ms; }
-  [data-ap="shutter"] li:nth-child(3) > * { transition-delay: 1020ms; }
-  [data-ap="shutter"] li:nth-child(4) > * { transition-delay: 1130ms; }
-  [data-ap="shutter"] li:nth-child(5) > * { transition-delay: 1240ms; }
-  [data-ap="shutter"] li:nth-child(6) > * { transition-delay: 1350ms; }
-  [data-ap="shutter"] li:nth-child(7) > * { transition-delay: 1460ms; }
-  [data-ap="shutter"] li:nth-child(8) > * { transition-delay: 1570ms; }
-  [data-ap="shutter"] li:nth-child(9) > * { transition-delay: 1680ms; }
-  [data-ap="shutter"] li:nth-child(10) > * { transition-delay: 1790ms; }
 }
-
-/* ===== 网站式滚动动效（WebMotion，用于 CeleHome、Partnership 等） ===== */
-@media (prefers-reduced-motion: no-preference) {
-  [data-motion] [data-rv] {
+@keyframes web-settle {
+  from {
     opacity: 0;
-    translate: 0 28px;
-  }
-  [data-motion] [data-rv="in"] {
-    opacity: 1;
-    translate: 0 0;
-    transition:
-      opacity 0.9s ease,
-      translate 1s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  /* 首屏：文字依次上浮，图片缓缓收回 */
-  [data-motion] section:first-of-type > div > :first-child > * {
-    animation: web-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  [data-motion] section:first-of-type > div > :first-child > :nth-child(3) { animation-delay: 0.08s; }
-  [data-motion] section:first-of-type > div > :first-child > :nth-child(4) { animation-delay: 0.16s; }
-  [data-motion] section:first-of-type > div > :first-child > :nth-child(5) { animation-delay: 0.24s; }
-  [data-motion] section:first-of-type [data-slot] {
-    animation: web-fade 1.2s ease both;
-  }
-  /* 图片比框大一圈，--py 由滚动位置实时写入 */
-  /* 靠上裁切的图（object-top）不缩放，避免把顶部切掉 */
-  [data-motion] [data-slot] img:not(.object-top) {
-    transform: translate3d(0, var(--py, 0%), 0) scale(1.15);
-    transition: scale 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  [data-motion] [data-slot]:hover img,
-  [data-motion] li:hover > [data-slot] img {
-    scale: 1.05;
+    scale: 1.08;
   }
 }
 @keyframes web-rise {
   from {
     opacity: 0;
-    translate: 0 28px;
-  }
-}
-@keyframes web-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-/* ===== About 页动效（AboutMotion）：图片像幕布一样拉开、文字从遮罩里升起、时间线画出 ===== */
-@media (prefers-reduced-motion: no-preference) {
-  /* 首屏 */
-  [data-am-hero-img] > img {
-    animation:
-      am-wipe 1.5s cubic-bezier(0.77, 0, 0.18, 1) both,
-      am-settle 2.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  [data-am-hero-text] > * {
-    animation: am-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
-  }
-  [data-am-hero-text] > :nth-child(2) { animation-delay: 0.4s; }
-  [data-am-hero-text] > :nth-child(3) { animation-delay: 0.7s; }
-
-  /* 进场前先藏好 */
-  [data-am="on"] [data-am-grow] > div > * {
-    clip-path: inset(100% 0 0 0 round 20px);
-  }
-  [data-am="on"] [data-am-collage] > :first-child,
-  [data-am="on"] [data-am-collage] > div > *,
-  [data-am="on"] [data-am-read] > p,
-  [data-am="on"] [data-am-step] {
-    opacity: 0;
-  }
-  [data-am="on"] [data-am-line] {
-    transform-origin: left;
-    scale: 0 1;
-  }
-
-  /* 进场：用 animation，不影响组件自己的悬停过渡 */
-  [data-am="on"] [data-in][data-am-grow] > div > * {
-    animation: am-curtain 1.3s cubic-bezier(0.77, 0, 0.18, 1) both;
-  }
-  [data-am="on"] [data-in][data-am-collage] > :first-child,
-  [data-am="on"] [data-in][data-am-collage] > div > * {
-    animation: am-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  [data-am="on"] [data-in] > div > :nth-child(2) { animation-delay: 0.18s; }
-  [data-am="on"] [data-in] > div > :nth-child(3) { animation-delay: 0.36s; }
-  [data-am="on"] [data-in] > div > :nth-child(4) { animation-delay: 0.54s; }
-  [data-am="on"] [data-in][data-am-read] > p {
-    animation: am-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  [data-am="on"] [data-in][data-am-read] > :nth-child(2) { animation-delay: 0.2s; }
-  [data-am="on"] [data-in] [data-am-line] {
-    animation: am-draw 2s cubic-bezier(0.65, 0, 0.35, 1) both;
-  }
-  [data-am="on"] [data-in] > [data-am-step] {
-    animation: am-rise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
-  }
-  [data-am="on"] [data-in] > [data-am-step]:nth-of-type(3) { animation-delay: 0.9s; }
-  [data-am="on"] [data-in] > [data-am-step]:nth-of-type(4) { animation-delay: 1.6s; }
-}
-@keyframes am-curtain {
-  from {
-    clip-path: inset(100% 0 0 0 round 20px);
-  }
-  to {
-    clip-path: inset(0 0 0 0 round 20px);
-  }
-}
-@keyframes am-wipe {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-@keyframes am-settle {
-  from {
-    scale: 1.35;
-  }
-}
-@keyframes am-rise {
-  from {
-    opacity: 0;
-    translate: 0 48px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-@keyframes am-draw {
-  from {
-    scale: 0 1;
-  }
-  to {
-    scale: 1 1;
+    translate: 0 16px;
   }
 }
 
@@ -764,33 +497,4 @@ h3 {
   header[data-overlay]:not(:has([aria-expanded="true"])) button[aria-expanded] > span {
     background: #fff;
   }
-}
-
-/* ===== 手机端：AURA 页 Who We Serve 不做出场动画，直接显示 ===== */
-@media (max-width: 767px) {
-  [data-ap].max-md-no-ap > div > :first-child,
-  [data-ap].max-md-no-ap > div > :last-child > * {
-    opacity: 1;
-    transform: none;
-    clip-path: none;
-    transition: none;
-  }
-}
-
-/* ===== 手机端：标了 data-mobile-static 的页面（The Smile Institute）不做出场动画 ===== */
-@media (max-width: 767px) {
-  [data-mobile-static] [data-ap],
-  [data-mobile-static] [data-ap] * {
-    transition: none !important;
-  }
-}
-
-/* ===== 标了 data-static 的页面（天寄线快递、基金会）：手机和桌面都不做出场动画 ===== */
-[data-static] [data-ap],
-[data-static] [data-ap] * {
-  opacity: 1 !important;
-  transform: none !important;
-  filter: none !important;
-  clip-path: none !important;
-  transition: none !important;
 }
