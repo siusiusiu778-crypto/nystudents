@@ -88,26 +88,24 @@ export default function CityEditorialPage({
           <Eyebrow>{g.services.label[locale]}</Eyebrow>
           <h2 className={H2}>{g.services.title[locale]}</h2>
           {/* 手机端清单：原生 details，同一时间只展开一项，默认展开第一项 */}
-          {g.services.mobileList && (
-            <div className="mt-8 border-b border-line md:hidden">
-              {g.services.items.map((s, i) => (
-                <details key={s.title.en} name="city-services" open={i === 0} className="group border-t border-line">
-                  <summary className="flex cursor-pointer list-none items-center gap-3 py-4 [&::-webkit-details-marker]:hidden">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eef0f9] text-accent">
-                      <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                        <path d={ICONS[s.icon]} />
-                      </svg>
-                    </span>
-                    <h3 className="min-w-0 flex-1 text-[15px] leading-snug font-semibold">{s.title[locale]}</h3>
-                    <span aria-hidden className="text-xl text-accent group-open:hidden">+</span>
-                    <span aria-hidden className="hidden text-xl text-accent group-open:inline">−</span>
-                  </summary>
-                  <p className="pb-4 pl-[3.25rem] text-sm leading-relaxed text-black/65">{s.brief[locale]}</p>
-                </details>
-              ))}
-            </div>
-          )}
-          <ul className={`mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 ${g.services.mobileList ? "max-md:hidden" : ""}`}>
+          <div className="mt-8 border-b border-line md:hidden">
+            {g.services.items.map((s, i) => (
+              <details key={s.title.en} name="city-services" open={i === 0} className="group border-t border-line">
+                <summary className="flex cursor-pointer list-none items-center gap-3 py-4 [&::-webkit-details-marker]:hidden">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eef0f9] text-accent">
+                    <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                      <path d={ICONS[s.icon]} />
+                    </svg>
+                  </span>
+                  <h3 className="min-w-0 flex-1 text-[15px] leading-snug font-semibold">{s.title[locale]}</h3>
+                  <span aria-hidden className="text-xl text-accent group-open:hidden">+</span>
+                  <span aria-hidden className="hidden text-xl text-accent group-open:inline">−</span>
+                </summary>
+                <p className="pb-4 pl-[3.25rem] text-sm leading-relaxed text-black/65">{s.brief[locale]}</p>
+              </details>
+            ))}
+          </div>
+          <ul className="mt-10 grid gap-5 max-md:hidden md:grid-cols-2 lg:grid-cols-3">
             {g.services.items.map((s) => (
               <li key={s.title.en}>
                 <div className="h-full rounded-[2rem] bg-[#eef0f9] p-6 transition-transform duration-300 hover:-translate-y-1.5">
