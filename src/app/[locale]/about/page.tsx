@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import AboutMotion from "@/components/AboutMotion";
 import ImageSlot from "@/components/ImageSlot";
 import JourneySteps from "@/components/JourneySteps";
+import JourneyMobile from "@/components/JourneyMobile";
+import CultureMobile from "@/components/CultureMobile";
 import { about as a, aboutImages } from "@/data/aboutPage";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 
@@ -76,7 +78,15 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           </div>
 
           {/* 四列：当前列蓝色色块，默认第 2 列，鼠标移入切换 */}
-          <div data-am-view data-am-grow>
+          <JourneyMobile
+            images={aboutImages.steps}
+            steps={a.journey.steps.map((s) => ({
+              tag: s.tag[locale],
+              title: s.title[locale],
+              desc: s.desc[locale],
+            }))}
+          />
+          <div data-am-view data-am-grow className="max-md:hidden">
           <JourneySteps
             images={JOURNEY_VARIANT === "image" ? aboutImages.steps : undefined}
             steps={a.journey.steps.map((s) => ({
@@ -99,12 +109,17 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                 {a.culture.title[locale]}
               </h2>
             </div>
-            <p className="text-lg leading-relaxed t-muted lg:col-span-5 lg:pb-1 lg:text-xl">
+            <p className="text-lg leading-relaxed t-muted max-md:hidden lg:col-span-5 lg:pb-1 lg:text-xl">
               {a.culture.body[0][locale]}
             </p>
           </div>
 
-          <div data-am-view data-am-collage className="mt-[var(--space-block-gap)] grid gap-4 lg:mt-16 lg:h-[540px] lg:grid-cols-12">
+          <CultureMobile
+            image={aboutImages.culture}
+            points={a.culture.mobilePoints.map((p) => p[locale])}
+          />
+
+          <div data-am-view data-am-collage className="mt-[var(--space-block-gap)] grid gap-4 max-md:hidden lg:mt-16 lg:h-[540px] lg:grid-cols-12">
             <ImageSlot
               src={aboutImages.culture}
               alt={a.culture.title[locale]}
@@ -139,7 +154,29 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               {a.ahead.title[locale]}
             </h2>
           </div>
-          <div data-am-view className="relative mt-16 grid gap-10 lg:grid-cols-3 lg:gap-8">
+          {/* 手机版：紧凑竖线时间线 */}
+          <ol className="mt-8 md:hidden">
+            {a.ahead.mobileBody.map((b, i) => {
+              const last = i === a.ahead.mobileBody.length - 1;
+              return (
+                <li key={b.en} className="flex gap-4">
+                  <div aria-hidden className="flex flex-col items-center">
+                    <span
+                      className={`mt-1 h-3.5 w-3.5 shrink-0 rounded-full border-2 border-[var(--brand)] ${last ? "bg-transparent" : "bg-[var(--brand)]"}`}
+                    />
+                    {!last && <span className="w-px flex-1 bg-[var(--brand)]/30" />}
+                  </div>
+                  <div className={last ? "" : "pb-6"}>
+                    <p className="text-sm font-semibold tracking-widest text-[var(--brand)]">
+                      {a.ahead.steps[i][locale]}
+                    </p>
+                    <p className="mt-1 leading-relaxed text-neutral-700">{b[locale]}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+          <div data-am-view className="relative mt-16 grid gap-10 max-md:hidden lg:grid-cols-3 lg:gap-8">
             <div aria-hidden data-am-line className="absolute top-[11px] right-0 left-0 hidden h-px bg-[var(--brand)]/30 lg:block" />
             {a.ahead.body.map((b, i) => (
               <div key={b.en} data-am-step className="relative">
@@ -153,10 +190,10 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               </div>
             ))}
           </div>
-          <div className="mt-14">
+          <div className="mt-14 max-md:mt-8">
             <Link
               href={`/${locale}/services`}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--brand)] px-6 py-3 font-medium text-white hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--brand)] px-6 py-3 font-medium text-white hover:opacity-90 max-md:w-full max-md:justify-center"
             >
               {a.ahead.cta[locale]} →
             </Link>

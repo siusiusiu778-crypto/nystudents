@@ -33,12 +33,20 @@ export const career = {
           en: "Your work helps students and families settle in, study, and grow in a new country.",
           zh: "你的工作帮助留学生和家庭在异国安顿、学习与成长。",
         },
+        mobileDesc: {
+          en: "Help students and families settle in and grow.",
+          zh: "帮助留学生和家庭安顿、成长。",
+        },
       },
       {
         title: { en: "Many Industries, One Team", zh: "多行业，一个团队" },
         desc: {
           en: "Education, healthcare, real estate, insurance, media and more — move across businesses as you grow.",
           zh: "教育、医疗、房产、保险、传媒等多条业务线，成长中可跨业务发展。",
+        },
+        mobileDesc: {
+          en: "Move across businesses as you grow.",
+          zh: "成长中可跨业务发展。",
         },
       },
       {
@@ -47,6 +55,10 @@ export const career = {
           en: "Mentorship, hands-on ownership, and a clear path from intern to team lead.",
           zh: "导师带教、独立负责项目，从实习生到团队负责人有清晰路径。",
         },
+        mobileDesc: {
+          en: "Mentorship and a clear path forward.",
+          zh: "导师带教，成长路径清晰。",
+        },
       },
       {
         title: { en: "Bilingual Environment", zh: "中英双语环境" },
@@ -54,23 +66,27 @@ export const career = {
           en: "Work in English and Chinese with colleagues from diverse backgrounds.",
           zh: "与来自不同背景的同事，用中英文协作。",
         },
+        mobileDesc: {
+          en: "Work in English and Chinese.",
+          zh: "用中英文协作。",
+        },
       },
-    ] as { title: Text; desc: Text }[],
+    ] as { title: Text; desc: Text; mobileDesc: Text }[],
   },
   jobsSection: {
     label: { en: "OPEN ROLES", zh: "在招职位" } as Text,
     title: { en: "Find Your Role by City.", zh: "按城市查看职位。" } as Text,
     all: { en: "All Roles", zh: "全部职位" } as Text,
+    /** 手机版标签里「全部」的简写 */
+    allShort: { en: "All", zh: "全部" } as Text,
     empty: {
       en: "No open roles in this city right now. Send us your resume and we'll keep you in mind.",
       zh: "该城市暂无在招职位，欢迎投递简历，我们会为你保留。",
     } as Text,
     apply: { en: "Apply", zh: "申请" } as Text,
+    /** 手机版展开按钮，{n} 为职位总数 */
+    showAll: { en: "Show all {n} roles", zh: "查看全部 {n} 个职位" } as Text,
     roles: { en: "roles", zh: "个职位" } as Text,
-    placeholder: {
-      en: "Sample listings — real roles to be added.",
-      zh: "以下为示例职位，真实职位待补充。",
-    } as Text,
   },
   cta: {
     title: {

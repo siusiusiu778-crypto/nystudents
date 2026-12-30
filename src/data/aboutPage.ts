@@ -37,12 +37,8 @@ export const about = {
     title: { en: "As Life Changes, So Do We.", zh: "生活在变，我们也在变。" } as Text,
     body: [
       {
-        en: "Our story started with students, but it didn't end at graduation.",
-        zh: "我们的故事从学生开始，但并未在毕业时结束。",
-      },
-      {
-        en: "As the people we served began their careers, moved into new homes, and built their lives beyond school, we saw how their needs continued to change. That understanding shaped the way OSSC grew, bringing new businesses and services into the group.",
-        zh: "当我们服务的人开始工作、搬进新家、在校园之外建立生活，我们看到他们的需求也在不断变化。这份理解塑造了 OSSC 的成长方式，让新的业务与服务陆续加入集团。",
+        en: "Our story began with students and continued beyond graduation. As their needs evolved, OSSC expanded its businesses and services to support every stage of life.",
+        zh: "我们的故事从学生开始，并在毕业之后继续。随着他们的需求不断变化，OSSC 拓展业务与服务，陪伴人生的每个阶段。",
       },
     ] as Text[],
     steps: [
@@ -83,6 +79,11 @@ export const about = {
   culture: {
     label: { en: "OUR CULTURE", zh: "我们的文化" } as Text,
     title: { en: "The People Behind OSSC.", zh: "OSSC 背后的人。" } as Text,
+    mobilePoints: [
+      { en: "Teams across many industries", zh: "来自多个行业的团队" },
+      { en: "Ideas shared across teams", zh: "跨团队分享想法" },
+      { en: "Solving problems together", zh: "一起解决问题" },
+    ] as Text[],
     body: [
       {
         en: "OSSC brings together teams working in different industries, each with their own experiences, skills, and perspectives.",
@@ -122,6 +123,11 @@ export const about = {
       { en: "NEW YORK", zh: "起点 纽约" },
       { en: "EXPANDING", zh: "不断拓展" },
       { en: "NEXT", zh: "下一步" },
+    ] as Text[],
+    mobileBody: [
+      { en: "Where OSSC began, and where we learned so much about the people and communities we serve.", zh: "OSSC 的起点，也让我们深入了解所服务的人群与社区。" },
+      { en: "Into new industries and markets, building businesses that support people through life's changes.", zh: "进入新的行业与市场，打造陪伴人们走过生活变化的业务。" },
+      { en: "There's more to come, and we're looking forward to what we build next.", zh: "更多精彩即将到来，我们期待下一步的成果。" },
     ] as Text[],
     cta: { en: "Explore Our Businesses", zh: "探索我们的业务" } as Text,
   },

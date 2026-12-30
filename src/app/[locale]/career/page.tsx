@@ -6,6 +6,14 @@ import { career as c } from "@/data/careerPage";
 import { contact } from "@/data/site";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 
+/** Why Join Us 手机版图标：影响力 / 多行业 / 成长 / 双语 */
+const whyIcons = [
+  "M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20Z",
+  "M4 21V8l7-4v17M11 10h9v11M3 21h18M7 10v1M7 14v1M15 14v1M15 17v1",
+  "M3 17l6-6 4 4 8-8M15 7h6v6",
+  "M4 5h9M8.5 3v2M11 5c-1 5-4 8-7 9M6 9c1 2 3 4 6 5M13 21l4-10 4 10M14.5 18h5",
+];
+
 export async function generateMetadata({ params }: PageProps<"/[locale]/career">) {
   const { locale } = await params;
   if (!hasLocale(locale)) return {};
@@ -38,14 +46,14 @@ export default async function CareerPage({ params }: PageProps<"/[locale]/career
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10 max-md:bg-black/60 max-md:bg-none"
         />
         <div className="l-container relative">
           {eyebrow(c.hero.label[locale])}
-          <h1 className="max-w-4xl text-5xl leading-[1.05] font-bold text-balance sm:text-7xl">
+          <h1 className="max-w-4xl text-5xl leading-[1.05] font-bold text-balance max-md:text-[2.125rem] max-md:leading-tight sm:text-7xl">
             {c.hero.title[locale]}
           </h1>
-          <p className="mt-[var(--space-heading-gap)] max-w-2xl text-lg t-muted">
+          <p className="mt-[var(--space-heading-gap)] max-w-2xl text-lg t-muted max-md:text-white">
             {c.hero.body[locale]}
           </p>
           <a
@@ -64,7 +72,34 @@ export default async function CareerPage({ params }: PageProps<"/[locale]/career
           <h2 className="max-w-3xl text-3xl leading-[1.1] font-bold text-balance sm:text-5xl">
             {c.why.title[locale]}
           </h2>
-          <div className="l-cards mt-[var(--space-block-gap)] lg:!grid-cols-4">
+          {/* 手机版：图标清单 */}
+          <ul className="mt-4 divide-y divide-line md:hidden">
+            {c.why.items.map((it, i) => (
+              <li key={it.title.en} className="flex gap-4 py-5">
+                <svg
+                  aria-hidden
+                  viewBox="0 0 24 24"
+                  className="h-8 w-8 shrink-0 text-[#282f83]"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d={whyIcons[i % whyIcons.length]} />
+                </svg>
+                <div>
+                  <h3 className="text-lg font-bold leading-snug">
+                    {it.title[locale]}
+                  </h3>
+                  <p className="mt-1.5 text-base leading-relaxed text-[#857d75]">
+                    {it.mobileDesc[locale]}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="l-cards mt-[var(--space-block-gap)] max-md:!hidden lg:!grid-cols-4">
             {c.why.items.map((it, i) => (
               <div
                 key={it.title.en}
@@ -114,7 +149,7 @@ export default async function CareerPage({ params }: PageProps<"/[locale]/career
             </a>
             <Link
               href={`/${locale}/contact`}
-              className="rounded-sm border border-line bg-white px-7 py-3.5 font-medium hover:border-black/40"
+              className="rounded-sm border border-line bg-white px-7 py-3.5 font-medium hover:border-black/40 max-md:hidden"
             >
               {c.cta.secondary[locale]}
             </Link>

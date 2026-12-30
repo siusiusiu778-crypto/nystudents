@@ -50,12 +50,20 @@ export const partnership = {
           en: "Years of working with international students and young professionals have shaped our understanding of their needs, priorities, and everyday challenges.",
           zh: "多年服务国际学生与年轻职场人，让我们深刻理解他们的需求、关注点与日常挑战。",
         },
+        mobileDesc: {
+          en: "Years of work with international students and young professionals.",
+          zh: "多年服务国际学生与年轻职场人。",
+        },
       },
       {
         title: { en: "Diverse Business Expertise", zh: "多元的业务专长" },
         desc: {
           en: "Our businesses span education, career development, real estate, insurance, healthcare, and lifestyle services, creating opportunities for collaboration across industries.",
           zh: "我们的业务涵盖教育、职业发展、房产、保险、医疗和生活服务，为跨行业合作创造机会。",
+        },
+        mobileDesc: {
+          en: "Education, careers, real estate, insurance, health, and lifestyle.",
+          zh: "教育、职业、房产、保险、医疗和生活服务。",
         },
       },
       {
@@ -64,8 +72,12 @@ export const partnership = {
           en: "Through our regional platforms, business networks, and community initiatives, we connect with students, young professionals, and local communities.",
           zh: "通过各地区平台、商业网络和社群活动，我们连接学生、年轻职场人与本地社区。",
         },
+        mobileDesc: {
+          en: "Regional platforms, business networks, and community initiatives.",
+          zh: "地区平台、商业网络和社群活动。",
+        },
       },
-    ] as { title: Text; desc: Text }[],
+    ] as { title: Text; desc: Text; mobileDesc: Text }[],
   },
   collaborate: {
     label: { en: "HOW WE COLLABORATE", zh: "合作方式" } as Text,
@@ -112,8 +124,15 @@ export const partnership = {
       zh: "有合作想法吗？我们很乐意了解你的业务，一起探讨合作的可能。",
     } as Text,
     cta: { en: "Contact Our Team", zh: "联系我们的团队" } as Text,
+    mobileBody: {
+      en: "Have a partnership idea? We'd love to hear it.",
+      zh: "有合作想法吗？欢迎告诉我们。",
+    } as Text,
   },
   form: {
+    /** 手机版输入框内的简短提示 */
+    mobileCompany: { en: "Company", zh: "公司" } as Text,
+    mobileIdea: { en: "Your idea", zh: "你的想法" } as Text,
     name: { en: "Full Name", zh: "姓名" } as Text,
     company: { en: "Company / Organization", zh: "公司 / 机构" } as Text,
     email: { en: "Email Address", zh: "邮箱" } as Text,

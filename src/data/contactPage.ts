@@ -7,10 +7,6 @@ export const contactPage = {
   image: "/images/contact-bridge.webp",
   label: { en: "CONTACT US", zh: "联系我们" } as Text,
   title: { en: "Let's Talk.", zh: "聊一聊吧。" } as Text,
-  body: {
-    en: "Questions about our services? Send us a message and we'll get back to you soon.",
-    zh: "对我们的服务有疑问？留言给我们，我们会尽快回复。",
-  } as Text,
   form: {
     name: { en: "Name", zh: "姓名" } as Text,
     email: { en: "Email", zh: "邮箱" } as Text,

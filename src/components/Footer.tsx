@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { servicesByDisplay } from "@/data/services";
+import { offices } from "@/data/site";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 export default function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
@@ -22,24 +23,80 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
     "mb-3 text-[0.72rem] font-semibold tracking-[0.1em] text-white/50 uppercase";
   const linkClass = "text-[0.9rem] text-white/80 transition-colors hover:text-white";
 
+  // 手机版：两组折叠链接
+  const mobileGroups = [
+    {
+      title: t.footer.explore,
+      links: [
+        { href: `/${locale}/services`, label: t.footer.services },
+        ...company.slice(0, 3),
+      ],
+    },
+    { title: t.footer.company, links: company.slice(3) },
+  ];
+  const tel = (phone: string) => `tel:${phone.replace(/[^+\d]/g, "")}`;
+
+  // 桌面版办公室联系方式
+  const officeList = offices.map((o) => (
+    <li key={o.phone} className="text-[0.8rem] leading-relaxed">
+      <p className="font-semibold text-white">{o.name[locale]}</p>
+      <p className="text-white/60">{o.address}</p>
+      <a href={tel(o.phone)} className={linkClass}>
+        {o.phone}
+      </a>
+    </li>
+  ));
+
   return (
-    <footer className="md:mt-20 bg-[var(--surface-dark)] pt-10 text-white md:pt-12">
-      {/* 手机端：精简页脚，业务线收成一个 Services 入口 */}
+    <footer className="bg-[var(--surface-dark)] pt-10 text-white md:mt-20 md:pt-12">
+      {/* 手机端：链接按组折叠 */}
       <div className="px-5 md:hidden">
         <Link href={`/${locale}`} className="flex items-center gap-3">
           <Image src="/logo.png" alt="" width={36} height={36} className="rounded-md" />
-          <span className="font-heading text-lg font-semibold">{t.siteName}</span>
+          <span className="font-heading text-lg font-semibold">
+            {t.siteName}
+          </span>
         </Link>
-        <ul className="mt-6 grid grid-flow-col grid-cols-2 grid-rows-4 gap-x-6 border-t border-white/15 pt-4">
-          {[{ href: `/${locale}/services`, label: t.footer.services }, ...company].map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} className={`block py-2 ${linkClass}`}>
-                {l.label}
-              </Link>
+
+        <div className="mt-5 border-t border-white/15">
+          {mobileGroups.map((g) => (
+            <details key={g.title} name="footer" className="group border-b border-white/15">
+              <summary className="flex cursor-pointer list-none items-center justify-between py-4 font-medium [&::-webkit-details-marker]:hidden">
+                {g.title}
+                <span aria-hidden className="text-xl leading-none text-white/70">
+                  <span className="group-open:hidden">+</span>
+                  <span className="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <ul className="grid grid-cols-2 gap-x-6 pb-3">
+                {g.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={`block py-2 ${linkClass}`}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+
+        <ul className="mt-5 grid gap-4">
+          {offices.map((o) => (
+            <li key={o.phone} className="text-sm leading-relaxed">
+              <p>
+                <span className="font-semibold">{o.name[locale]}</span>
+                {" · "}
+                <a href={tel(o.phone)} className="font-medium">
+                  {o.phone}
+                </a>
+              </p>
+              <p className="text-white/60">{o.address}</p>
             </li>
           ))}
         </ul>
-        <p className="mt-4 border-t border-white/15 py-5 text-xs text-white/45">
+
+        <p className="py-5 text-xs text-white/45">
           © 2026 {t.siteName} · {t.footer.rights}
         </p>
       </div>
@@ -72,6 +129,10 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
                 </li>
               ))}
             </ul>
+          </div>
+          <div className="max-w-[18rem]">
+            <div className={labelClass}>{t.nav.contact}</div>
+            <ul className="grid gap-4">{officeList}</ul>
           </div>
         </div>
         <p className="pt-6 text-[0.66rem] leading-[1.6] text-white/45">
