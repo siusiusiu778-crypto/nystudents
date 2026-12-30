@@ -20,13 +20,16 @@ export default async function ExpressPage({
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
   return (
-    <BrandPage
-      d={express}
-      locale={locale}
-      shortName="Skyline Express"
-      // 与业务总览页天寄线卡片同一张图（仓库与纸箱）
-      image="/images/showcase-moving.webp"
-      imageAlt="Packed boxes in a shipping warehouse"
-    />
+    /* data-static：本页不做出场动画 */
+    <div data-static>
+      <BrandPage
+        d={express}
+        locale={locale}
+        shortName={locale === "zh" ? "天寄线快递" : "Skyline Express"}
+        // 与业务总览页天寄线卡片同一张图（仓库与纸箱）
+        image="/images/showcase-moving.webp"
+        imageAlt="Packed boxes in a shipping warehouse"
+      />
+    </div>
   );
 }

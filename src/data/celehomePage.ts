@@ -14,18 +14,12 @@ export const celehome = {
   /** 服务人群每栏上方一张扁图；各项 image 待补充，留空显示「图片待补充」 */
   whoLayout: "cards" as const,
   eyebrow: { en: "New York Luxury Real Estate", zh: "纽约高端房地产" } as Text,
-  mobileEyebrow: { en: "CeleHome Realty", zh: "CeleHome 塞拉家" } as Text,
   hero: {
-    title: {
-      en: "Rooted in New York, connecting buyers worldwide.",
-      zh: "扎根纽约，连接全球优质置业需求。",
-    } as Text,
     cta: { en: "Learn More", zh: "了解更多" } as Text,
     body: {
       zh: "CeleHome Realty（塞拉家品质生活）专注纽约高端房地产，为全球购房者、高净值客户及投资者提供房产筛选、购房咨询、交易协助和市场分析，以深厚的曼哈顿经验提供私密、个性化的置业服务。",
       en: "CeleHome Realty specializes in luxury New York real estate. We help buyers worldwide, high-net-worth clients and investors with property search, buying advice, transaction support and market analysis, through private, personal service built on deep Manhattan experience.",
     } as Text,
-    mobileTitle: { zh: "扎根纽约，\n连接全球。", en: "New York Roots.\nGlobal Reach." } as Text,
     /** 手机端用的短介绍 */
     mobileBody: {
       zh: "CeleHome Realty（塞拉家品质生活）专注纽约高端房地产，凭借深厚的曼哈顿经验，为海外购房者和投资者提供个性化指导、市场分析和顺畅的交易支持。",
@@ -222,7 +216,7 @@ export const celehome = {
     } as Text,
     /** CeleHome 官网链接待补充 */
     buttons: [
-      { url: "", label: { zh: "了解 CeleHome", en: "Explore CeleHome" } },
+      { url: "https://www.nycelehome.com/", label: { zh: "了解 CeleHome", en: "Explore CeleHome" } },
     ] as { url: string; label: Text }[],
   },
 };

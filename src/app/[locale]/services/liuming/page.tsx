@@ -20,7 +20,7 @@ export default async function LuminaryEducationPage({
     <BrandPage
       d={luminaryEducation}
       locale={locale}
-      shortName="Luminary Education"
+      shortName={locale === "zh" ? "留明留学" : "Luminary Education"}
       image="/images/showcase-campus.webp"
       imageAlt="Luminary Education"
     />

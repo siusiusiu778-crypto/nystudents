@@ -11,11 +11,10 @@ export const luminaryCareer: BrandData = {
   approachLayout: "numbered",
   eyebrow: { en: "U.S. Career Services", zh: "美国职业发展" },
   hero: {
-    title: { en: "Build Your Future.", zh: "构建你的未来。" },
     cta: { en: "Learn More", zh: "了解更多" },
     body: {
-      en: "Luminary Career is OSSC Group’s career development brand, helping international students navigate career planning, internships and full-time employment in the U.S. through personalized coaching, industry mentorship and employer connections.",
-      zh: "Luminary Career（留明求职）是 OSSC Group 旗下职业发展品牌，通过个性化辅导、行业导师指导与企业资源连接，帮助国际学生在美国完成职业规划、实习申请与全职求职。",
+      en: "Luminary Career is OSSC Group’s career development brand, helping international students pursue U.S. internships and full-time roles through personalized coaching, industry mentorship, and employer connections.",
+      zh: "留明求职是 OSSC Group 旗下的职业发展品牌，通过个性化辅导、行业导师指导与企业资源对接，帮助国际学生争取美国实习与全职工作机会。",
     },
   },
   services: {
@@ -74,6 +73,7 @@ export const luminaryCareer: BrandData = {
     ],
   },
   approach: {
+    mobileSwipe: true,
     label: { en: "Our Approach", zh: "服务理念" },
     title: { en: "Beyond the Job Search, Toward Career Growth.", zh: "不止于求职，更着眼于职业成长。" },
     body: {
@@ -148,10 +148,10 @@ export const luminaryCareer: BrandData = {
   },
   network: {
     label: { en: "Professional Network", zh: "专业资源" },
-    title: { en: "Rooted in the U.S. Workplace, Connected Across Industries.", zh: "扎根美国职场，连接多元行业资源。" },
+    title: { en: "Connected Across U.S. Industries.", zh: "链接美国多元行业。" },
     body: {
-      en: "Through U.S. employer relationships and an industry mentor network, we cover tech, finance, consulting, marketing and biotech, offering job search guidance and career resources close to the American job market. Our hiring partners include well-known companies such as those below, and mentors from different backgrounds help students understand hiring needs and prepare for internships and full-time roles.",
-      zh: "依托美国本土企业关系及行业导师网络，服务范围覆盖科技、金融、咨询、市场及生物等专业领域，提供贴近美国就业市场的求职指导与职业资源支持。合作招聘企业涵盖以下知名企业，结合不同专业背景的行业导师经验，帮助学生了解行业招聘需求、拓展职业视野，并为实习与全职求职做好准备。",
+      en: "Our network of employers and industry mentors spans tech, finance, consulting, marketing, and biotech, helping students navigate the U.S. job market and prepare for internships and full-time roles.",
+      zh: "我们的企业与行业导师网络覆盖科技、金融、咨询、市场及生物领域，帮助学生了解美国就业市场，为实习与全职求职做好准备。",
     },
     industries: {
       label: { en: "Industries", zh: "服务行业" },
@@ -186,6 +186,6 @@ export const luminaryCareer: BrandData = {
       en: "Learn about Luminary Career's personalized career planning, professional coaching and U.S. career resources.",
       zh: "了解留明求职的个性化职业规划、专业求职辅导与美国本土职业资源支持。",
     },
-    buttons: [{ url: "", label: { en: "Explore Luminary Career", zh: "了解留明求职" } }],
+    buttons: [{ url: "https://phemiaedu.com/", label: { en: "Explore Luminary Career", zh: "了解留明求职" } }],
   },
 };

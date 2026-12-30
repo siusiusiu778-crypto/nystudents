@@ -20,12 +20,15 @@ export default async function FoundationPage({
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
   return (
-    <BrandPage
-      d={foundation}
-      locale={locale}
-      shortName={locale === "zh" ? "北美留学生基金会" : "Overseas Students Foundation"}
-      image="/images/foundation-hero.webp"
-      imageAlt="Students walking and chatting on campus"
-    />
+    /* data-static：本页不做出场动画 */
+    <div data-static>
+      <BrandPage
+        d={foundation}
+        locale={locale}
+        shortName={locale === "zh" ? "北美留学生基金会" : "Overseas Students Foundation"}
+        image="/images/foundation-hero.webp"
+        imageAlt="Students walking and chatting on campus"
+      />
+    </div>
   );
 }

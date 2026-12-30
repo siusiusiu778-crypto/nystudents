@@ -2,23 +2,22 @@ import type { BrandData } from "@/components/BrandPage";
 
 /** 留明留学详情页文案（来源：旧网整理 PDF；英文为参考翻译，待校对） */
 export const luminaryEducation: BrandData = {
-  /** Hero、教育理念色块、专业资源用暖米白；核心业务、CTA 白底；蓝色（留明 logo 蓝）只用在小字、图标和按钮 */
-  theme: { accent: "#29b6e5", heroBg: "#f8f6f2", soft: "#ffffff", soft2: "#ecece9", approachBg: "#f8f6f2", networkBg: "#f8f6f2", ctaBg: "#ffffff" },
+  /** 全页只用白色和暖米白两种底色交替：Hero 白、核心业务米白、教育理念白、专业资源米白、CTA 白；蓝色（留明 logo 蓝）只用在小字、图标和按钮 */
+  theme: { accent: "#29b6e5", heroBg: "#ffffff", servicesBg: "#f8f6f2", soft: "#ffffff", soft2: "#ecece9", approachBg: "#ffffff", networkBg: "#f8f6f2", ctaBg: "#ffffff" },
   // 按设计稿：核心业务横排列表、教育理念圆角色块、服务人群阶梯卡片、专业资源数字在下
   motion: "web",
   servicesLayout: "icons",
   approachLayout: "panel",
   eyebrow: { en: "U.S. Admissions", zh: "美国升学" },
   hero: {
-    title: { en: "Guiding Today.\nShaping Tomorrow.", zh: "指引今日，\n塑造未来。" },
-    titleCompact: true,
     cta: { en: "Learn More", zh: "了解更多" },
     body: {
-      en: "Founded in Boston in 2012, Luminary Education is OSSC Group’s education consulting brand, providing personalized academic and admissions guidance from K-12 through doctoral studies, with a focus on long-term personal, academic, and career development.",
-      zh: "留明教育于 2012 年创立于美国波士顿，是 OSSC Group 旗下的教育咨询品牌，提供从中小学（K-12）到博士阶段的个性化学术与升学指导，注重学生在个人、学术与职业上的长期发展。",
+      en: "Luminary Education provides personalized academic planning and admissions counseling for students pursuing education abroad. From school selection to career exploration, its advisors help students turn their interests into long-term opportunities.",
+      zh: "留明教育为有志于海外求学的学生提供个性化的学业规划与升学咨询。从择校到生涯探索，顾问帮助学生把兴趣转化为长远的发展机会。",
     },
   },
   services: {
+    mobileTiles: true,
     label: { en: "Our Services", zh: "核心业务" },
     title: { en: "From Admissions Planning to Future Growth.", zh: "从升学规划，到未来发展。" },
     body: {
@@ -69,6 +68,7 @@ export const luminaryEducation: BrandData = {
     ],
   },
   approach: {
+    mobileCentered: true,
     label: { en: "Our Approach", zh: "教育理念" },
     title: { en: "Beyond Admission, Toward Growth.", zh: "不止于录取，更着眼于成长。" },
     body: {
@@ -78,6 +78,7 @@ export const luminaryEducation: BrandData = {
     items: [
       {
         title: { en: "Personalized Long-Term Planning", zh: "个性化长期规划" },
+        icon: "compass",
         desc: {
           en: "We build academic and admissions paths around each student's interests, abilities and stage of growth.",
           zh: "从学生的兴趣、能力与成长阶段出发，制定适合个人发展的学业与升学路径。",
@@ -85,6 +86,7 @@ export const luminaryEducation: BrandData = {
       },
       {
         title: { en: "A U.S.-Based Professional Team", zh: "美国本土专业团队" },
+        icon: "award",
         desc: {
           en: "Advisors and mentors with experience in U.S. college admissions, guidance and academic research provide planning grounded in the American education system.",
           zh: "汇集拥有美国大学招生、升学指导及学术研究经验的专业顾问与导师，提供贴近美国教育体系的规划支持。",
@@ -92,6 +94,7 @@ export const luminaryEducation: BrandData = {
       },
       {
         title: { en: "Admissions Meets Career Development", zh: "升学与职业发展相结合" },
+        icon: "rocket",
         desc: {
           en: "Major choice, research, hands-on experience and long-term career direction are connected, helping students build competitiveness that adapts to change.",
           zh: "将专业选择、学术科研、实践经历与长期职业方向相结合，帮助学生建立适应未来变化的综合竞争力。",
@@ -108,6 +111,7 @@ export const luminaryEducation: BrandData = {
       zh: "每一份规划，都有美国本土院校、学术导师与行业资源作支撑。",
     },
     statsLayout: "photo",
+    mobileBleed: true,
     facts: {
       years: "2012",
       yearsUnit: { en: "", zh: "年" },
@@ -124,9 +128,9 @@ export const luminaryEducation: BrandData = {
   cta: {
     title: { en: "Explore Your Path to Growth.", zh: "探索属于你的成长路径。" },
     body: {
-      en: "Learn about Luminary Education's personalized admissions planning and academic development services.",
-      zh: "了解留明教育的个性化升学规划与学术发展服务。",
+      en: "Explore Luminary Education’s admissions and academic planning services.",
+      zh: "了解留明教育的升学与学业规划服务。",
     },
-    buttons: [{ url: "", label: { en: "Explore Luminary Education", zh: "了解留明留学" } }],
+    buttons: [{ url: "https://phemiaedu.com/", label: { en: "Explore Luminary Education", zh: "了解留明留学" } }],
   },
 };

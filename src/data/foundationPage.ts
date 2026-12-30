@@ -4,27 +4,21 @@ import type { BrandData } from "@/components/BrandPage";
 export const foundation: BrandData = {
   /** 主题色取自原基金会网站 overseasstudentsfoundation.org 的 logo 浅蓝；只用在小字、图标、线条和按钮，底色用极浅灰 */
   theme: { accent: "#97c5e2", accentText: "#3a7ca5", onAccent: "#16324a", heroBg: "#f7f8f9", soft: "#ffffff", soft2: "#eceef0", approachBg: "#f7f8f9", networkBg: "#f7f8f9", ctaBg: "#ffffff", gridLine: "#d5e7f2" },
-  motion: "web",
   servicesLayout: "staggered",
   approachLayout: "panel",
-  eyebrow: { en: "About Us", zh: "品牌介绍" },
+  eyebrow: { en: "Community & Impact", zh: "公益与影响" },
   hero: {
-    title: { en: "No student should have to\nnavigate life abroad alone.", zh: "让留学成长\n不再孤单。" },
-    titleSmall: true,
     cta: { en: "Our Programs", zh: "公益项目" },
     body: {
-      en: "Founded in 2019, the Overseas Students Foundation is dedicated to the growth and well-being of international students across North America. We support community initiatives, foster youth leadership, and promote cross-cultural exchange through education and public service.",
-      zh: "北美留学生基金会成立于 2019 年，是专注于北美留学生成长与发展的公益组织，致力于支持留学生公益事业、培养青年领导力，并促进跨文化教育与社会交流。",
-    },
-    body2: {
-      en: "From student safety and well-being to career exploration and personal development, we help young people build meaningful connections, discover their potential, and make the most of their time abroad.",
-      zh: "基金会关注留学生的身心健康、安全保障、职业探索与个人发展，希望通过公益实践与社会资源连接，帮助青年留学生充分发挥自身潜力，收获更加充实、有意义的海外求学经历。",
+      en: "Founded in 2019, the Overseas Students Foundation supports international students across North America through community initiatives, leadership development, and cross-cultural exchange. We help students build meaningful connections and thrive abroad.",
+      zh: "北美留学生基金会成立于 2019 年，通过社区公益项目、领导力培养和跨文化交流支持北美各地的国际学生，帮助他们建立有意义的联结，在海外更好地成长。",
     },
   },
   services: {
     label: { en: "Our Programs", zh: "核心公益项目" },
-    title: { en: "Supporting students in life, learning, and leadership.", zh: "从留学生活，到青年成长。" },
+    title: { en: "Helping students thrive.", zh: "从留学生活，到青年成长。" },
     titleCompact: true,
+    mobilePhotos: true,
     body: {
       en: "We organize and support community initiatives that address the everyday needs and long-term aspirations of international students.",
       zh: "基金会围绕留学生在海外学习、生活及个人发展中的需求，开展和支持多元化的公益项目。",
@@ -71,6 +65,7 @@ export const foundation: BrandData = {
   approach: {
     label: { en: "Our Approach", zh: "公益理念" },
     title: { en: "We believe growth begins with care and connection.", zh: "以关怀陪伴成长，以行动创造价值。" },
+    mobileCards: true,
     body: {
       en: "Studying abroad is about more than academics. It is a time to discover who you are, see the world from new perspectives, and learn how to make a difference.",
       zh: "基金会相信，留学不仅是一段学术经历，也是青年学生认识自我、拓展视野和建立社会责任感的重要阶段。",
@@ -78,6 +73,7 @@ export const foundation: BrandData = {
     items: [
       {
         icon: "bulb",
+        mobileDesc: { en: "A welcoming community where international students have the support to thrive.", zh: "建立友善的留学生社区，让每个人都有成长的支持与机会。" },
         title: { en: "Vision", zh: "愿景" },
         desc: {
           en: "A welcoming international student community where young people have the support and opportunities to thrive, both individually and together.",
@@ -86,6 +82,7 @@ export const foundation: BrandData = {
       },
       {
         icon: "rocket",
+        mobileDesc: { en: "Supporting students through community service, leadership and cultural exchange.", zh: "通过公益服务、领导力培养和文化交流，支持青年留学生发展。" },
         title: { en: "Mission", zh: "使命" },
         desc: {
           en: "To support international students across North America through community service, youth leadership development, and cultural exchange, while encouraging them to give back to their communities.",
@@ -94,6 +91,7 @@ export const foundation: BrandData = {
       },
       {
         icon: "gem",
+        mobileDesc: { en: "Compassion, connection and responsibility guide everything we do.", zh: "以关怀、陪伴与责任为核心，支持每一位留学生的成长。" },
         title: { en: "Values", zh: "价值观" },
         desc: {
           en: "Compassion, connection, and social responsibility guide our work. Every student deserves to feel supported throughout their journey abroad.",
@@ -105,12 +103,16 @@ export const foundation: BrandData = {
   who: {
     label: { en: "Who We Support", zh: "服务人群" },
     title: { en: "Here for students at every stage of their journey.", zh: "陪伴留学生的每一个成长阶段。" },
+    mobileGrid: true,
     body: {
       en: "We serve international students across North America, with attention to their learning, life and personal development at different stages.",
       zh: "基金会面向北美留学生群体，关注不同阶段的学习、生活与个人发展需求。",
     },
     items: [
       {
+        icon: "plane",
+        mobileTitle: { en: "Preparing to study", zh: "即将赴美" },
+        mobileDesc: { en: "Safety, settling in and belonging.", zh: "安全、适应与归属感。" },
         title: { en: "Students Preparing to Study in the U.S.", zh: "即将赴美的留学生" },
         desc: {
           en: "Students getting ready to begin life abroad, with a focus on safety, settling in, and finding a sense of belonging.",
@@ -118,6 +120,9 @@ export const foundation: BrandData = {
         },
       },
       {
+        icon: "school",
+        mobileTitle: { en: "In North America", zh: "北美在读" },
+        mobileDesc: { en: "Campus life, growth and well-being.", zh: "校园生活、成长与身心健康。" },
         title: { en: "International Students in North America", zh: "北美在读留学生" },
         desc: {
           en: "Students navigating campus life, personal growth, well-being, and new social experiences.",
@@ -125,6 +130,9 @@ export const foundation: BrandData = {
         },
       },
       {
+        icon: "flag",
+        mobileTitle: { en: "Student leaders", zh: "学生领袖" },
+        mobileDesc: { en: "Community service and leadership.", zh: "公益服务与领导力。" },
         title: { en: "Student Leaders and Organizations", zh: "青年学生领袖及学生组织" },
         desc: {
           en: "Young leaders and student groups interested in community service, leadership development, and cross-cultural exchange.",
@@ -132,6 +140,9 @@ export const foundation: BrandData = {
         },
       },
       {
+        icon: "compass",
+        mobileTitle: { en: "Next steps", zh: "探索下一步" },
+        mobileDesc: { en: "Careers and life after studies.", zh: "职业方向与毕业后的发展。" },
         title: { en: "Students Exploring Their Next Steps", zh: "面临职业发展与人生转型的留学生" },
         desc: {
           en: "Young people considering career paths and life after their studies, looking to broaden their perspectives and explore new possibilities.",
@@ -142,23 +153,25 @@ export const foundation: BrandData = {
   },
   network: {
     label: { en: "Our Council and Community Network", zh: "理事会与社会资源" },
-    title: { en: "Connecting expertise with the next generation.", zh: "连接跨领域资源，支持青年成长。" },
+    title: { en: "Connecting Expertise with the Next Generation.", zh: "连接跨领域资源，支持下一代成长。" },
     body: {
-      en: "Our council brings together professionals from education, academia, business, investment, media, and philanthropy. Their experience and networks help advance educational initiatives, community service, and cross-cultural dialogue, creating opportunities for young international students to grow as individuals and leaders.",
-      zh: "北美留学生基金会理事会汇集来自国际教育、学术研究、企业管理、投资、传媒及社会公益等领域的专业人士。依托理事会成员的行业经验与社会资源，基金会积极推动教育、公益及跨文化交流，为青年留学生的个人发展与领导力成长创造更多机会。",
+      en: "Our council brings together leaders across industries to support international students through education, community service, and cross-cultural exchange.",
+      zh: "理事会汇聚各行业领军人士，通过教育、公益服务和跨文化交流支持国际学生。",
     },
     statsLayout: "photo",
+    mobileBleed: true,
+    mobileGrid: true,
     facts: {
       years: "2012",
       yearsUnit: { en: "", zh: "年" },
       yearsLabel: { en: "Working with students since", zh: "开始关注在美留学生" },
-      headline: { en: "Connecting expertise with the next generation.", zh: "连接跨领域资源，支持青年成长。" },
+      headline: { en: "Connecting Expertise with the Next Generation.", zh: "连接跨领域资源，支持下一代成长。" },
       image: "/images/foundation-council-day.webp",
       lines: [
-        { icon: "flag", text: { en: "Large-scale student events in New York, Boston and California", zh: "在纽约、波士顿及加州组织大型留学生活动" } },
-        { icon: "heart", text: { en: "Hundreds of student initiatives supported, plus free airport pickups", zh: "支持上百场留学生公益活动，并开展免费接机服务" } },
-        { icon: "award", text: { en: "Supported Nana Ouyang’s 10th anniversary charity concert in Boston", zh: "支持欧阳娜娜波士顿十周年公益音乐会" } },
-        { icon: "compass", text: { en: "Joined events by the National Committee on U.S.-China Relations and the Committee of 100", zh: "参与美中关系全国委员会年度活动及美国华人百人会三十周年庆典" } },
+        { icon: "flag", mobileTitle: { en: "Student events", zh: "大型活动" }, mobileDesc: { en: "New York, Boston and California", zh: "纽约、波士顿及加州" }, text: { en: "Large-scale student events in New York, Boston and California", zh: "在纽约、波士顿及加州组织大型留学生活动" } },
+        { icon: "heart", mobileTitle: { en: "Student support", zh: "公益支持" }, mobileDesc: { en: "Initiatives and airport pickups", zh: "公益活动与免费接机" }, text: { en: "Hundreds of student initiatives supported, plus free airport pickups", zh: "支持上百场留学生公益活动，并开展免费接机服务" } },
+        { icon: "award", mobileTitle: { en: "Charity concert", zh: "公益音乐会" }, mobileDesc: { en: "Nana Ouyang in Boston", zh: "欧阳娜娜波士顿专场" }, text: { en: "Supported Nana Ouyang’s 10th anniversary charity concert in Boston", zh: "支持欧阳娜娜波士顿十周年公益音乐会" } },
+        { icon: "compass", mobileTitle: { en: "U.S.-China", zh: "中美交流" }, mobileDesc: { en: "NCUSCR and Committee of 100 events", zh: "美中关系全国委员会及百人会活动" }, text: { en: "Joined events by the National Committee on U.S.-China Relations and the Committee of 100", zh: "参与美中关系全国委员会年度活动及美国华人百人会三十周年庆典" } },
       ],
     },
   },
@@ -168,6 +181,6 @@ export const foundation: BrandData = {
       en: "Discover our community initiatives, approach to youth development, and events.",
       zh: "了解北美留学生基金会的公益项目、青年发展理念及社区活动。",
     },
-    buttons: [{ url: "", label: { en: "Learn More About the Foundation", zh: "了解北美留学生基金会" } }],
+    buttons: [{ url: "https://www.overseasstudentsfoundation.org/", label: { en: "Learn More About the Foundation", zh: "了解北美留学生基金会" } }],
   },
 };

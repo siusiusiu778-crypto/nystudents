@@ -767,3 +767,13 @@ h3 {
     transition: none !important;
   }
 }
+
+/* ===== 标了 data-static 的页面（天寄线快递、基金会）：手机和桌面都不做出场动画 ===== */
+[data-static] [data-ap],
+[data-static] [data-ap] * {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  clip-path: none !important;
+  transition: none !important;
+}

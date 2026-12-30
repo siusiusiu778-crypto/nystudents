@@ -23,7 +23,7 @@ export default async function InsurancePage({
     <BrandPage
       d={insurance}
       locale={locale}
-      shortName="OSSCINS"
+      shortName={locale === "zh" ? "途美保险" : "OSSCINS"}
       image="/images/insurance-hero.jpg"
       imageAlt="An advisor with a tablet talking with a student"
     />

@@ -20,7 +20,6 @@ export const insurance = {
   motion: "web" as const,
   eyebrow: { en: "Student Health Insurance", zh: "留学生医疗保险" } as Text,
   hero: {
-    title: { en: "Coverage for Every Step.", zh: "每一步，都有保障。" } as Text,
     cta: { en: "Learn More", zh: "了解更多" } as Text,
     body: {
       zh: "途美保险（OSSCINS）是 OSSC Group 旗下医疗保险服务，帮助在美国际学生与 OPT 毕业生找到合适的保障、顺利完成投保，并安心使用医疗服务。",
@@ -42,6 +41,10 @@ export const insurance = {
       columns: [
         { zh: "F-1 在校生医疗保险", en: "F-1 Student Health Insurance" },
         { zh: "F-1 OPT 医疗保险", en: "F-1 OPT Health Insurance" },
+      ] as [Text, Text],
+      shortColumns: [
+        { zh: "F-1 在校生", en: "F-1 Student" },
+        { zh: "F-1 OPT", en: "F-1 OPT" },
       ] as [Text, Text],
       rows: [
         {
@@ -114,6 +117,7 @@ export const insurance = {
   },
   /** 学校保险豁免四步（内容来自「学校保险豁免与投保指引」，英文为参考翻译，待校对） */
   steps: {
+    mobileStacked: true,
     label: { en: "School Waiver", zh: "学校保险豁免" } as Text,
     title: { en: "Waive your school insurance in four steps.", zh: "四步豁免学校保险。" } as Text,
     body: {
@@ -140,6 +144,7 @@ export const insurance = {
     ] as Item[],
   },
   approach: {
+    mobileList: true,
     label: { en: "Our Approach", zh: "服务理念" } as Text,
     title: { en: "Check your coverage before you buy.", zh: "先看清保障，再购买。" } as Text,
     body: {
@@ -149,6 +154,9 @@ export const insurance = {
     items: [
       {
         title: { zh: "按身份确认适用计划", en: "Match the plan to your status" },
+        icon: "user",
+        mobileTitle: { zh: "按身份选计划", en: "Right plan for your status" },
+        mobileDesc: { zh: "F-1 在校或 OPT。", en: "F-1 student or OPT." },
         desc: {
           zh: "先区分 F-1 全日制在校与 F-1 OPT 阶段，再查看对应计划的申请条件、保障范围和费用。",
           en: "First confirm whether you are a full-time F-1 student or on F-1 OPT, then review the eligibility, coverage and cost of the matching plan.",
@@ -156,6 +164,9 @@ export const insurance = {
       },
       {
         title: { zh: "把学校要求和费用一起看", en: "Weigh school requirements and cost together" },
+        icon: "scale",
+        mobileTitle: { zh: "学校要求和费用", en: "School rules and cost" },
+        mobileDesc: { zh: "先确认豁免，再比较。", en: "Check the waiver, then compare." },
         desc: {
           zh: "考虑申请学校保险豁免时，先核对学校是否接受校外保险、计划是否符合要求，再比较校内保险和校外计划的费用。实际可节省的金额会因学校和所选计划而异。",
           en: "Before applying for a waiver, check whether your school accepts outside insurance and whether the plan meets its requirements, then compare the cost of school insurance with the outside plan. Actual savings vary by school and plan.",
@@ -163,12 +174,15 @@ export const insurance = {
       },
       {
         title: { zh: "用中文讲清保险条款和就医流程", en: "Policy terms and care, explained in Chinese" },
+        icon: "chat",
+        mobileTitle: { zh: "中文讲清楚", en: "Explained in Chinese" },
+        mobileDesc: { zh: "保单、保险卡和医生。", en: "Policy, insurance card and doctors." },
         desc: {
           zh: "从怎么看保单，到如何下载保险卡、查询网络内医生，途美保险提供中文说明，方便学生在需要就医时找到对应的信息和入口。",
           en: "From reading your policy to downloading your insurance card and finding in-network doctors, we explain it in Chinese, so you know where to go when you need care.",
         },
       },
-    ] as Item[],
+    ] as (Item & { icon: "user" | "scale" | "chat"; mobileTitle: Text; mobileDesc: Text })[],
   },
   who: {
     label: { en: "Who We Serve", zh: "服务人群" } as Text,

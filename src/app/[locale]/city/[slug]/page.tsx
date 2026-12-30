@@ -35,5 +35,5 @@ export default async function CityDetailPage({
   const city = cities.find((c) => c.slug === slug);
   const page = pages[slug];
   if (!hasLocale(locale) || !city || !page) notFound();
-  return <CityEditorialPage g={page} locale={locale} shortName={city.name[locale]} />;
+  return <CityEditorialPage g={page} locale={locale} shortName={city.name[locale]} website={city.website} />;
 }

@@ -22,7 +22,7 @@ export default async function TsiPage({
       <BrandPage
         d={tsi}
         locale={locale}
-        shortName="TSI"
+        shortName="The Smile Institute"
         image="/images/showcase-tsi.webp"
         imageAlt="The Smile Institute"
       />

@@ -20,9 +20,9 @@ export default async function NewsPage({
   const t = getDictionary(locale);
   const [lead, ...rest] = posts;
 
-  const meta = (p: (typeof posts)[number], light = false) => (
+  const meta = (p: (typeof posts)[number]) => (
     <div
-      className={`flex items-center gap-2 text-xs ${light ? "text-white/80" : "text-[#857d75]"}`}
+      className="flex items-center gap-2 text-xs text-[#857d75]"
     >
       <span className="grid h-6 w-6 place-items-center rounded-full bg-[#282f83] text-[0.6rem] font-semibold text-white">
         O
@@ -35,58 +35,30 @@ export default async function NewsPage({
 
   return (
     <div id="headlines" className="scroll-mt-24">
-      {/* 首屏（手机版）：标题在上，头条大图卡片压字 */}
-      <section className="bg-[var(--surface-white)] px-4 pt-8 sm:pt-10 md:hidden">
-        <nav className="flex items-center gap-2 text-sm text-[#857d75]">
-          <Link href={`/${locale}`} className="hover:text-[#282f83]">
-            {L.home[locale]}
-          </Link>
-          <span>›</span>
-          <span className="rounded-full bg-[#282f83]/10 px-3 py-0.5 text-xs font-medium text-[#282f83]">
-            {t.news.title}
-          </span>
-        </nav>
-        <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.1] text-balance sm:text-5xl">
+      {/* 首屏（手机版）：标题在上，头条大图、文字放在图下面 */}
+      <section className="bg-[var(--surface-white)] px-4 pt-8 max-md:bg-white sm:pt-10 md:hidden">
+        <h1 className="mx-auto max-w-3xl text-center text-4xl font-bold leading-[1.1] text-balance sm:text-5xl">
           {t.news.title}
         </h1>
-        <p className="mt-4 max-w-2xl text-lg text-[#857d75]">{t.news.subtitle}</p>
-        <article className="relative mt-8 aspect-[4/5] overflow-hidden rounded-[20px] bg-[var(--slot-bg)] sm:aspect-[16/8]">
-          <Image
-            src={lead.img}
-            alt=""
-            fill
-            sizes="(min-width: 768px) 1px, 100vw"
-            loading="eager"
-            className="object-cover"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
-          />
-          <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-8">
-            <h2 className="max-w-3xl text-2xl leading-tight font-bold text-balance sm:text-4xl">
-              {lead.title[locale]}
-            </h2>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              {meta(lead, true)}
-              <ul className="flex flex-wrap gap-1.5">
-                {lead.tags.map((tag) => (
-                  <li
-                    key={tag.en}
-                    className="rounded-full bg-white/20 px-3 py-1 text-xs font-medium backdrop-blur-sm"
-                  >
-                    {tag[locale]}
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-balance text-[#857d75]">{t.news.subtitle}</p>
+        <Link href={`/${locale}/news/${lead.slug}`} className="mt-6 block">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-[var(--slot-bg)]">
+            <Image
+              src={lead.img}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 1px, 100vw"
+              loading="eager"
+              className="object-cover"
+            />
           </div>
-          <Link
-            href={`/${locale}/news/${lead.slug}`}
-            aria-label={lead.title[locale]}
-            className="absolute inset-0"
-          />
-        </article>
+          <h2 className="mt-3 text-xl leading-snug font-semibold">
+            {lead.title[locale]}
+          </h2>
+          <p className="mt-1 text-xs text-[#857d75]">
+            {lead.tags[0][locale]} · {lead.date[locale]}
+          </p>
+        </Link>
       </section>
 
       {/* 首屏（电脑版）：左右对半分占满一屏，左边蓝底色块（标题在上、头条沉底），右边照片贴边铺满 */}
@@ -130,40 +102,46 @@ export default async function NewsPage({
         </div>
       </section>
 
-    <section className="bg-[var(--surface-white)] pb-16">
+    <section className="bg-[var(--surface-white)] pb-16 max-md:bg-white">
       <div className="mx-auto max-w-6xl px-4">
         {/* 精选文章 */}
-        <div id="featured" className="mt-14 flex scroll-mt-24 items-center justify-between gap-4">
-          <h2 className="text-2xl font-bold sm:text-3xl">
+        <div id="featured" className="flex scroll-mt-24 items-center justify-between gap-4 max-md:pt-5 md:mt-14">
+          <h2 className="text-2xl font-bold max-md:sr-only sm:text-3xl">
             {L.featured[locale]}
           </h2>
-          <span className="rounded-full border border-[#303038]/20 px-4 py-1.5 text-sm font-medium">
+          <span className="rounded-full border border-[#303038]/20 px-4 py-1.5 text-sm font-medium max-md:hidden">
             {L.viewAll[locale]}
           </span>
         </div>
-        <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {/* 手机端：紧凑列表（标题在左、小图在右）；桌面端仍是卡片网格 */}
+        <div className="grid md:mt-6 md:grid-cols-2 md:gap-x-6 md:gap-y-10 lg:grid-cols-3">
           {rest.map((p) => (
             <Link
               key={p.slug}
               href={`/${locale}/news/${p.slug}`}
-              className="group flex flex-col"
+              className="group flex gap-4 max-md:flex-row-reverse max-md:items-center max-md:border-t max-md:border-black/10 max-md:py-4 md:flex-col md:gap-0"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--slot-bg)]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--slot-bg)] max-md:aspect-[4/3] max-md:w-[42%] max-md:shrink-0 max-md:rounded-xl">
                 <Image
                   src={p.img}
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 100vw"
+                  sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 42vw"
                   className="object-cover"
                 />
               </div>
-              <h3 className="mt-4 text-lg leading-snug font-semibold group-hover:text-[#282f83]">
-                {p.title[locale]}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#857d75]">
-                {p.excerpt[locale]}
-              </p>
-              <div className="mt-auto pt-3">{meta(p)}</div>
+              <div className="min-w-0 flex-1 md:flex md:flex-col">
+                <h3 className="text-[15px] leading-snug font-semibold group-hover:text-[#282f83] md:mt-4 md:text-lg">
+                  {p.title[locale]}
+                </h3>
+                <p className="mt-1.5 text-xs text-[#857d75] md:hidden">
+                  {p.date[locale]}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#857d75] max-md:hidden">
+                  {p.excerpt[locale]}
+                </p>
+                <div className="mt-auto pt-3 max-md:hidden">{meta(p)}</div>
+              </div>
             </Link>
           ))}
         </div>

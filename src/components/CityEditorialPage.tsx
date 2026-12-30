@@ -30,10 +30,12 @@ export default function CityEditorialPage({
   g,
   locale,
   shortName,
+  website,
 }: {
   g: CityEditorial;
   locale: Locale;
   shortName: string;
+  website?: string;
 }) {
   const t = getDictionary(locale);
   return (
@@ -85,7 +87,27 @@ export default function CityEditorialPage({
         <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
           <Eyebrow>{g.services.label[locale]}</Eyebrow>
           <h2 className={H2}>{g.services.title[locale]}</h2>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {/* 手机端清单：原生 details，同一时间只展开一项，默认展开第一项 */}
+          {g.services.mobileList && (
+            <div className="mt-8 border-b border-line md:hidden">
+              {g.services.items.map((s, i) => (
+                <details key={s.title.en} name="city-services" open={i === 0} className="group border-t border-line">
+                  <summary className="flex cursor-pointer list-none items-center gap-3 py-4 [&::-webkit-details-marker]:hidden">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eef0f9] text-accent">
+                      <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <path d={ICONS[s.icon]} />
+                      </svg>
+                    </span>
+                    <h3 className="min-w-0 flex-1 text-[15px] leading-snug font-semibold">{s.title[locale]}</h3>
+                    <span aria-hidden className="text-xl text-accent group-open:hidden">+</span>
+                    <span aria-hidden className="hidden text-xl text-accent group-open:inline">−</span>
+                  </summary>
+                  <p className="pb-4 pl-[3.25rem] text-sm leading-relaxed text-black/65">{s.brief[locale]}</p>
+                </details>
+              ))}
+            </div>
+          )}
+          <ul className={`mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 ${g.services.mobileList ? "max-md:hidden" : ""}`}>
             {g.services.items.map((s) => (
               <li key={s.title.en}>
                 <div className="h-full rounded-[2rem] bg-[#eef0f9] p-6 transition-transform duration-300 hover:-translate-y-1.5">
@@ -201,7 +223,12 @@ export default function CityEditorialPage({
           <h2 className="whitespace-pre-line text-3xl font-bold text-balance sm:text-5xl">{g.cta.title[locale]}</h2>
           <p className="mt-5 text-lg text-ink-soft">{g.cta.body[locale]}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href={`/${locale}/services`} className="rounded-full bg-accent px-8 py-3.5 font-medium text-white hover:opacity-90">
+            {website && (
+              <a href={website} target="_blank" rel="noopener noreferrer" className="rounded-full bg-accent px-8 py-3.5 font-medium text-white hover:opacity-90">
+                {t.city.visit} ↗
+              </a>
+            )}
+            <Link href={`/${locale}/services`} className={`rounded-full px-8 py-3.5 font-medium ${website ? "border border-black/15 hover:bg-white" : "bg-accent text-white hover:opacity-90"}`}>
               {g.cta.button[locale]}
             </Link>
             <Link href={`/${locale}/contact`} className="rounded-full border border-black/15 px-8 py-3.5 font-medium hover:bg-white">

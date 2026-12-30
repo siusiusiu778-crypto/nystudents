@@ -14,7 +14,7 @@
 | 留明求职 Luminary Career | `luminary-career` | 待补充详细介绍 |
 | 天寄线快递 Skyline Express | `express` | 待补充详细介绍 |
 | Celehome | `celehome` | 待补充详细介绍 |
-| 美窝 USWOO（租房/购房） | `uswoo` | 已有独立官网 https://uswoo-website.vercel.app/ ，主站只做简介 + 跳转 |
+| 美窝 USWOO（租房/购房） | `uswoo` | 已有独立官网 https://new.uswoo.cn/ ，主站只做简介 + 跳转 |
 | Aura Institute 医美 | `aura` | 待补充详细介绍 |
 | OSSCINS 途美保险 | `insurance` | 待补充详细介绍 |
 | Wukong 悟空传媒 Wukong Media | `wukong` | 待补充详细介绍 |

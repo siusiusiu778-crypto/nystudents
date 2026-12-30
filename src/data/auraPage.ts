@@ -87,8 +87,8 @@ export const aura = {
     names: ["HydraFacial MD® Elite", "Thermage® FLX", "EMFACE®", "BBL™ · Sciton JOULE® X"],
   },
   cta: {
-    /** 跳转到 Aura 官网/预约页的链接，待补充 */
-    url: "",
+    /** 跳转到 Aura 官网 */
+    url: "https://aurainstitute.com/",
     title: { en: "Let's Start with You.", zh: "从你开始。" },
     body: {
       en: "Discover personalized aesthetic and wellness care at AURA Institute.",

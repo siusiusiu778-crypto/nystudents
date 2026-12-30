@@ -7,7 +7,8 @@ export type CityEditorial = {
   heroImage: string;
   hero: { title: Text; body: Text; cta: Text };
   intro: Text[];
-  services: Head & { items: { title: Text; icon: Icon; brief: Text; desc: Text }[] };
+  /** mobileList：手机端用可展开的图标清单代替大卡片 */
+  services: Head & { mobileList?: boolean; items: { title: Text; icon: Icon; brief: Text; desc: Text }[] };
   approach: Head & { body: Text; items: { title: Text; image: string; desc: Text }[] };
   audience: Head & { items: { title: Text; desc: Text }[] };
   network: Head & { image: string; imagePosition: string; body: Text[]; brands: { name: string; slug: string }[] };
@@ -49,6 +50,7 @@ export const nyPage: CityEditorial = {
     }
   ],
   "services": {
+    "mobileList": true,
     "label": {
       "zh": "核心服务",
       "en": "Our Services"

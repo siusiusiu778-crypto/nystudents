@@ -12,13 +12,11 @@ export const tsi = {
   theme: { accent: "#289dd2", soft: "#f6f6f4", soft2: "#ecece9", approachBg: "#f2f7fa", ctaBg: "#ffffff" },
   eyebrow: { en: "Dental Care · Boston & New York", zh: "牙科诊所 · 波士顿与纽约" } as Text,
   hero: {
-    title: { en: "Your smile, explained in your language.", zh: "你的牙齿，用你的语言讲清楚。" } as Text,
     cta: { en: "Learn More", zh: "了解更多" } as Text,
     body: {
       zh: "The Smile Institute（TSI 牙科）是 OSSC Group 旗下的牙科品牌，在波士顿 Brookline（2019 年）和纽约曼哈顿（2022 年）设有诊所。全科牙医与专科医生共同接诊，全程中英文沟通，让您在治疗开始前，就清楚治疗方案、保险与费用。",
       en: "The Smile Institute (TSI) is part of OSSC Group, with clinics in Brookline, Boston (2019) and Manhattan (2022). General dentists and specialists work side by side, in Chinese and English, so you understand your options, insurance and costs before treatment begins.",
     } as Text,
-    mobileTitle: { zh: "你的笑容，\n我们的热爱。", en: "Your Smile.\nOur Passion." } as Text,
     mobileBody: {
       zh: "The Smile Institute 在波士顿和纽约提供全面的牙科服务，从全科牙科到专科治疗。多学科团队提供个性化诊疗，让您的笑容更健康、更自信。",
       en: "The Smile Institute offers comprehensive dental care in Boston and New York, from general dentistry to specialized treatments. Its multidisciplinary team provides personalized care for healthier, more confident smiles.",
@@ -165,10 +163,10 @@ export const tsi = {
       en: "Contact our Brookline or Manhattan clinic to ask about treatments, insurance and membership plans, or to book a consultation.",
     } as Text,
     mobile: { action: { zh: "预约就诊", en: "Book your visit" } },
-    /** 两家诊所的预约/联系链接，待补充 */
+    /** 两个按钮暂时都跳 TSI 官网首页；有各诊所单独的预约链接后再替换 */
     buttons: [
-      { url: "", label: { zh: "联系波士顿诊所", en: "Contact Boston Clinic" } },
-      { url: "", label: { zh: "联系纽约诊所", en: "Contact New York Clinic" } },
+      { url: "https://thesmileinstitute.com/", label: { zh: "联系波士顿诊所", en: "Contact Boston Clinic" } },
+      { url: "https://thesmileinstitute.com/", label: { zh: "联系纽约诊所", en: "Contact New York Clinic" } },
     ] as { url: string; label: Text }[],
   },
 };

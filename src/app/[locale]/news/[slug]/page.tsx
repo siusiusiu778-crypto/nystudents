@@ -111,7 +111,28 @@ export default async function ArticlePage({
 
       <section className="mx-auto max-w-4xl px-4 pt-24 sm:pt-32">
         <h2 className="text-2xl font-bold">{L.more[locale]}</h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-3">
+        {/* 手机端：紧凑列表 + 查看全部按钮 */}
+        <div className="mt-3 md:hidden">
+          <ul>
+            {more.map((p) => (
+              <li key={p.slug} className="border-t border-black/10">
+                <Link href={`/${locale}/news/${p.slug}`} className="flex items-center gap-4 py-4">
+                  <h3 className="min-w-0 flex-1 text-[15px] leading-snug font-semibold">{p.title[locale]}</h3>
+                  <div className="relative aspect-[4/3] w-[42%] shrink-0 overflow-hidden rounded-xl bg-[var(--slot-bg)]">
+                    <Image src={p.img} alt="" fill sizes="42vw" className="object-cover" />
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={`/${locale}/news`}
+            className="mt-2 block rounded-full border border-[#303038]/20 py-3 text-center text-sm font-semibold"
+          >
+            {L.viewAll[locale]} →
+          </Link>
+        </div>
+        <div className="mt-6 grid gap-6 max-md:hidden md:grid-cols-3">
           {more.map((p) => (
             <Link key={p.slug} href={`/${locale}/news/${p.slug}`} className="group">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--slot-bg)]">

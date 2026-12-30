@@ -54,7 +54,7 @@ const serviceList: Service[] = [
     // 详情页为独立页面（services/tsi），内容见 src/data/tsiPage.ts
     offerings: tsi.services.items,
     audience: tsi.who.items.map((w) => w.title),
-    link: { url: "" },
+    link: { url: "https://thesmileinstitute.com/" },
   },
   {
     slug: "liuming",
@@ -72,7 +72,7 @@ const serviceList: Service[] = [
       { en: "Current Undergraduates & Transfer Students", zh: "本科在读及转学学生" },
       { en: "Master's & Doctoral Applicants", zh: "硕士及博士申请者" },
     ],
-    link: { url: "" },
+    link: { url: "https://phemiaedu.com/" },
   },
   {
     slug: "luminary-career",
@@ -85,7 +85,7 @@ const serviceList: Service[] = [
     // 详情页为独立页面（services/luminary-career），内容见 src/data/luminaryCareerPage.ts
     offerings: luminaryCareer.services.items,
     audience: (luminaryCareer.who?.items ?? []).map((w) => w.title),
-    link: { url: "" },
+    link: { url: "https://phemiaedu.com/" },
   },
   {
     slug: "express",
@@ -126,7 +126,7 @@ const serviceList: Service[] = [
     },
     offerings: pendingOfferings,
     audience: pendingAudience,
-    link: { url: "" },
+    link: { url: "https://www.nycelehome.com/" },
   },
   {
     slug: "uswoo",
@@ -165,7 +165,7 @@ const serviceList: Service[] = [
       tbd("为孩子租房的家长", "Parents renting for their children"),
       tbd("换城市、换工作的年轻租客", "Young renters relocating for school or work"),
     ],
-    link: { url: "https://uswoo-website.vercel.app/" },
+    link: { url: "https://new.uswoo.cn/" },
   },
   {
     slug: "insurance",
@@ -211,7 +211,7 @@ const serviceList: Service[] = [
     },
     offerings: pendingOfferings,
     audience: pendingAudience,
-    link: { url: "" },
+    link: { url: "https://aurainstitute.com/" },
   },
   {
     slug: "foundation",
@@ -224,7 +224,7 @@ const serviceList: Service[] = [
     // 详情页为独立页面（services/foundation），内容见 src/data/foundationPage.ts
     offerings: foundation.services.items,
     audience: foundation.who!.items.map((w) => w.title),
-    link: { url: "" },
+    link: { url: "https://www.overseasstudentsfoundation.org/" },
   },
 ];
 

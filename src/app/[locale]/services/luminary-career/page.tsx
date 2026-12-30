@@ -20,7 +20,7 @@ export default async function LuminaryCareerPage({
     <BrandPage
       d={luminaryCareer}
       locale={locale}
-      shortName="Luminary Career"
+      shortName={locale === "zh" ? "留明求职" : "Luminary Career"}
       image="/images/career-hero.jpg"
       imageAlt="Luminary Career"
     />
