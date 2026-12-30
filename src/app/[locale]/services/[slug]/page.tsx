@@ -71,7 +71,7 @@ export default async function ServicePage({
             rel="noopener noreferrer"
             className="inline-block rounded-sm bg-brand px-6 py-3 font-medium text-white hover:opacity-85"
           >
-            {service.link.label?.[locale] ?? t.services.visit} ↗
+            {service.link.label?.[locale] ?? t.services.visit} →
           </a>
         ) : (
           <span className="inline-block rounded-sm border border-line px-6 py-3 text-ink-faint">

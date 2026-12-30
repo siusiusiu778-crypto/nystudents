@@ -162,7 +162,7 @@ export const tsi = {
       zh: "联系波士顿 Brookline 或纽约曼哈顿诊所，了解接诊项目、保险与会员计划，或预约面诊。",
       en: "Contact our Brookline or Manhattan clinic to ask about treatments, insurance and membership plans, or to book a consultation.",
     } as Text,
-    mobile: { action: { zh: "预约就诊", en: "Book your visit" } },
+    mobile: { action: { zh: "预约就诊", en: "Book your visit" }, url: "https://thesmileinstitute.com/" },
     /** 两个按钮暂时都跳 TSI 官网首页；有各诊所单独的预约链接后再替换 */
     buttons: [
       { url: "https://thesmileinstitute.com/", label: { zh: "联系波士顿诊所", en: "Contact Boston Clinic" } },

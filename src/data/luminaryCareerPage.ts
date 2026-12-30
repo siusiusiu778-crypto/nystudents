@@ -20,7 +20,14 @@ export const luminaryCareer: BrandData = {
   services: {
     label: { en: "Our Services", zh: "核心业务" },
     title: { en: "From Finding Your Direction to Your First Step Into Work.", zh: "从职业定位，到迈出职场第一步。" },
+    mobileTitle: { en: "From Direction to Your First Job.", zh: "从职业定位到第一份工作。" },
     titleCompact: true,
+    /* 手机端合并成三张短卡片 */
+    mobileCompact: [
+      { title: { en: "Career Planning", zh: "职业规划" }, desc: { en: "Find the right industries and roles, and build your job search plan.", zh: "明确适合的行业与岗位，制定求职计划。" } },
+      { title: { en: "Materials & Interviews", zh: "材料与面试" }, desc: { en: "Resumes, cover letters, 1-on-1 coaching and mock interviews.", zh: "简历、求职信、一对一辅导与模拟面试。" } },
+      { title: { en: "Jobs & Referrals", zh: "岗位与内推" }, desc: { en: "Job screening, application guidance and mentor referrals.", zh: "职位筛选、申请指导与导师内推。" } },
+    ],
     body: {
       en: "Whatever stage you are at, we offer one-stop support across job search planning, application materials, coaching and job opportunities.",
       zh: "围绕学生不同阶段的职业发展需求，提供涵盖求职规划、申请材料优化、专业辅导及岗位资源支持的一站式求职服务。",
@@ -73,7 +80,7 @@ export const luminaryCareer: BrandData = {
     ],
   },
   approach: {
-    mobileSwipe: true,
+    mobileIconCards: true,
     label: { en: "Our Approach", zh: "服务理念" },
     title: { en: "Beyond the Job Search, Toward Career Growth.", zh: "不止于求职，更着眼于职业成长。" },
     body: {
@@ -82,6 +89,9 @@ export const luminaryCareer: BrandData = {
     },
     items: [
       {
+        icon: "compass",
+        mobileTitle: { en: "Personalized planning", zh: "个性化规划" },
+        mobileDesc: { en: "A job search strategy built on your major and goals.", zh: "根据专业、兴趣和目标制定求职策略。" },
         title: { en: "Personalized Career Planning", zh: "个性化职业规划" },
         desc: {
           en: "We start from your major, interests, skills and goals to build a targeted strategy and help you explore the industries and paths that suit you.",
@@ -89,6 +99,9 @@ export const luminaryCareer: BrandData = {
         },
       },
       {
+        icon: "user",
+        mobileTitle: { en: "U.S. industry mentors", zh: "美国行业导师" },
+        mobileDesc: { en: "Coaching and interview training for real hiring needs.", zh: "贴近招聘需求的辅导与面试训练。" },
         title: { en: "U.S.-Based Industry Mentors", zh: "美国本土行业导师支持" },
         desc: {
           en: "Mentors and employer resources from the U.S. job market provide coaching, interview training and skills support that match real hiring needs.",
@@ -96,6 +109,9 @@ export const luminaryCareer: BrandData = {
         },
       },
       {
+        icon: "rocket",
+        mobileTitle: { en: "Real opportunities", zh: "对接实际机会" },
+        mobileDesc: { en: "Support from resumes to applications and referrals.", zh: "简历、面试到投递和内推的支持。" },
         title: { en: "Preparation Meets Real Opportunity", zh: "求职准备与实际机会相结合" },
         desc: {
           en: "Positioning, resumes and interview prep are paired with job screening, applications and referral support, turning preparation into action and building lasting career skills.",

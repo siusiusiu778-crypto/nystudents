@@ -64,7 +64,7 @@ export default async function AuraPage({
               {...(aura.cta.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="mt-8 inline-block rounded-full bg-[#b07e6a] px-8 py-3.5 font-medium text-white hover:opacity-90"
             >
-              {aura.hero.cta[locale]} {aura.cta.url ? "↗" : "↓"}
+              {aura.hero.cta[locale]} →
             </a>
           </Appear>
           <Appear variant="wipe">
@@ -135,7 +135,7 @@ export default async function AuraPage({
             rel="noopener noreferrer"
             className="mt-8 inline-block rounded-full bg-[#b07e6a] px-8 py-3.5 font-medium text-white hover:opacity-90"
           >
-            {aura.cta.button[locale]} ↗
+            {aura.cta.button[locale]} →
           </a>
         </Appear>
         </div>

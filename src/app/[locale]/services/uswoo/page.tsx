@@ -71,7 +71,7 @@ export default async function UswooPage({
             </p>
             <a href={url || "#services"} {...ext} className={btn}>
               {u.hero.cta[locale]}
-              <span className="ml-0 max-w-0 overflow-hidden opacity-0 transition-all duration-300 group-hover:ml-2 group-hover:max-w-6 group-hover:opacity-100">{url ? "→" : "↓"}</span>
+              <span className="ml-0 max-w-0 overflow-hidden opacity-0 transition-all duration-300 group-hover:ml-2 group-hover:max-w-6 group-hover:opacity-100">→</span>
             </a>
           </div>
           <ImageSlot
