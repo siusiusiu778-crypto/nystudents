@@ -1044,7 +1044,7 @@ export default function BrandPage({
       {d.whoFirst ? approachSection : whoSection}
 
       {/* Professional network + CTA（-mb-20 抵消页脚的 mt-20） */}
-      <section className="-mb-20">
+      <section className="md:-mb-20">
         <div className={darkFacts ? "bg-[var(--accent)] text-white" : th.networkBg ? "bg-[var(--network-bg)]" : SOFT}>
           {d.network.mobileBlock && (
             /* 手机端：数字和预约合成一整块深蓝 */

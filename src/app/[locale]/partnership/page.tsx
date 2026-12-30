@@ -138,7 +138,7 @@ export default async function PartnershipPage({
       {/* 05 Contact —— 背景分配同 About：米白 / 白交替；-mb-20 抵消页脚的 mt-20 */}
       <section
         id="contact"
-        className="l-section l-bg-gray relative -mb-20 scroll-mt-16"
+        className="l-section l-bg-gray relative md:-mb-20 scroll-mt-16"
       >
         <div className="l-container grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>

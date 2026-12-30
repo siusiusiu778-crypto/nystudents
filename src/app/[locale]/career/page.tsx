@@ -93,7 +93,7 @@ export default async function CareerPage({ params }: PageProps<"/[locale]/career
       </section>
 
       {/* 04 CTA —— 居中、白底、双按钮（-mb-20 抵消页脚的 mt-20） */}
-      <section id="apply" className="l-section l-bg-gray -mb-20 scroll-mt-16">
+      <section id="apply" className="l-section l-bg-gray md:-mb-20 scroll-mt-16">
         <div className="mx-auto max-w-3xl px-[var(--space-gutter)] py-8 text-center sm:py-12">
           <p className="mb-[var(--space-eyebrow-gap)] text-sm font-bold tracking-widest">
             <span className="text-[#282f83]">04</span>{" "}

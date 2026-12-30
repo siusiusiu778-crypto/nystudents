@@ -104,7 +104,7 @@ export default async function AuraPage({
       </Appear>
 
       {/* Technology + CTA 合并为一个区块（-mb-20 抵消页脚的 mt-20，避免底部露出空白条） */}
-      <section className="-mb-20">
+      <section className="md:-mb-20">
         <div className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
           <div className="max-w-2xl">

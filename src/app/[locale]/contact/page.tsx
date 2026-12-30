@@ -25,7 +25,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
 
   return (
     /* 左右对半分屏：左侧图片铺满，右侧表单（与 About 页同构，左右对调） */
-    <section className="l-bg-gray -mb-20 grid min-h-[calc(100svh-4.9rem)] grid-rows-[minmax(240px,42svh)_1fr] lg:grid-cols-2 lg:grid-rows-1">
+    <section className="l-bg-gray md:-mb-20 grid min-h-[calc(100svh-4.9rem)] grid-rows-[minmax(240px,42svh)_1fr] lg:grid-cols-2 lg:grid-rows-1">
       <div className="relative bg-[var(--slot-bg)]">
         <Image
           src={c.image}

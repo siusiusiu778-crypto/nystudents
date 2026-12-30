@@ -93,7 +93,7 @@ export default function CityEditorialPage({
       </section>
 
       {/* 核心服务：三列对齐，统一浅灰底；卡片用精简版介绍（brief），四行以内 */}
-      <section id="local" className="scroll-mt-16 bg-white">
+      <section id="local" className="scroll-mt-16 bg-white max-md:bg-[#f6f6f4]">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
           <Eyebrow>{g.services.label[locale]}</Eyebrow>
           <h2 className={H2}>{g.services.title[locale]}</h2>
@@ -102,7 +102,7 @@ export default function CityEditorialPage({
             {g.services.items.map((s, i) => (
               <details key={s.title.en} name="city-services" open={i === 0} className="group border-t border-line">
                 <summary className="flex cursor-pointer list-none items-center gap-3 py-4 [&::-webkit-details-marker]:hidden">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eef0f9] text-accent">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-accent">
                     <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                       <path d={ICONS[s.icon]} />
                     </svg>
@@ -253,7 +253,7 @@ export default function CityEditorialPage({
       </section>
 
       {/* 了解更多（-mb-20 抵消页脚的 mt-20） */}
-      <section className="-mb-20 bg-[#f6f6f4]">
+      <section className="md:-mb-20 bg-[#f6f6f4]">
         <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:py-28">
           <h2 className="whitespace-pre-line text-3xl font-bold text-balance sm:text-5xl">{g.cta.title[locale]}</h2>
           <p className="mt-5 text-lg text-ink-soft">{g.cta.body[locale]}</p>

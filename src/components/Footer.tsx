@@ -23,7 +23,7 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
   const linkClass = "text-[0.9rem] text-white/80 transition-colors hover:text-white";
 
   return (
-    <footer className="mt-20 bg-[var(--surface-dark)] pt-10 text-white md:pt-12">
+    <footer className="md:mt-20 bg-[var(--surface-dark)] pt-10 text-white md:pt-12">
       {/* 手机端：精简页脚，业务线收成一个 Services 入口 */}
       <div className="px-5 md:hidden">
         <Link href={`/${locale}`} className="flex items-center gap-3">

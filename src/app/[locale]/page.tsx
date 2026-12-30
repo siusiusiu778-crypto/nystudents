@@ -210,7 +210,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* 05 Let's connect —— 居中白底 CTA（-mb-20 抵消页脚的 mt-20，与页脚之间不留白） */}
-      <section className="l-section l-bg-white -mb-20">
+      <section className="l-section l-bg-white md:-mb-20">
         <div className="mx-auto max-w-3xl px-[var(--space-gutter)] py-8 text-center sm:py-12">
           <p className="mb-[var(--space-eyebrow-gap)] text-sm font-bold tracking-widest">
             <span className="text-[#282f83]">05</span>{" "}

@@ -189,7 +189,7 @@ export default async function UswooPage({
       <UswooCulture culture={u.culture} locale={locale} />
 
       {/* CTA（-mb-20 抵消页脚的 mt-20，避免底部露出空白条） */}
-      <section className="-mb-20 l-bg-white">
+      <section className="md:-mb-20 l-bg-white">
         <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:py-28">
           <h2 className="text-4xl font-bold sm:text-5xl">{u.cta.title[locale]}</h2>
           <p className="mt-5 text-lg text-ink-soft">{u.cta.body[locale]}</p>
