@@ -1,4 +1,7 @@
 import Link from "next/link";
+import ApproachTabs from "@/components/ApproachTabs";
+import BrandIcons from "@/components/BrandIcons";
+import IconGrid from "@/components/IconGrid";
 import ImageSlot from "@/components/ImageSlot";
 import WebMotion from "@/components/WebMotion";
 import type { CityEditorial } from "@/data/nyPage";
@@ -21,6 +24,13 @@ const ICONS = {
   compass: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z",
 };
 
+/** 特色活动手机端小卡片图标：音符、人群、优惠券 */
+const HIGHLIGHT_ICONS = [
+  "M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
+  "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 0 1 0 7M18 15c2.5.7 4 2.8 4 6",
+  "M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10",
+];
+
 function Eyebrow({ children }: { children: string }) {
   return <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent/70">{children}</p>;
 }
@@ -42,16 +52,16 @@ export default function CityEditorialPage({
     <WebMotion>
       {/* 首屏：电脑版照片铺满、左侧淡黑渐变压字；手机版照片在上、白卡片压住下缘 */}
       <section className="relative bg-white md:h-[calc(100svh-77px)] md:min-h-[34rem] md:overflow-hidden">
-        <div className="h-[58svh] md:absolute md:inset-0 md:h-auto">
+        <div className="h-[40svh] md:absolute md:inset-0 md:h-auto">
           <ImageSlot src={g.heroImage} alt={shortName} t={t} className="h-full" priority sizes="(min-width: 768px) 100vw, 180vw" quality={90} />
         </div>
         {/* 多段缓降的渐变：照片铺满，左侧逐渐压深，没有明显的分界 */}
         <div aria-hidden className="absolute inset-y-0 left-0 hidden w-[75%] md:block" style={{ background: HERO_SHADE }} />
-        <div className="relative mx-4 -mt-12 rounded-[1.75rem] bg-white p-6 shadow-xl md:absolute md:inset-y-0 md:left-0 md:m-0 md:flex md:max-w-[56%] md:flex-col md:justify-center md:rounded-none md:bg-transparent md:py-0 md:pr-0 md:pl-12 md:text-white md:shadow-none md:[text-shadow:0_1px_12px_rgb(0_0_0/0.35)]">
+        <div className="relative mx-4 -mt-24 rounded-[1.75rem] bg-white p-6 shadow-xl md:absolute md:inset-y-0 md:left-0 md:m-0 md:flex md:max-w-[56%] md:flex-col md:justify-center md:rounded-none md:bg-transparent md:py-0 md:pr-0 md:pl-12 md:text-white md:shadow-none md:[text-shadow:0_1px_12px_rgb(0_0_0/0.35)]">
           <Link href={`/${locale}/city`} className="text-sm text-ink-soft hover:text-accent md:text-white/80 md:hover:text-white">
             ← {t.city.title}
           </Link>
-          <h1 className="mt-4 whitespace-pre-line text-balance text-[2rem] font-bold leading-[1.15] tracking-tight md:text-[2.75rem] xl:text-[3.25rem]">{g.hero.title[locale]}</h1>
+          <h1 className="mt-4 whitespace-pre-line text-balance text-[1.5rem] font-bold leading-[1.15] tracking-tight md:text-[2.75rem] xl:text-[3.25rem]">{g.hero.title[locale]}</h1>
           <p className="mt-3 leading-relaxed text-ink-soft md:mt-5 md:max-w-sm md:text-white/85">{g.hero.body[locale]}</p>
           <a href="#local" className="mt-5 inline-block self-start rounded-full bg-accent px-7 py-3 font-medium text-white hover:opacity-90 md:mt-7 md:bg-white md:text-accent md:[text-shadow:none]">
             {g.hero.cta[locale]} ↓
@@ -126,7 +136,26 @@ export default function CityEditorialPage({
       {/* 城市特色活动（仅部分城市） */}
       {g.highlight && (
         <section className="bg-accent text-white">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:py-24 md:grid-cols-2 md:gap-16">
+          {/* 手机端：白底，照片铺满整宽，文字和标签在下面 */}
+          <div className="bg-white pb-10 text-[#1d1d24] md:hidden">
+            <ImageSlot src={g.highlight.image} alt="" t={t} className="aspect-[4/3]" sizes="100vw" quality={90} />
+            <div className="px-4 pt-6">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent/70">{g.highlight.label[locale]}</p>
+              <h2 className="mt-3 whitespace-pre-line text-3xl font-bold leading-tight">{g.highlight.title[locale]}</h2>
+              <p className="mt-4 text-sm leading-relaxed text-black/65">{g.highlight.body[locale]}</p>
+              <ul className="mt-6 grid grid-cols-3 gap-2">
+                {g.highlight.tags.map((tag, i) => (
+                  <li key={tag.en} className="rounded-2xl bg-[#eef0f9] px-2 py-4 text-center">
+                    <svg aria-hidden viewBox="0 0 24 24" className="mx-auto h-6 w-6 text-accent" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                      <path d={HIGHLIGHT_ICONS[i % HIGHLIGHT_ICONS.length]} />
+                    </svg>
+                    <p className="mt-2 text-[13px] leading-snug font-semibold">{(tag.short ?? tag)[locale]}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="mx-auto grid max-md:hidden max-w-6xl items-center gap-10 px-4 py-16 sm:py-24 md:grid-cols-2 md:gap-16">
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/70">{g.highlight.label[locale]}</p>
               <h2 className="mt-4 whitespace-pre-line text-4xl font-bold leading-tight sm:text-5xl">{g.highlight.title[locale]}</h2>
@@ -151,7 +180,10 @@ export default function CityEditorialPage({
             <p className="mt-4 max-w-2xl text-ink-soft">{g.approach.body[locale]}</p>
           </div>
           {/* 桌面端用 subgrid：三张卡的标题、正文各自从同一高度开始 */}
-          <ul className="mt-10 flex flex-col gap-3 md:grid md:h-[28rem] md:grid-cols-3 md:grid-rows-[1fr_auto] md:gap-y-0">
+          <ApproachTabs
+            items={g.approach.items.map((a) => ({ tag: a.tag[locale], title: a.title[locale], short: a.short[locale], image: a.image }))}
+          />
+          <ul className="mt-10 gap-3 max-md:hidden md:grid md:h-[28rem] md:grid-cols-3 md:grid-rows-[1fr_auto] md:gap-y-0">
             {g.approach.items.map((a) => (
               <li key={a.title.en} className="relative h-72 overflow-hidden rounded-[1.5rem] text-white md:row-span-2 md:grid md:h-auto md:grid-rows-subgrid">
                 <div className="absolute inset-0">
@@ -173,7 +205,11 @@ export default function CityEditorialPage({
         <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
           <Eyebrow>{g.audience.label[locale]}</Eyebrow>
           <h2 className={H2}>{g.audience.title[locale]}</h2>
-          <ul className="relative mt-12 grid gap-8 md:grid-cols-4 md:gap-6">
+          {/* 手机端：2×2 白色卡片 */}
+          <div className="[--accent-text:var(--accent)]">
+            <IconGrid white items={g.audience.items.map((w) => ({ title: w.mobileTitle[locale], brief: w.mobileDesc[locale], icon: ICONS[w.icon] }))} />
+          </div>
+          <ul className="relative mt-12 grid gap-8 max-md:hidden md:grid-cols-4 md:gap-6">
             {/* 横线穿过编号圆点中心 */}
             <span aria-hidden className="absolute top-6 right-0 left-0 hidden h-px bg-accent/25 md:block" />
             {g.audience.items.map((w, i) => (
@@ -200,7 +236,8 @@ export default function CityEditorialPage({
               {g.network.body.map((p) => (
                 <p key={p.en} className="mb-4 text-ink-soft">{p[locale]}</p>
               ))}
-              <ul className="mt-8 border-t border-line">
+              <BrandIcons brands={g.network.brands} locale={locale} />
+              <ul className="mt-8 border-t border-line max-md:hidden">
                 {g.network.brands.map((b) => (
                   <li key={b.slug} className="border-b border-line">
                     <Link href={`/${locale}/services/${b.slug}`} className="group flex items-center justify-between py-4 font-heading text-xl font-medium tracking-tight hover:text-accent">
@@ -226,10 +263,10 @@ export default function CityEditorialPage({
                 {t.city.visit} ↗
               </a>
             )}
-            <Link href={`/${locale}/services`} className={`rounded-full px-8 py-3.5 font-medium ${website ? "border border-black/15 hover:bg-white" : "bg-accent text-white hover:opacity-90"}`}>
+            <Link href={`/${locale}/services`} className={`rounded-full px-8 py-3.5 font-medium ${website ? "border border-black/15 hover:bg-white max-md:hidden" : "bg-accent text-white hover:opacity-90"}`}>
               {g.cta.button[locale]}
             </Link>
-            <Link href={`/${locale}/contact`} className="rounded-full border border-black/15 px-8 py-3.5 font-medium hover:bg-white">
+            <Link href={`/${locale}/contact`} className={`rounded-full border border-black/15 px-8 py-3.5 font-medium hover:bg-white ${website ? "max-md:hidden" : ""}`}>
               {g.cta.contact[locale]}
             </Link>
           </div>

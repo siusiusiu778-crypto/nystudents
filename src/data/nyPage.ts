@@ -8,13 +8,13 @@ export type CityEditorial = {
   hero: { title: Text; body: Text; cta: Text };
   intro: Text[];
   services: Head & { items: { title: Text; icon: Icon; brief: Text; desc: Text }[] };
-  approach: Head & { body: Text; items: { title: Text; image: string; desc: Text }[] };
-  audience: Head & { items: { title: Text; desc: Text }[] };
+  approach: Head & { body: Text; items: { title: Text; image: string; tag: Text; short: Text; desc: Text }[] };
+  audience: Head & { items: { title: Text; desc: Text; icon: Icon; mobileTitle: Text; mobileDesc: Text }[] };
   network: Head & { image: string; imagePosition: string; body: Text[]; brands: { name: string; slug: string }[] };
   cta: { title: Text; body: Text; button: Text; contact: Text };
   /** since、highlight 是个别城市独有的板块（目前只有波士顿），不填就不显示 */
   since?: { year: string; caption: Text };
-  highlight?: { label: Text; title: Text; body: Text; tags: Text[]; image: string };
+  highlight?: { label: Text; title: Text; body: Text; tags: (Text & { short?: Text })[]; image: string };
 };
 
 /** 纽约页文案（来源：NYStudents_Website_Copy_CN_EN (1).docx），版式见 src/components/CityEditorialPage.tsx */
@@ -170,6 +170,8 @@ export const nyPage: CityEditorial = {
           "en": "Local Information That Matters"
         },
         "image": "/images/ny-local-expertise.webp",
+        "tag": { "zh": "资讯", "en": "Information" },
+        "short": { "zh": "从租房选区到出行、美食和周末去处，让城市生活更好上手。", "en": "From neighborhoods and transit to food and weekend plans, city life made easier." },
         "desc": {
           "zh": "从租房选区到出行、餐饮与周末活动，提供贴近纽约学生生活的资讯，让每一次探索都更有方向。",
           "en": "From choosing a neighborhood to getting around, finding good food, and planning a weekend, our guides make city life easier to navigate."
@@ -181,6 +183,8 @@ export const nyPage: CityEditorial = {
           "en": "Connections That Happen Naturally"
         },
         "image": "/images/ny-community.webp",
+        "tag": { "zh": "社交", "en": "Connections" },
+        "short": { "zh": "通过城市活动和学生社群，认识新朋友，交流不同的文化。", "en": "Meet new people and share cultures through our events and student communities." },
         "desc": {
           "zh": "通过城市活动与学生社群，创造认识新朋友、交流不同文化和拓展社交圈的机会。",
           "en": "Our events and communities bring students together to meet new people, share experiences, and discover different cultures."
@@ -192,6 +196,8 @@ export const nyPage: CityEditorial = {
           "en": "Make the Most of New York’s Opportunities"
         },
         "image": "/images/ny-students-first.webp",
+        "tag": { "zh": "机会", "en": "Opportunities" },
+        "short": { "zh": "连接升学、求职和日常生活资源，抓住纽约的更多机会。", "en": "Education, career, and everyday resources to help you make the most of the city." },
         "desc": {
           "zh": "连接升学、职业发展及日常生活的专业资源，支持学生利用纽约丰富的学习与职业机会。",
           "en": "We connect students with education, career, and everyday resources so they can take advantage of what the city has to offer."
@@ -214,6 +220,9 @@ export const nyPage: CityEditorial = {
           "zh": "初到纽约的国际学生",
           "en": "Students New to New York"
         },
+        "icon": "home",
+        "mobileTitle": { "zh": "初到纽约", "en": "New to New York" },
+        "mobileDesc": { "zh": "找房、出行、开启校园生活。", "en": "Housing, transit, and campus life." },
         "desc": {
           "zh": "正在选择住所、熟悉交通、准备开启校园生活的新生及家庭。",
           "en": "Incoming international students and families preparing to find housing, get around, and begin campus life."
@@ -224,6 +233,9 @@ export const nyPage: CityEditorial = {
           "zh": "希望探索纽约的在读学生",
           "en": "Students Exploring the City"
         },
+        "icon": "compass",
+        "mobileTitle": { "zh": "探索城市", "en": "City explorers" },
+        "mobileDesc": { "zh": "街区、美食与本地活动。", "en": "Neighborhoods, dining, and events." },
         "desc": {
           "zh": "想了解不同街区、本地文化、餐饮活动及生活资源的学生。",
           "en": "Students looking for neighborhood guides, local culture, dining, events, and practical resources."
@@ -234,6 +246,9 @@ export const nyPage: CityEditorial = {
           "zh": "准备进入职场的年轻人",
           "en": "Young Professionals in the Making"
         },
+        "icon": "briefcase",
+        "mobileTitle": { "zh": "准备入职场", "en": "Future professionals" },
+        "mobileDesc": { "zh": "行业、实习与全职工作。", "en": "Internships and full-time careers." },
         "desc": {
           "zh": "希望积累实习经验、拓展行业认知或寻找全职工作的学生及毕业生。",
           "en": "Students and recent graduates exploring industries, internships, and full-time careers."
@@ -244,6 +259,9 @@ export const nyPage: CityEditorial = {
           "zh": "热爱城市生活的留学生社群",
           "en": "A City-Minded Student Community"
         },
+        "icon": "chat",
+        "mobileTitle": { "zh": "城市社群", "en": "Student community" },
+        "mobileDesc": { "zh": "认识新朋友，丰富课余。", "en": "New friends and life outside class." },
         "desc": {
           "zh": "希望认识新朋友、体验城市文化并丰富课余生活的国际学生。",
           "en": "International students looking to meet new people, enjoy local culture, and make the most of their time outside class."

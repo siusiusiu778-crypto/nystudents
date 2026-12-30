@@ -153,6 +153,8 @@ export const ukPage: CityEditorial = {
           "en": "Practical Information for a New Environment"
         },
         "image": "/images/uk-approach-phonebox.webp",
+        "tag": { "zh": "资讯", "en": "Information" },
+        "short": { "zh": "关注生活、安全和政策动态，帮你了解当地环境和官方要求。", "en": "Daily life, safety, and policy updates, plus where to check official rules." },
         "desc": {
           "zh": "关注与留学生密切相关的生活、安全及政策议题，引导学生了解当地环境并核对适用的官方要求。",
           "en": "We cover everyday life, student safety and policy developments, helping students understand local circumstances and know where to check official requirements."
@@ -164,6 +166,8 @@ export const ukPage: CityEditorial = {
           "en": "Education With a Long-Term Purpose"
         },
         "image": "/images/uk-approach-oxford.webp",
+        "tag": { "zh": "教育", "en": "Education" },
+        "short": { "zh": "把升学规划和职业探索连起来，让学业选择更有方向。", "en": "Academic planning linked with career exploration, based on your goals." },
         "desc": {
           "zh": "从学生的专业兴趣和发展目标出发，连接教育规划与职业探索资源，让学业选择更有方向。",
           "en": "We connect academic planning with career exploration, encouraging students to make choices based on their interests, strengths and ambitions."
@@ -175,6 +179,8 @@ export const ukPage: CityEditorial = {
           "en": "An International Perspective"
         },
         "image": "/images/uk-approach-towerbridge-crop.webp",
+        "tag": { "zh": "国际", "en": "Global" },
+        "short": { "zh": "关注中英两地就业市场，找到适合自己的发展方向。", "en": "Explore career routes in both the UK and China that fit your long-term goals." },
         "desc": {
           "zh": "关注英国与中国两地的就业市场，支持学生结合自身背景与长期目标，探索各自适合的发展方向。",
           "en": "By looking at career opportunities in both the UK and China, we help students consider different routes and shape a future that fits their goals."
@@ -197,6 +203,9 @@ export const ukPage: CityEditorial = {
           "zh": "计划赴英求学的学生及家庭",
           "en": "Prospective Students and Families"
         },
+        "icon": "home",
+        "mobileTitle": { "zh": "学生与家庭", "en": "Future students" },
+        "mobileDesc": { "zh": "院校申请与行前准备。", "en": "Applications and pre-arrival prep." },
         "desc": {
           "zh": "正在了解英国教育、院校申请、留学准备和当地生活信息的学生及家庭。",
           "en": "Students and families exploring UK education, university applications, pre-arrival preparation and local living information."
@@ -207,6 +216,9 @@ export const ukPage: CityEditorial = {
           "zh": "英国在读国际学生",
           "en": "International Students in the UK"
         },
+        "icon": "cap",
+        "mobileTitle": { "zh": "在读学生", "en": "Current students" },
+        "mobileDesc": { "zh": "校园、政策与安全资讯。", "en": "Campus, policy, and safety news." },
         "desc": {
           "zh": "关注校园生活、政策变化、安全资讯及学术发展机会的学生。",
           "en": "Students looking for campus news, policy updates, safety information and academic development opportunities."
@@ -217,6 +229,9 @@ export const ukPage: CityEditorial = {
           "zh": "准备实习或留英发展的学生",
           "en": "Students Preparing for UK Careers"
         },
+        "icon": "briefcase",
+        "mobileTitle": { "zh": "留英发展", "en": "UK careers" },
+        "mobileDesc": { "zh": "招聘市场与实践经验。", "en": "Job market and work experience." },
         "desc": {
           "zh": "希望了解英国招聘市场、积累实践经验并提升求职能力的学生及毕业生。",
           "en": "Students and recent graduates exploring the UK job market, looking for practical experience and developing their employability."
@@ -227,6 +242,9 @@ export const ukPage: CityEditorial = {
           "zh": "计划回国或跨境发展的毕业生",
           "en": "Graduates Considering an International Career"
         },
+        "icon": "globe",
+        "mobileTitle": { "zh": "跨境发展", "en": "Global careers" },
+        "mobileDesc": { "zh": "回国校招与国际机会。", "en": "Opportunities in China and beyond." },
         "desc": {
           "zh": "关注国内校招、海外人才招聘及国际职业机会，希望提前规划下一阶段发展的毕业生。",
           "en": "Graduates considering opportunities in China or other markets and looking to plan their next steps ahead of time."

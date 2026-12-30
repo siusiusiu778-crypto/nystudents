@@ -153,6 +153,8 @@ export const californiaPage: CityEditorial = {
           "en": "Information You Can Put to Use"
         },
         "image": "/images/ca-approach-palm-street.webp",
+        "tag": { "zh": "资讯", "en": "Information" },
+        "short": { "zh": "聚焦住房、交通和当地动态，提供日常生活真正需要的资讯。", "en": "Housing, transportation, and local updates that matter in your daily life." },
         "desc": {
           "zh": "从交通、住房到当地动态，聚焦留学生在不同地区生活时真正需要了解的资讯。",
           "en": "We focus on the things that matter in daily life, from housing and transportation to local updates across California."
@@ -164,6 +166,8 @@ export const californiaPage: CityEditorial = {
           "en": "More Reasons to Get Out and Explore"
         },
         "image": "/images/ca-approach-coast-truck-crop.webp",
+        "tag": { "zh": "探索", "en": "Explore" },
+        "short": { "zh": "借助旅行、美食、文化和社区内容，走出熟悉的环境。", "en": "Travel, food, culture, and community ideas to take you beyond your routine." },
         "desc": {
           "zh": "通过旅行、美食、文化与社区内容，帮助学生走出熟悉的环境，认识加州多元的生活方式。",
           "en": "Through travel, food, culture, and community content, we encourage students to step outside their routines and experience the region in new ways."
@@ -175,6 +179,8 @@ export const californiaPage: CityEditorial = {
           "en": "Resources for Your Next Move"
         },
         "image": "/images/ca-approach-study-crop.webp",
+        "tag": { "zh": "资源", "en": "Resources" },
+        "short": { "zh": "整合集团的专业服务，支持你在学业、职业和生活上的选择。", "en": "Professional support to help you choose well in study, career, and life." },
         "desc": {
           "zh": "整合集团的专业服务，让学生在学业、职业及生活选择中获得所需资源，更有信心地规划未来。",
           "en": "Our wider professional network helps you make informed choices about your education, career, and life in the U.S."
@@ -197,6 +203,9 @@ export const californiaPage: CityEditorial = {
           "zh": "即将抵达加州的学生及家庭",
           "en": "Incoming Students and Families"
         },
+        "icon": "home",
+        "mobileTitle": { "zh": "新生与家庭", "en": "New arrivals" },
+        "mobileDesc": { "zh": "住房、接机、保险与出行。", "en": "Housing, pickups, and insurance." },
         "desc": {
           "zh": "需要提前了解住房、接机、保险及出行安排的国际学生和家庭。",
           "en": "International students and families preparing for housing, airport transportation, insurance, and daily travel before arriving in California."
@@ -207,6 +216,9 @@ export const californiaPage: CityEditorial = {
           "zh": "加州在读学生与访问学者",
           "en": "Current Students and Visiting Scholars"
         },
+        "icon": "cap",
+        "mobileTitle": { "zh": "学生与学者", "en": "Students and scholars" },
+        "mobileDesc": { "zh": "当地资讯与独立生活。", "en": "Local updates and daily living." },
         "desc": {
           "zh": "希望掌握生活资讯、交通信息和各地资源，建立独立生活方式的学生与学者。",
           "en": "Students and scholars looking for local updates, transportation information, and resources for independent living across the state."
@@ -217,6 +229,9 @@ export const californiaPage: CityEditorial = {
           "zh": "热爱探索与社交的年轻人",
           "en": "Curious and Active Students"
         },
+        "icon": "chat",
+        "mobileTitle": { "zh": "探索与社交", "en": "Active students" },
+        "mobileDesc": { "zh": "文化、美食、旅行与聚会。", "en": "Food, travel, and gatherings." },
         "desc": {
           "zh": "关注西海岸文化、美食、旅行、主题活动及社群交流的留学生。",
           "en": "Students interested in West Coast culture, food, travel, social gatherings, and meeting people with shared interests."
@@ -227,6 +242,9 @@ export const californiaPage: CityEditorial = {
           "zh": "探索升学与职业方向的学生",
           "en": "Students Exploring Their Future"
         },
+        "icon": "compass",
+        "mobileTitle": { "zh": "规划未来", "en": "Planning ahead" },
+        "mobileDesc": { "zh": "院校、行业与实习资源。", "en": "Study, careers, and internships." },
         "desc": {
           "zh": "希望了解院校选择、行业机会、实习或毕业后发展资源的学生与毕业生。",
           "en": "Students and recent graduates seeking education guidance, career insights, internships, and resources for life after graduation."

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { servicesByDisplay } from "@/data/services";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -22,8 +23,27 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
   const linkClass = "text-[0.9rem] text-white/80 transition-colors hover:text-white";
 
   return (
-    <footer className="mt-20 bg-[var(--surface-dark)] pt-12 text-white">
-      <div className="mx-auto max-w-[1180px] px-[clamp(20px,5vw,56px)]">
+    <footer className="mt-20 bg-[var(--surface-dark)] pt-10 text-white md:pt-12">
+      {/* 手机端：精简页脚，业务线收成一个 Services 入口 */}
+      <div className="px-5 md:hidden">
+        <Link href={`/${locale}`} className="flex items-center gap-3">
+          <Image src="/logo.png" alt="" width={36} height={36} className="rounded-md" />
+          <span className="font-heading text-lg font-semibold">{t.siteName}</span>
+        </Link>
+        <ul className="mt-6 grid grid-flow-col grid-cols-2 grid-rows-4 gap-x-6 border-t border-white/15 pt-4">
+          {[{ href: `/${locale}/services`, label: t.footer.services }, ...company].map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className={`block py-2 ${linkClass}`}>
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 border-t border-white/15 py-5 text-xs text-white/45">
+          © 2026 {t.siteName} · {t.footer.rights}
+        </p>
+      </div>
+      <div className="mx-auto max-w-[1180px] px-[clamp(20px,5vw,56px)] max-md:hidden">
         <div className="flex flex-wrap justify-between gap-8 border-b border-white/15 pb-10">
           <div>
             <div className={labelClass}>{t.footer.services}</div>
